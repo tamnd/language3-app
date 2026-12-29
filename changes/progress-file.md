@@ -1,0 +1,1 @@
+- Added: `writeLog` makes a text file from the log of progress, and `readLog` reads it. Loading the same file two times changes nothing.

@@ -10,12 +10,15 @@ import {
   type Grade,
   IndexedDbStore,
   Journal,
+  LogFileError,
   level,
   line,
   MemoryStore,
+  readLog,
   type Skill,
   type Store,
   union,
+  writeLog,
 } from "../src/progress/index.ts";
 import { random } from "./random.ts";
 
@@ -236,4 +239,78 @@ test("a store that fails does not change the journal", async () => {
   const journal = await Journal.open(broken, clock(START));
   await assert.rejects(journal.record(draft("w1")), /the disk is full/);
   assert.equal(journal.events.length, 0);
+});
+
+test("a file moves a log from a phone to a laptop, and the same file two times changes nothing", async () => {
+  const phone = await Journal.open(new IndexedDbStore("phone", new IDBFactory()), clock(START));
+  await phone.merge(log(1, 300));
+  await phone.record({ ...draft("w1"), item: 'xin "chào"\n\u2028 你好' });
+  const file = writeLog(phone.events);
+
+  const factory = new IDBFactory();
+  const laptop = await Journal.open(new IndexedDbStore("laptop", factory), clock(START));
+  await laptop.record(draft("w2"));
+  assert.equal(await laptop.merge(readLog(file)), phone.events.length);
+  assert.deepEqual(laptop.events, union(phone.events, laptop.events));
+  assert.equal(laptop.events.length, phone.events.length + 1);
+
+  const before = structuredClone(laptop.events);
+  assert.equal(await laptop.merge(readLog(file)), 0);
+  assert.deepEqual(laptop.events, before);
+  const again = await Journal.open(new IndexedDbStore("laptop", factory), clock(START));
+  assert.deepEqual(again.events, before);
+
+  await phone.merge(readLog(writeLog(laptop.events)));
+  assert.deepEqual(fold(phone.events), fold(laptop.events));
+  assert.equal(writeLog(phone.events), writeLog(laptop.events), "equal logs give equal files");
+});
+
+test("a file keeps an event of a newer app, and an empty log is a correct file", () => {
+  const event = { ...log(1, 1)[0], kind: "song", title: "x" } as unknown as Event;
+  assert.deepEqual(readLog(writeLog([event])), [event]);
+  assert.deepEqual(readLog(writeLog([])), []);
+});
+
+test("other line ends, a mark at the start and empty lines do not change a file", () => {
+  const events = union(log(2, 20));
+  assert.deepEqual(readLog(`\ufeff${writeLog(events).replaceAll("\n", "\r\n")}\r\n`), events);
+});
+
+test("a file that is wrong gives its reason and no event", () => {
+  const file = writeLog(log(3, 20));
+  const lines = file.trimEnd().split("\n");
+  const code = (text: string) => {
+    try {
+      readLog(text);
+    } catch (error) {
+      if (error instanceof LogFileError) return error.code;
+      throw error;
+    }
+    return "good";
+  };
+  assert.equal(code(file), "good");
+  for (const text of ["", "hello", "null", "[]", "{}", lines[1] as string, '{"format":"language3-progress"}']) {
+    assert.equal(code(text), "format", text);
+  }
+  assert.equal(code(file.replace('"schema":1', '"schema":2')), "newer");
+  assert.equal(code(lines.slice(0, -1).join("\n")), "cut");
+  assert.equal(code(file.slice(0, -10)), "event", "the last line is cut");
+  assert.equal(code([lines[0], "{}", ...lines.slice(2)].join("\n")), "event");
+});
+
+test("a file with ten years of events works", (t) => {
+  const events = Array.from(
+    { length: 255_500 },
+    (_, i): Event => ({
+      ...(draft(`vi.w.word-${i % 5000}`) as AnswerEvent),
+      device: "a",
+      n: i + 1,
+      at: START + i * 1000,
+      zone: 420,
+    }),
+  );
+  const start = performance.now();
+  const file = writeLog(events);
+  assert.equal(readLog(file).length, events.length);
+  t.diagnostic(`${(file.length / 1e6).toFixed(1)} MB, ${((performance.now() - start) / 1000).toFixed(2)} s`);
 });

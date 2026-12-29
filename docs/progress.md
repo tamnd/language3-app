@@ -66,6 +66,30 @@ The union needs no clock that is correct. But a device with a wrong clock writes
 
 If a learner puts an old copy of the data back on a device, the device can use a number `n` again. The two events differ in their time, so the log keeps both.
 
+## The file
+
+A learner can save the log as a file and load it on another device. The file is text, and a person can read it with any editor.
+
+```ts
+import { readLog, writeLog } from "language3-app/progress";
+
+const text = writeLog(phone.events);
+const added = await laptop.merge(readLog(text));
+```
+
+The first line says what the file is and how many events it has. Each other line is one event.
+
+```json
+{"format":"language3-progress","schema":1,"events":1}
+{"at":1767225600000,"device":"7c0e","grade":"good","item":"vi-ca-phe","kind":"answer","n":12,"part":"review","seconds":6,"skill":"hear","zone":420}
+```
+
+- The loaded events come to the log of the device, and nothing on the device goes away.
+- Loading the same file two times changes nothing, because a union has each event one time.
+- `readLog` takes all of a file or nothing. For a wrong file it throws a `LogFileError`, and its `code` gives the reason: `format`, `newer`, `cut` or `event`.
+- The file has no name and no address. It has the ids of the devices and the time of each answer, so it shows when a person learns. The app must say this before the learner gives the file to another person.
+- A year with 70 answers a day makes a file of about 4 MB.
+
 ## The state
 
 `fold` reads a log and returns the state:
