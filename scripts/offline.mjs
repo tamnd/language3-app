@@ -45,6 +45,8 @@ const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-po
 const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
 context.setDefaultTimeout(10_000);
 const faults = [];
+/** What the browser says on the console. The check prints it only after a fault. */
+const warnings = [];
 let network = true;
 const steps = [];
 
@@ -53,6 +55,7 @@ async function open() {
   page.on("pageerror", (e) => faults.push(e.message));
   // With no network, Chrome writes a message for the index that the app asks for in each visit.
   page.on("console", (m) => m.type() === "error" && network && faults.push(m.text()));
+  page.on("console", (m) => warnings.push(`${m.type()}: ${m.text()}`));
   await page.goto(`${origin}/?pair=${PAIR}`);
   await page.locator("h1").waitFor();
   return page;
@@ -167,7 +170,8 @@ try {
   await saved(page);
   expect("damaged files on the device are replaced from the network", await isNew(page));
 } catch (error) {
-  faults.push(`after "${steps.at(-1)}": ${error.message}`);
+  const pages = context.pages().map((page) => page.locator("body").textContent().catch(String));
+  faults.push(`after "${steps.at(-1)}": ${error.message}`, `the pages show: ${await Promise.all(pages)}`, ...warnings);
 }
 await browser.close();
 server.close();
