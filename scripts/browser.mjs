@@ -331,8 +331,10 @@ export async function walk(
     for (const [i, item] of items.entries()) events.push([item, e.event, grade(of(i)), e.type]);
   };
   const opened = async (e, first) => {
-    const target = step(page).locator("form:not([hidden]) input").or(page.locator("h1")).last();
-    if (!first) must(await isFocused(target), `${e.id}: the focus is not at the exercise`);
+    const heading = page.locator("h1");
+    // A new screen has the focus at its heading. In a lesson, the learner can write at once.
+    const target = first ? heading : step(page).locator("form:not([hidden]) input").or(heading).last();
+    if (!first || entered) must(await isFocused(target), `${e.id}: the focus is not at the exercise`);
     must((await page.locator("h1").count()) === 1, `${e.id}: the page has more than one main heading`);
   };
   /** After a wrong try there is a hint, with no answer, and the learner can go on. */
@@ -512,7 +514,7 @@ export async function walk(
     return end(e, words.right);
   };
 
-  const before = (await enter()) ? undefined : 0;
+  const entered = await enter();
   const old = (await logOf(page)).length;
   await seed();
   for (let n = 0; ; n++) {
@@ -538,7 +540,7 @@ export async function walk(
       continue;
     }
     const e = made.get(await step(page).getAttribute("data-exercise"));
-    await opened(e, n === before);
+    await opened(e, n === 0);
     if (off && !wasOff && e.needs.includes(off)) {
       isOff = true;
       wasOff = true;
