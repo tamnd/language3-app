@@ -26,7 +26,7 @@ test("the scan finds a name, a code and a letter of a language", () => {
   assert.deepEqual(faults('text.replace("\u0111", "d")'), ["\u0111"]);
 });
 
-for (const file of readdirSync(src, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".ts"))) {
+for (const file of readdirSync(src, { recursive: true, encoding: "utf8" }).filter((name) => /\.tsx?$/.test(name))) {
   test(`src/${file} names no language`, () => {
     assert.deepEqual(faults(readFileSync(new URL(file, src), "utf8")), []);
   });

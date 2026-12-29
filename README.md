@@ -16,7 +16,9 @@ The app can check a pack, which is one file with a course or with the audio of a
 
 The engine saves the progress of a learner as a log of events on the device. The logs of two devices join with no conflict. [docs/progress.md](docs/progress.md) describes it.
 
-The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it. There is no app yet that uses these parts.
+The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
+
+There is one screen in the browser: the learner reads a situation and writes the sentence. It uses the packs, the answer check and the log, and it shows a preview course that no reader has read. [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. The app cannot work with no network yet.
 
 ## The repositories
 
@@ -33,13 +35,21 @@ The plan of the work is in the [milestone issues of tamnd/language3](https://git
 
 ## Run the checks
 
-You need Node 24 or later and Python 3.
+You need Node 24 or later, Python 3 and Google Chrome.
 
 ```sh
 scripts/ci.sh
 ```
 
-The script installs the packages, and then it runs the style check, the type check and the tests.
+The script installs the packages, and then it runs the style check, the type check and the tests. Last, it builds the app and uses the screen in Chrome.
+
+## Build the app
+
+```sh
+npm run build -- --packs FOLDER
+```
+
+The folder `build` then has the app as static files. `FOLDER` has the packs that `lhb pack` made. Without `--packs`, the app has the small test course.
 
 ## Help
 

@@ -9,4 +9,6 @@ npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
 npm run --silent check
 npm run --silent types
 npm test --silent
+npm run --silent build
+npm run --silent screen
 echo "ci: all checks passed"

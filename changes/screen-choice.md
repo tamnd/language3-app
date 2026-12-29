@@ -1,0 +1,3 @@
+- Added: A first screen in the browser. The learner reads a situation, writes the sentence, and gets a second try after a wrong answer. `npm run build` makes it, and it uses the packs, the answer check and the log of progress.
+- Added: [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact and not plain web components, with the sizes and the times.
+- Added: The checks open the screen in Chrome. They use only the keyboard, look for faults with axe, and stop when the code of the first load is larger than 150 KB.
