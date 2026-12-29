@@ -1,1 +1,0 @@
-- Added: The engine plans the reviews of a day with FSRS-7. An item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes the rules.
