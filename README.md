@@ -12,7 +12,9 @@ The answer check works. It says if an answer is right, and it names each differe
 
 The app can check a pack, which is one file with a course or with the audio of a unit. It refuses a file with a wrong size or a wrong hash. [docs/packs.md](docs/packs.md) describes the packs.
 
-The engine saves the progress of a learner as a log of events on the device. The logs of two devices join with no conflict. [docs/progress.md](docs/progress.md) describes it. There is no app yet that uses it.
+The engine saves the progress of a learner as a log of events on the device. The logs of two devices join with no conflict. [docs/progress.md](docs/progress.md) describes it.
+
+The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it. There is no app yet that uses these parts.
 
 ## The repositories
 
