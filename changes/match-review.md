@@ -1,1 +1,0 @@
-- Fixed: In a review, a new word that had no other word to be joined with had no exercise to read it. Now it has one.

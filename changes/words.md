@@ -1,3 +1,0 @@
-- Added: The screen Words shows each word that the learner met, with its state, one sentence and its sound.
-- Added: The search on the screen Words finds each word of the course by its text, its readings and its meanings, with marks and with no marks. It needs no network.
-- Added: `WordList` in `language3-app/words` is the list and its search.

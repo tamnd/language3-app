@@ -1,3 +1,0 @@
-- Added: Two types of exercises for a new script, `script-pick` and `script-type`. The learner sees a word and gives its reading, or sees the reading and gives the word. A course with no readings does not have them. [docs/exercises.md](docs/exercises.md) describes them.
-- Added: The learner can show or hide each reading, as pinyin, kana or Latin letters. The log keeps the choice as the setting `reading/<language>/<reading>`.
-- Added: The button "I cannot type Chinese now" moves the exercises that need another keyboard to the end of the unit. The name of the language comes from the course.
