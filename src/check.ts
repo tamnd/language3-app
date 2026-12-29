@@ -24,7 +24,8 @@ export interface Exercise {
 
 const prepared = new WeakMap<Course, { language: Language; readings: Reading[] }>();
 
-function prepare(course: Course) {
+/** The rules and the readings of a course. The first call makes them, and each later call gives the same ones. */
+export function prepare(course: Course) {
   let found = prepared.get(course);
   if (!found) {
     const language = new Language(course.rules);
@@ -61,8 +62,16 @@ export function exercise(course: Course, id: string): Exercise {
   const unit = course.units.find((u) => u.questions.some((q) => q.id === id));
   const question = unit?.questions.find((q) => q.id === id);
   if (!unit || !question) throw new Error(`the course has no question ${id}`);
+  if (!question.lines.some((line) => line.kind !== "mistake" && line.answers.length)) {
+    throw new Error(`the question ${id} has no accepted answer`);
+  }
+  return exerciseOf(course, unit.unit, question.lines);
+}
+
+/** Prepare a list of answers that is not a question of the course. The other exercises use it. */
+export function exerciseOf(course: Course, unit: string, lines: Line[]): Exercise {
   const { language, readings } = prepare(course);
-  const answers = question.lines.flatMap((line) =>
+  const answers = lines.flatMap((line) =>
     line.answers.map((text): Answer => {
       const normal = language.normal(text);
       return { text, normal, parts: language.parts(normal), line };
@@ -71,8 +80,8 @@ export function exercise(course: Course, id: string): Exercise {
   const accepted = answers.filter((a) => a.line.kind !== "mistake");
   // A right answer comes before an answer with a note when both have the same normal form.
   accepted.sort((a, b) => Number(a.line.kind === "noted") - Number(b.line.kind === "noted"));
-  if (!accepted.length) throw new Error(`the question ${id} has no accepted answer`);
-  return { unit: unit.unit, language, readings, accepted, mistakes: answers.filter((a) => a.line.kind === "mistake") };
+  if (!accepted.length) throw new Error("there is no accepted answer");
+  return { unit, language, readings, accepted, mistakes: answers.filter((a) => a.line.kind === "mistake") };
 }
 
 function result(verdict: Result["verdict"], answer: Answer, difference: Difference[] = []): Result {

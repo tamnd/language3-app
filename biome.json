@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!build",
+      "!test/courses",
       "!test/vectors",
       "!test/packs",
       "!package-lock.json",
