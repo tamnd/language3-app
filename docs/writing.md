@@ -1,6 +1,6 @@
 # Writing of characters by hand
 
-The learner writes one character in a square, stroke by stroke, with a finger, a pen or the mouse. The field checks each stroke when the pen goes up. No screen of the app uses the field yet.
+The learner writes one character in a square, stroke by stroke, with a finger, a pen or the mouse. The field checks each stroke when the pen goes up. The lesson player has a button for it at the end of each part and at the end of the unit. [player.md](player.md) describes the button.
 
 ```ts
 import { openWriting } from "language3-app/writing";
@@ -21,7 +21,7 @@ const remove = writing?.field(element, writing.characters[0], "en", (written) =>
 | The strokes of 231 Japanese characters | 69 KB |
 | The strokes of 183 Chinese characters | 169 KB |
 
-The bundler must put the field into a file of its own. For esbuild, this is the option `splitting`. `scripts/writing.mjs` uses it, and `scripts/build.mjs` does not yet. The service worker must then keep this file too, or the field does not open with no network.
+The bundler must put the field into a file of its own. For esbuild, this is the option `splitting`, and `scripts/build.mjs` uses it. The service worker keeps this file with the other files of the app, about 6 KB with gzip. It does this for each course, so the field also opens with no network. The page itself loads the file only when the learner presses the button.
 
 When the index has strokes, `keep` also puts them on the device. So they are there with no network.
 
@@ -91,7 +91,7 @@ The name is `<language>-strokes.<hash>.json`, and all pairs with the same target
 
 A pack has one source, because each source has its own order and its own licence. The Japanese order comes from KanjiVG and the Chinese order from Make Me a Hanzi. The field always shows the credit of its pack.
 
-`scripts/strokes.py` makes a pack from a folder of language3-data. `lhb pack` does not make this kind yet. An app from before this change refuses an index with the kind `strokes`. So the new app must be on the server before the first index with strokes.
+The command `lhb pack --strokes` of [language3-agent](https://github.com/tamnd/language3-agent) makes a pack from the folder `strokes` of language3-data. An app from before version 0.1.1 refuses an index with the kind `strokes`. So the new app must be on the server before the first index with strokes.
 
 ## Try it
 

@@ -7,6 +7,7 @@ import { fold, IndexedDbStore, Journal, level } from "language3-app/progress";
 
 const journal = await Journal.open(new IndexedDbStore());
 await journal.record({ kind: "answer", item: "vi-ca-phe", skill: "read", grade: "good", part: "lesson", seconds: 6 });
+await journal.recordAll(severalEventsThatBelongTogether);
 await journal.merge(eventsOfTheOtherDevice);
 level(fold(journal.events).items.get("vi-ca-phe")); // "met"
 ```

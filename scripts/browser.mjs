@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { prepare } from "../src/check.ts";
 import { checkText, checkTiles, make } from "../src/exercises/index.ts";
@@ -96,7 +96,13 @@ function zip(files) {
   return Buffer.concat([...bodies, ...list, end]);
 }
 
-/** Write packs for a test course, with a silent clip for each word, each sentence and each example of a sound. */
+/** The strokes of the tests. */
+const STROKES = resolve(import.meta.dirname, "../test/strokes");
+
+/**
+ * Write packs for a test course, with a silent clip for each word, each sentence and each example of a sound, and with
+ * the strokes when there are some for its language.
+ */
 export async function writePacks(course, folder) {
   const unit = course.units.at(-1).unit;
   const [lang, voice, licence] = [course.target, "s-f1", "CC0-1.0"];
@@ -122,6 +128,11 @@ export async function writePacks(course, folder) {
     file(audio, `${lang}-${unit}`, "zip", { kind: "audio", unit, licence }),
   ];
   await mkdir(folder, { recursive: true });
+  for (const name of (await readdir(STROKES)).filter((name) => name.startsWith(`${lang}-strokes.`))) {
+    const data = await readFile(join(STROKES, name));
+    await writeFile(join(folder, name), data);
+    files.push(file(data, `${lang}-strokes`, "json", { kind: "strokes", licence: JSON.parse(data).licence }));
+  }
   await writeFile(join(folder, files[0].name), pack);
   await writeFile(join(folder, files[1].name), audio);
   const index = { schema: 1, pair: course.pair, preview: true, files };
@@ -458,8 +469,8 @@ export async function walk(
     must(n < 500, "the unit has no end");
     const stage = await moved();
     if (stage !== "go") {
-      await seen(page, stage);
       if (n) must(await isFocused(page.locator("h1")), `the heading of ${stage} does not have the focus`);
+      await seen(page, stage);
       if (stage === "end" || stage === stop) break;
       if (stage === "rest") {
         const [more, no] = [await button("more").boundingBox(), await button("stop").boundingBox()];
@@ -517,4 +528,36 @@ export async function walk(
   }
   must(short.length === events.length, `the log has ${short.length} events, and not ${events.length}`);
   return { page, exercises: visits.size, types: Object.keys(counts), events: events.length };
+}
+
+/**
+ * Write the new characters by hand, with the button at the end of a part or of the unit. The field draws the strokes.
+ * It goes through the first `most` characters. With no network, this works too. Return the number of characters.
+ */
+export async function writeByHand(page, words, { hands, seen, most = 2 }) {
+  const button = (name) => page.getByRole("button", { name: words[name], exact: true });
+  await page.getByText(words.saved).waitFor();
+  await page.context().setOffline(true);
+  await hands.press(page, button("byHand"));
+  const head = page.locator(".hand h2");
+  await head.waitFor();
+  const total = Number((await head.textContent()).match(/\d+/g).at(-1));
+  for (let i = 1; i <= Math.min(most, total); i++) {
+    const text = words.character.replace("{number}", i).replace("{total}", total);
+    await head.getByText(text, { exact: true }).waitFor();
+    must(await isFocused(head), `${text}: the focus is not at the heading`);
+    const char = await page.locator(".hand .character").textContent();
+    const field = page.getByRole("img");
+    must((await field.getAttribute("aria-label")).includes(char), `${text}: the field is for another character`);
+    if (i === 1) await seen(page, "a character to write");
+    const next = page.locator(".writing button.main");
+    // The last stroke takes the button away.
+    while (await next.count()) await hands.press(page, next);
+    if (i === 1) await seen(page, "a character is written");
+    if (i < Math.min(most, total)) await hands.press(page, button("nextCharacter"));
+  }
+  await hands.press(page, button("closeHand"));
+  must(await isFocused(button("byHand")), "the focus does not go back to the button");
+  await page.context().setOffline(false);
+  return total;
 }

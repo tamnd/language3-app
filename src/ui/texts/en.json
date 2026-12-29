@@ -118,5 +118,14 @@
   "aloud": "{done} said aloud, and you judged them",
   "notCounted": "not counted",
   "silent": "Exercises that are not here because this app has no sound for them: {count}",
-  "restart": "Start again"
+  "restart": "Start again",
+  "byHand": "Write the new characters by hand",
+  "byHandWhy": "You do not need this for the unit. It helps you to remember the characters.",
+  "strokesLoad": "The strokes are loading.",
+  "noStrokes": "The strokes did not load. Check the network, and then try again.",
+  "noCharacters": "There are no strokes for these words yet.",
+  "character": "Character {number} of {total}",
+  "inWord": "In the word:",
+  "nextCharacter": "Next character",
+  "closeHand": "Stop writing"
 }

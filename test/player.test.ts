@@ -420,6 +420,30 @@ test("a place with an answer that does not fit its exercise starts the unit agai
   assert.deepEqual([step(player).part, step(player).number, step(player).exercise.type], [1, 1, "show"]);
 });
 
+test("each part gives its new words, and the end gives all of them, also after the page opens again", async () => {
+  const { player, again } = await open();
+  const { exercises } = make(full, UNIT, "seed");
+  const news = exercises.flatMap((e) => (e.type === "show" ? [e.word.id] : []));
+  const ids = (p: Player) => p.met.map((w) => w.id);
+  const found: string[] = [];
+  let shown: string[] = [];
+  while (player.view.kind !== "end") {
+    if (player.view.kind === "rest") {
+      assert.deepEqual(ids(player), shown);
+      assert.deepEqual(ids(again()), shown);
+      found.push(...shown);
+      shown = [];
+      await player.next();
+    } else {
+      const { exercise: e } = step(player);
+      if (e.type === "show") shown.push(e.word.id);
+      await right(player);
+    }
+  }
+  assert.deepEqual([...found, ...shown].sort(), [...news].sort());
+  assert.deepEqual(ids(player).sort(), [...news].sort());
+});
+
 test("the unit can start again from its end", async () => {
   const { player } = await open({ only: isType("say-in") });
   await until(player, "end");
@@ -460,4 +484,19 @@ test("the screen learns when the log is not saved", async () => {
     "options" in e ? player.pick(e.answer) : e.type === "match" ? player.join(e.answer) : player.write(rightText(e));
   await assert.rejects(done, /disk/);
   assert.equal(step(player).phase, "done");
+});
+
+test("a fast learner speaks two times, and the events stay in the order of the exercises", async () => {
+  const spoken = make(full, UNIT, "seed").exercises.filter((e) => e.needs.includes("speak") && e.event);
+  const many = spoken.find((e) => e.items.length > 1) as Made;
+  const next = spoken.find((e) => e !== many) as Made;
+  const { player, journal } = await open({ only: (e) => e.id === many.id || e.id === next.id });
+  const order = [step(player).exercise];
+  const first = player.speak(true);
+  order.push(step(player).exercise);
+  await Promise.all([first, player.speak(true)]);
+  assert.deepEqual(
+    journal.events.flatMap((e) => (e.kind === "answer" ? [e.item] : [])),
+    order.flatMap((e) => e.items),
+  );
 });
