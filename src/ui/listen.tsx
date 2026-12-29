@@ -3,12 +3,12 @@ import { useState } from "preact/hooks";
 import type { Clip as Wanted } from "../exercises/types.ts";
 import { type Clip, clipOf } from "../packs/clips.ts";
 import { play } from "./sound.ts";
-import { useStage } from "./stage.ts";
+import { useTexts } from "./stage.ts";
 import { t } from "./words.ts";
 
 /** The clip that an exercise wants, when this device has it. */
 export function useClip(wanted: Wanted | undefined): Clip | undefined {
-  const { clips } = useStage();
+  const { clips } = useTexts();
   return wanted && clips && clipOf(clips, wanted.of, wanted.text);
 }
 
@@ -47,7 +47,7 @@ export function Listen({ clip: wanted, children, quiet = false, main = false }: 
 
 /** Say that a voice is not the voice of a person. */
 export function VoiceNote({ clips: wanted }: { clips: (Wanted | undefined)[] }) {
-  const { clips } = useStage();
+  const { clips } = useTexts();
   const computer = wanted.some((w) => w && clips && clipOf(clips, w.of, w.text)?.kind === "synthetic");
   return computer ? <p class="note">{t("computer")}</p> : null;
 }

@@ -9,16 +9,17 @@ import { Path } from "./path.tsx";
 import { Lesson } from "./screen.tsx";
 import { silence } from "./sound.ts";
 import { Today } from "./today.tsx";
+import { Words } from "./word-list.tsx";
 import { t } from "./words.ts";
 
-type Route = { screen: "today" | "path" | "review" } | { screen: "lesson"; unit: string };
+type Route = { screen: "today" | "path" | "words" | "review" } | { screen: "lesson"; unit: string };
 
 export const toLesson = (unit: string) => `#lesson/${unit}`;
 
 /** The screen that the address names. When the course does not have it, this is the screen Today. */
 function routeOf(hash: string, units: readonly string[]): Route {
   const [screen, unit = ""] = hash.slice(1).split("/");
-  if (screen === "path" || screen === "review") return { screen };
+  if (screen === "path" || screen === "words" || screen === "review") return { screen };
   return screen === "lesson" && units.includes(unit) ? { screen, unit } : { screen: "today" };
 }
 
@@ -71,8 +72,9 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
     };
   }, []);
 
-  const shows = screen === "today" || screen === "path";
-  const day = useMemo(() => (shows ? now() : undefined), [shows, news, clips]);
+  const plans = screen === "today" || screen === "path";
+  const shows = plans || screen === "words";
+  const day = useMemo(() => (plans ? now() : undefined), [plans, news, clips]);
   // A review has only exercises with sounds of this device, so it waits until the app knows them.
   const player = useMemo(() => {
     if (shows || (screen === "review" && !has)) return undefined;
@@ -95,7 +97,7 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
   const first = useRef(true);
   const open = `${screen}/${unit}/${!!player}`;
   useLayoutEffect(() => {
-    const name = { today: t("today"), path: t("path"), review: t("review"), lesson: unit && unitName(unit) }[screen];
+    const name = screen === "lesson" ? unit && unitName(unit) : t(screen);
     document.title = `${name} | ${course.name} | Language 3.0`;
     if (!first.current) {
       scrollTo(0, 0);
@@ -105,7 +107,7 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
     return silence;
   }, [open]);
 
-  const link = (to: "today" | "path") => (
+  const link = (to: "today" | "path" | "words") => (
     <a href={`#${to}`} aria-current={screen === to ? "page" : undefined}>
       {t(to)}
     </a>
@@ -115,6 +117,7 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
       <nav aria-label={t("screens")}>
         {link("today")}
         {link("path")}
+        {link("words")}
       </nav>
       {preview && <p class="preview">{t("preview")}</p>}
       {screen === "today" && day && (
@@ -124,6 +127,7 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
         </>
       )}
       {screen === "path" && day && <Path course={course} units={day.units} />}
+      {screen === "words" && <Words course={course} journal={journal} clips={clips} news={news} />}
       {player && <Lesson key={open} player={player} clips={clips} writing={writing} keep={keep} />}
       {!shows && !player && (
         <h1 tabIndex={-1} class="note">

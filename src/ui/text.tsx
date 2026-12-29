@@ -2,7 +2,7 @@ import type { ScriptPick, ScriptType, ShownSentence, ShownWord } from "../exerci
 import type { Clip } from "../exercises/types.ts";
 import type { Piece } from "../player/index.ts";
 import { Listen } from "./listen.tsx";
-import { useStage } from "./stage.ts";
+import { useStage, useTexts } from "./stage.ts";
 import { t } from "./words.ts";
 
 /** The language of a reading. Its letters can be other letters than those of the language. */
@@ -11,7 +11,7 @@ export const langOf = (target: string, reading: string) =>
 
 /** A text in the language that the learner learns. A screen reader takes the voice of this language. */
 export function New({ children, reading = false }: { children: string; reading?: boolean }) {
-  const { target } = useStage().player.course;
+  const { target } = useTexts().course;
   return (
     <bdi class="new" lang={reading ? langOf(target, children) : target}>
       {children}
@@ -21,18 +21,18 @@ export function New({ children, reading = false }: { children: string; reading?:
 
 /** A text of the course in the language of the learner. */
 export function Own({ children }: { children: string }) {
-  const { course } = useStage().player;
+  const { course } = useTexts();
   return <bdi lang={course.source}>{children}</bdi>;
 }
 
 /** The readings of a word or of a sentence, for a learner who cannot read the characters yet. The learner can hide them. */
 export function Readings({ of }: { of: Record<string, string | string[]> }) {
-  const { player } = useStage();
-  const shown = Object.entries(of).filter(([name]) => player.shows(name));
+  const { course, shows } = useTexts();
+  const shown = Object.entries(of).filter(([name]) => shows(name));
   return shown.map(([name, reading]) => {
     const text = [reading].flat().join(" ");
     return (
-      <span key={name} class="reading" lang={langOf(player.course.target, text)}>
+      <span key={name} class="reading" lang={langOf(course.target, text)}>
         {text}
       </span>
     );
@@ -119,16 +119,16 @@ export function Sentence({ of, at, meaning = true }: { of: ShownSentence; at?: n
 }
 
 /** A button that plays a text and shows it. */
-export const ListenTo = ({ clip }: { clip: Clip | undefined }) =>
+export const ListenTo = ({ clip, quiet = false }: { clip: Clip | undefined; quiet?: boolean }) =>
   clip ? (
-    <Listen clip={clip}>
+    <Listen clip={clip} quiet={quiet}>
       {t("listenTo")} <New>{clip.text}</New>
     </Listen>
   ) : null;
 
 /** The text of a sentence. The word at the place `at` is strong. */
 function Marked({ of, at }: { of: ShownSentence; at: number | undefined }) {
-  const { course } = useStage().player;
+  const { course } = useTexts();
   let from = 0;
   for (const word of of.words.slice(0, at ?? 0)) from = Math.max(from, of.text.indexOf(word, from) + word.length);
   const word = at === undefined ? "" : (of.words[at] ?? "");
@@ -144,7 +144,7 @@ function Marked({ of, at }: { of: ShownSentence; at: number | undefined }) {
 }
 
 export function Pieces({ of, reading }: { of: Piece[]; reading: boolean }) {
-  const { target } = useStage().player.course;
+  const { target } = useTexts().course;
   const text = of.map((piece) => piece.text).join("");
   return (
     <p lang={reading ? langOf(target, text) : target} dir="auto" class="new">
