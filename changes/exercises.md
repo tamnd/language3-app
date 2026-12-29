@@ -1,1 +1,0 @@
-- Added: `make` makes the exercises of a unit from the data of a course, in 14 types. The same seed gives the same exercises, and each type that a unit cannot give has a reason. [docs/exercises.md](docs/exercises.md) describes them.

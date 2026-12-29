@@ -399,6 +399,27 @@ test("a place with exercises that the course does not have any more goes on with
   assert.equal(step(player).exercise.type, "say-in");
 });
 
+test("a wrong answer goes away with its exercise when the course does not have the exercise any more", async () => {
+  // The next exercise has options, and it cannot check a text.
+  const keeper = new Memory();
+  const { player } = await open({ only: isType("say-in", "hear-pick"), keeper });
+  const place = JSON.parse(keeper.text ?? "");
+  const pick = place.parts[0].find((id: string) => id.includes("hear-pick"));
+  assert.ok(pick && player);
+  const change = { parts: [["old/exercise", pick]], tried: [{ verdict: "wrong", given: "qqq" }] };
+  keeper.text = JSON.stringify({ ...place, ...change });
+  const { player: next } = await open({ keeper });
+  assert.deepEqual([step(next).exercise.id, step(next).phase], [pick, "ask"]);
+});
+
+test("a place with an answer that does not fit its exercise starts the unit again", async () => {
+  const keeper = new Memory();
+  await open({ only: isType("hear-pick"), keeper });
+  keeper.text = JSON.stringify({ ...JSON.parse(keeper.text ?? ""), tried: [{ verdict: "wrong", given: "qqq" }] });
+  const { player } = await open({ keeper });
+  assert.deepEqual([step(player).part, step(player).number, step(player).exercise.type], [1, 1, "show"]);
+});
+
 test("the unit can start again from its end", async () => {
   const { player } = await open({ only: isType("say-in") });
   await until(player, "end");

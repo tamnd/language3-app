@@ -5,11 +5,11 @@ import type { Course } from "../types.ts";
 
 const SCHEMA = 1;
 const NAME = /^[a-z0-9-]+\.([0-9a-f]{16})\.(json|zip)$/;
-const ENDS = { course: "json", audio: "zip" } as const;
+const ENDS = { course: "json", audio: "zip", strokes: "json" } as const;
 
 export interface PackFile {
   name: string;
-  kind: "course" | "audio";
+  kind: keyof typeof ENDS;
   /** The unit of the audio. */
   unit?: string;
   /** The name of the licence. With null, nobody has chosen a licence, so all rights are reserved. */
@@ -70,7 +70,7 @@ function packFile(x: unknown): PackFile {
   const bad = (field: string) => new PackError("format", `a file of the index has a wrong field \`${field}\``);
   if (!isRecord(x)) throw bad("files");
   const { name, kind, unit, licence, size, sha256 } = x;
-  if (kind !== "course" && kind !== "audio") throw bad("kind");
+  if (kind !== "course" && kind !== "audio" && kind !== "strokes") throw bad("kind");
   if (typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256)) throw bad("sha256");
   // The name becomes a part of an address and a key of the storage, so it can have no path.
   const parts = typeof name === "string" ? NAME.exec(name) : null;
@@ -78,7 +78,7 @@ function packFile(x: unknown): PackFile {
   if (!Number.isSafeInteger(size) || (size as number) <= 0) throw bad("size");
   if (!isTextOrNull(licence)) throw bad("licence");
   const file: PackFile = { name: name as string, kind, licence, size: size as number, sha256 };
-  if (kind === "course") return file;
+  if (kind !== "audio") return file;
   if (typeof unit !== "string") throw bad("unit");
   return { ...file, unit };
 }

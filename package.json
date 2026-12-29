@@ -1,6 +1,6 @@
 {
   "name": "language3-app",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "The app of Language 3.0 and its engine",
   "license": "MIT",
   "private": true,
@@ -15,7 +15,8 @@
     "./packs": "./src/packs/index.ts",
     "./player": "./src/player/index.ts",
     "./progress": "./src/progress/index.ts",
-    "./review": "./src/review/index.ts"
+    "./review": "./src/review/index.ts",
+    "./writing": "./src/writing/index.ts"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -23,7 +24,8 @@
     "types": "tsc && tsc -p src/worker",
     "test": "node --test 'test/*.test.ts'",
     "screen": "node scripts/screen.mjs",
-    "offline": "node scripts/offline.mjs"
+    "offline": "node scripts/offline.mjs",
+    "writing": "node scripts/writing.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

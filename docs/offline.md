@@ -9,7 +9,7 @@ The browser has a storage for web pages, and the app uses it for two things:
 | Name in the storage | Content | Who writes it |
 | --- | --- | --- |
 | `app-<version>` | The code, the style and the texts of the app | The service worker, when the browser installs it |
-| `packs` | The index and the course of a pair, and the audio of its units | The page, after the first draw of the screen |
+| `packs` | The index and the course of a pair, its strokes if it has them, and the audio of its units | The page, after the first draw of the screen |
 
 A service worker is a small program that the browser runs between the page and the network. Ours is `src/worker/worker.ts`. It answers from the device when it can, and it asks the network for all other files.
 

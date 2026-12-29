@@ -22,6 +22,8 @@ The engine plans the reviews of each day with FSRS-7. Each item has its own memo
 
 The lesson player leads a learner through one unit from start to end, with a finger or with a keyboard. After a mistake it gives a hint first and the answer second. It shows a preview course that no reader has read, no learner has used it, and we did not test it with a real screen reader. [docs/player.md](docs/player.md) describes it, and [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 
+A field for writing by hand checks the order and the direction of the strokes of a character. Its code and its strokes load only for a course that has strokes. No screen uses it yet. [docs/writing.md](docs/writing.md) describes it.
+
 ## The repositories
 
 | Repository | Content |

@@ -117,9 +117,15 @@ export class Player {
     this.#keeper = keeper;
     this.#now = now;
     this.#seed = seed;
-    this.#begin(readPlace(keeper.get()) ?? this.#fresh());
-    // The page can load the unit again, so an event that is not saved here is not important.
-    this.#open().catch(() => {});
+    const place = readPlace(keeper.get());
+    try {
+      this.#begin(place ?? this.#fresh());
+      // The page can load the unit again, so an event that is not saved here is not important.
+      this.#open().catch(() => {});
+    } catch {
+      // The place does not fit the course, for example after an update of the course.
+      this.restart();
+    }
   }
 
   /** Start the unit from its first exercise, with new sentences and a new order. */
@@ -142,7 +148,10 @@ export class Player {
     // The course can be another one than at the last visit.
     const keep = (list: string[]) => list.filter((id) => made.has(id));
     this.#made = made;
-    this.#place = { ...place, parts: place.parts.map(keep), waiting: keep(place.waiting), silent: keep(place.silent) };
+    const lists = { parts: place.parts.map(keep), waiting: keep(place.waiting), silent: keep(place.silent) };
+    // The attempts belong to one exercise. They go away with it.
+    const same = lists.parts[place.part]?.[0] === place.parts[place.part]?.[0];
+    this.#place = { ...place, ...lists, tried: same ? place.tried : [] };
   }
 
   #save(): void {
