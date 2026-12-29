@@ -1,0 +1,52 @@
+units:
+  - unit: a1-u03
+    words:
+      - {text: 水, readings: {kana: みず, romaji: mizu}}
+      - {text: を, readings: {kana: を, romaji: o}}
+      - {text: ください, readings: {kana: ください, romaji: kudasai}}
+      - {text: コーヒー, readings: {kana: コーヒー, romaji: kōhī}}
+      - {text: お茶, readings: {kana: おちゃ, romaji: ocha}}
+      - {text: お願いします, readings: {kana: おねがいします, romaji: onegaishimasu}}
+      - {text: 一つ, readings: {kana: ひとつ, romaji: hitotsu}}
+    questions:
+      - id: ja-a1-u03-q01
+        answers:
+          - (水 | お茶)を[一つ](ください | お願いします)
+          - '~ (水 | お茶)[を]ちょうだい :: friend'
+          - '! 水がください :: ga-o'
+      - id: ja-a1-u03-q02
+        answers:
+          - コーヒーをください
+  - unit: a1-u05
+    questions:
+      - id: ja-a1-u05-q01
+        answers:
+          - 水をください
+  - unit: a2-u01
+    questions:
+      - id: ja-a2-u01-q01
+        answers:
+          - 水をください
+texts: [ｺｰﾋｰをください。, 水 を ください, 「水」, がぎ, コーヒー・水]
+cases:
+  - {q: ja-a1-u03-q01, attempt: 水をください, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: 水を、ください。, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: お茶を一つお願いします, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: みずをください, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: おちゃをひとつおねがいします, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: お茶をひとつください, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: mizu o kudasai, verdict: right}
+  - {q: ja-a1-u03-q01, attempt: Ocha o onegaishimasu., verdict: right}
+  - {q: ja-a1-u03-q01, attempt: 水ちょうだい, verdict: right-with-note, note: friend}
+  - {q: ja-a1-u03-q01, attempt: みずちょうだい, verdict: right-with-note, note: friend}
+  - {q: ja-a1-u03-q01, attempt: 水がください, verdict: wrong, note: ga-o, difference: [word 1 が > を]}
+  - {q: ja-a1-u03-q01, attempt: みずがください, verdict: wrong, note: ga-o}
+  - {q: ja-a1-u03-q01, attempt: みずおください, verdict: wrong, difference: [word 1 お > を]}
+  - {q: ja-a1-u03-q01, attempt: mizu o kudasi, verdict: wrong, difference: [word 2 kudasi > kudasai]}
+  - {q: ja-a1-u03-q01, attempt: 水ください, verdict: wrong, difference: [missing 1  > を]}
+  - {q: ja-a1-u03-q01, attempt: ください水を, verdict: wrong, difference: [order 0 ください水を > 水をください]}
+  - {q: ja-a1-u03-q02, attempt: ｺｰﾋｰをください, verdict: right}
+  - {q: ja-a1-u03-q02, attempt: kōhī o kudasai, verdict: right}
+  - {q: ja-a1-u05-q01, attempt: みずをください, verdict: right}
+  - {q: ja-a1-u05-q01, attempt: mizu o kudasai, verdict: almost, difference: [script 0 mizu o kudasai > 水をください]}
+  - {q: ja-a2-u01-q01, attempt: みずをください, verdict: almost, difference: [script 0 みずをください > 水をください]}

@@ -1,0 +1,47 @@
+units:
+  - unit: a1-u03
+    words:
+      - {text: coffee}
+      - {text: tea}
+      - {text: drink, forms: [drinks]}
+      - {text: table}
+      - {text: cable}
+    questions:
+      - id: en-a1-u03-q01
+        answers:
+          - (Can | Could) I have (a | one) coffee[, please]
+          - I'd like (a | one) coffee[, please]
+          - '~ Give me a coffee[, please] :: direct'
+          - '! I like a coffee, please :: like'
+      - id: en-a1-u03-q02
+        answers:
+          - She drinks two coffees
+      - id: en-a1-u03-q03
+        answers:
+          - My favorite color is green
+          - This is my table
+          - I don't drink tea
+texts: [I’m here, I'M HERE, 'Can''t you?', colour, re-do, ‘tea’, don’t]
+cases:
+  - {q: en-a1-u03-q01, attempt: 'Can I have a coffee, please?', verdict: right}
+  - {q: en-a1-u03-q01, attempt: could i have one coffee, verdict: right}
+  - {q: en-a1-u03-q01, attempt: I would like a coffee, verdict: right}
+  - {q: en-a1-u03-q01, attempt: 'I’d like a coffee, please.', verdict: right}
+  - {q: en-a1-u03-q01, attempt: 'Give me a coffee, please', verdict: right-with-note, note: direct}
+  - {q: en-a1-u03-q01, attempt: I like a coffee please, verdict: wrong, note: like, difference: [missing 1  > would]}
+  - {q: en-a1-u03-q01, attempt: Can I have a cofee, verdict: almost, difference: [typo 4 cofee > coffee]}
+  - {q: en-a1-u03-q01, attempt: Can I have a coffee plaese, verdict: almost, difference: [typo 5 plaese > please]}
+  - {q: en-a1-u03-q01, attempt: Can I hav a coffee, verdict: wrong, difference: [word 2 hav > have]}
+  - {q: en-a1-u03-q01, attempt: Can I have a cofee plese, verdict: wrong, difference: [typo 4 cofee > coffee, typo 5 plese > please]}
+  - {q: en-a1-u03-q01, attempt: Can I have coffee, verdict: wrong, difference: [missing 3  > a]}
+  - {q: en-a1-u03-q01, attempt: I can have a coffee, verdict: wrong, difference: [order 0 i can > can i]}
+  - {q: en-a1-u03-q01, attempt: Can I have a tea, verdict: wrong, difference: [word 4 tea > coffee]}
+  - {q: en-a1-u03-q01, attempt: Can I please have a coffee, verdict: wrong, difference: [order 2 please have a coffee > have a coffee please]}
+  - {q: en-a1-u03-q02, attempt: She drink two coffee, verdict: wrong, difference: [ending 1 drink > drinks, ending 3 coffee > coffees]}
+  - {q: en-a1-u03-q02, attempt: She drinking two coffees, verdict: wrong, difference: [ending 1 drinking > drinks]}
+  - {q: en-a1-u03-q02, attempt: She drinks two cofees, verdict: almost, difference: [typo 3 cofees > coffees]}
+  - {q: en-a1-u03-q03, attempt: My favourite colour is green, verdict: right}
+  - {q: en-a1-u03-q03, attempt: This is my cable, verdict: wrong, difference: [word 3 cable > table]}
+  - {q: en-a1-u03-q03, attempt: This is my tabel, verdict: almost, difference: [typo 3 tabel > table]}
+  - {q: en-a1-u03-q03, attempt: I do not drink tea, verdict: right}
+  - {q: en-a1-u03-q03, attempt: I dont drink tea, verdict: wrong, difference: [missing 1  > do, word 2 dont > not]}

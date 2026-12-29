@@ -1,0 +1,1352 @@
+{
+ "language": "Chinese",
+ "course": {
+  "rules": {
+   "spaces": "none",
+   "fold": "NFKC",
+   "case": "ignore",
+   "typo_from": 0,
+   "readings": {
+    "pinyin": {
+     "marks": {
+      "tone": [
+       "U+0304",
+       "U+0301",
+       "U+030C",
+       "U+0300"
+      ]
+     },
+     "digits": {
+      "1": "U+0304",
+      "2": "U+0301",
+      "3": "U+030C",
+      "4": "U+0300",
+      "5": ""
+     },
+     "same": {
+      "letters": {
+       "v": "ü",
+       "u:": "ü"
+      }
+     },
+     "accept_until": "a1-u20",
+     "show_until": "a1-u07"
+    }
+   }
+  },
+  "units": [
+   {
+    "unit": "a1-u03",
+    "words": [
+     {
+      "text": "我",
+      "readings": {
+       "pinyin": "wǒ"
+      }
+     },
+     {
+      "text": "要",
+      "readings": {
+       "pinyin": "yào"
+      }
+     },
+     {
+      "text": "一",
+      "readings": {
+       "pinyin": "yī"
+      }
+     },
+     {
+      "text": "杯",
+      "readings": {
+       "pinyin": "bēi"
+      }
+     },
+     {
+      "text": "茶",
+      "readings": {
+       "pinyin": "chá"
+      }
+     },
+     {
+      "text": "咖啡",
+      "readings": {
+       "pinyin": "kāfēi"
+      }
+     },
+     {
+      "text": "牛奶",
+      "readings": {
+       "pinyin": "niúnǎi"
+      }
+     },
+     {
+      "text": "绿",
+      "readings": {
+       "pinyin": "lǜ"
+      }
+     },
+     {
+      "text": "的",
+      "readings": {
+       "pinyin": "de"
+      }
+     },
+     {
+      "text": "谢谢",
+      "readings": {
+       "pinyin": "xièxie"
+      }
+     }
+    ],
+    "sentences": [
+     {
+      "words": [
+       "我",
+       "要",
+       "一",
+       "杯",
+       "茶"
+      ],
+      "readings": {
+       "pinyin": [
+        "wǒ",
+        "yào",
+        "yì",
+        "bēi",
+        "chá"
+       ]
+      }
+     }
+    ],
+    "questions": [
+     {
+      "id": "zh-a1-u03-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "我要一杯茶",
+         "我要一杯 咖啡",
+         "要一杯茶",
+         "要一杯 咖啡"
+        ]
+       },
+       {
+        "kind": "noted",
+        "note": "short",
+        "text": "About short.",
+        "answers": [
+         "来一杯茶",
+         "来一杯 咖啡"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "classifier",
+        "text": "About classifier.",
+        "answers": [
+         "我要一茶"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "zh-a1-u03-q02",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "我要绿的"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "谢谢"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "zh-a1-u03-q03",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "我要5杯茶"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "unit": "a2-u01",
+    "questions": [
+     {
+      "id": "zh-a2-u01-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "我要一杯茶"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [],
+    "sentences": []
+   }
+  ]
+ },
+ "normal": [
+  [
+   "我要，一杯茶。",
+   "我要一杯茶"
+  ],
+  [
+   "我 要 一杯 茶",
+   "我要一杯茶"
+  ],
+  [
+   "ＡＢＣ 茶？",
+   "abc茶"
+  ],
+  [
+   "５杯",
+   "5杯"
+  ],
+  [
+   "「茶」",
+   "茶"
+  ],
+  [
+   "我要一杯茶",
+   "我要一杯茶"
+  ],
+  [
+   "我要一杯 咖啡",
+   "我要一杯咖啡"
+  ],
+  [
+   "要一杯茶",
+   "要一杯茶"
+  ],
+  [
+   "要一杯 咖啡",
+   "要一杯咖啡"
+  ],
+  [
+   "来一杯茶",
+   "来一杯茶"
+  ],
+  [
+   "来一杯 咖啡",
+   "来一杯咖啡"
+  ],
+  [
+   "我要一茶",
+   "我要一茶"
+  ],
+  [
+   "我要绿的",
+   "我要绿的"
+  ],
+  [
+   "谢谢",
+   "谢谢"
+  ],
+  [
+   "我要5杯茶",
+   "我要5杯茶"
+  ],
+  [
+   "要 一杯 咖啡。",
+   "要一杯咖啡"
+  ],
+  [
+   "我要，一杯茶！",
+   "我要一杯茶"
+  ],
+  [
+   "wǒ yào yì bēi chá",
+   "wǒyàoyìbēichá"
+  ],
+  [
+   "Wǒ yào yī bēi chá.",
+   "wǒyàoyībēichá"
+  ],
+  [
+   "wo3 yao4 yi1 bei1 cha2",
+   "wo3yao4yi1bei1cha2"
+  ],
+  [
+   "wo3yao4yi4bei1cha2",
+   "wo3yao4yi4bei1cha2"
+  ],
+  [
+   "wǒ yào yì bēi kā fēi",
+   "wǒyàoyìbēikāfēi"
+  ],
+  [
+   "我要一杯 chá",
+   "我要一杯chá"
+  ],
+  [
+   "wǒ yào yì chá",
+   "wǒyàoyìchá"
+  ],
+  [
+   "wǒ yào yì bēi chā",
+   "wǒyàoyìbēichā"
+  ],
+  [
+   "wo3 yao4 yi1 bei1 cha4",
+   "wo3yao4yi1bei1cha4"
+  ],
+  [
+   "wo yao yi bei cha",
+   "woyaoyibeicha"
+  ],
+  [
+   "wǒ yào yì bēi cá",
+   "wǒyàoyìbēicá"
+  ],
+  [
+   "wǒ yào bēi chá",
+   "wǒyàobēichá"
+  ],
+  [
+   "我要一杯牛奶",
+   "我要一杯牛奶"
+  ],
+  [
+   "一杯茶我要",
+   "一杯茶我要"
+  ],
+  [
+   "wo3 yao4 lv4 de5",
+   "wo3yao4lv4de5"
+  ],
+  [
+   "wo3 yao4 lu:4 de",
+   "wo3yao4lu4de"
+  ],
+  [
+   "wǒ yào lǜ de",
+   "wǒyàolǜde"
+  ],
+  [
+   "xie4xie5",
+   "xie4xie5"
+  ],
+  [
+   "xièxie",
+   "xièxie"
+  ],
+  [
+   "我要５杯茶",
+   "我要5杯茶"
+  ],
+  [
+   "wǒ yào 5 bēi chá",
+   "wǒyào5bēichá"
+  ],
+  [
+   "Ya谢’ÁＢ。要来'ＡHĀw　ÈǜDdĀ我Ccī",
+   "ya谢áb要来ahāwèǜddā我ccī"
+  ],
+  [
+   "o牛ÌÈLb谢Bēi",
+   "o牛ìèlb谢bēi"
+  ],
+  [
+   "。h.来O，Ì一ID　vǛ'奶ĪK我咖",
+   "h来oì一idvǜ奶īk我咖"
+  ],
+  [
+   "ＡX\tàK一Wa",
+   "axàk一wa"
+  ],
+  [
+   "ǒW咖āWy杯",
+   "ǒw咖āwy杯"
+  ],
+  [
+   "DＢ? Ī",
+   "dbī"
+  ],
+  [
+   "的我我茶kìì杯! cW",
+   "的我我茶kìì杯cw"
+  ],
+  [
+   "杯Ā·W’啡B",
+   "杯āw啡b"
+  ],
+  [
+   "i我OÈ牛，",
+   "i我oè牛"
+  ],
+  [
+   "Ā'aī啡’KǜèdIF。杯",
+   "āaī啡kǜèdif杯"
+  ],
+  [
+   "u，咖ēＡ，奶杯啡",
+   "u咖ēa奶杯啡"
+  ],
+  [
+   "bUW　-　Ǜ要?F’Bv杯Á我K要á来ＢǛ",
+   "buwǜ要fbv杯á我k要á来bǜ"
+  ],
+  [
+   "áyÈ?dＡ牛咖X茶我我Ǜ要yXf啡啡Ａ来?一,",
+   "áyèda牛咖x茶我我ǜ要yxf啡啡a来一"
+  ],
+  [
+   "Lk咖来kＢdb",
+   "lk咖来kbdb"
+  ],
+  [
+   "e’Ē·'谢茶Ａ",
+   "eē谢茶a"
+  ],
+  [
+   "DǑ绿Ǜ要谢ilb咖xO茶hby茶",
+   "dǒ绿ǜ要谢ilb咖xo茶hby茶"
+  ],
+  [
+   "谢·wYＣ杯牛l'茶ＣD来īＢ？？E一要",
+   "谢wyc杯牛l茶cd来ībe一要"
+  ],
+  [
+   "ＡĒＣÁ'谢",
+   "aēcá谢"
+  ],
+  [
+   "X我奶ēL我ǛＡvＢfL杯W谢，WĀ",
+   "x我奶ēl我ǜavbfl杯w谢wā"
+  ],
+  [
+   "A要D Ａ",
+   "a要da"
+  ],
+  [
+   "Ā我来byu茶要īèY要A杯 茶",
+   "ā我来byu茶要īèy要a杯茶"
+  ],
+  [
+   "牛c一杯ÁH谢.iÈＣ的来I茶　 要ＡeW绿绿",
+   "牛c一杯áh谢ièc的来i茶要aew绿绿"
+  ],
+  [
+   "CKW牛　我Ǒì要\t,Ｃ-啡ǜ茶i一WＢ",
+   "ckw牛我ǒì要c啡ǜ茶i一wb"
+  ],
+  [
+   "　FU要'咖àāW",
+   "fu要咖àāw"
+  ],
+  [
+   "ＡuĒ啡WＡ茶ìＣakU",
+   "auē啡wa茶ìcaku"
+  ],
+  [
+   "E我cĀ?？Y奶cBckC牛的一　aＣ啡.",
+   "e我cāy奶cbckc牛的一ac啡"
+  ],
+  [
+   "īǛC",
+   "īǜc"
+  ],
+  [
+   "啡o谢一ÀcX。ＡIx来.ＣÀ,V的Àì茶Īi",
+   "啡o谢一àcxaix来càv的àì茶īi"
+  ],
+  [
+   "？ àvi杯Ǒ茶OL咖Fì杯kD",
+   "àvi杯ǒ茶ol咖fì杯kd"
+  ],
+  [
+   "Y我Wi啡DD咖的w奶 Ávā",
+   "y我wi啡dd咖的w奶ávā"
+  ],
+  [
+   "Ēī？我ÈBW来KàìE",
+   "ēī我èbw来kàìe"
+  ],
+  [
+   "fＣ。",
+   "fc"
+  ],
+  [
+   "āEÁ杯",
+   "āeá杯"
+  ],
+  [
+   "，一hÌ的eL-",
+   "一hì的el"
+  ],
+  [
+   "ìīux\toＣ茶fhÁV咖的DOì",
+   "ìīuxoc茶fháv咖的doì"
+  ],
+  [
+   "Ā来谢ÁC",
+   "ā来谢ác"
+  ],
+  [
+   "è E。　WĒXx茶",
+   "èewēxx茶"
+  ],
+  [
+   "茶来!U奶UWwÁvＣ咖",
+   "茶来u奶uwwávc咖"
+  ],
+  [
+   "cW要VLa绿杯",
+   "cw要vla绿杯"
+  ],
+  [
+   "u",
+   "u"
+  ],
+  [
+   "àī我Ǜ?来U",
+   "àī我ǜ来u"
+  ],
+  [
+   "Ǒ　ＡvĀ",
+   "ǒavā"
+  ],
+  [
+   "á",
+   "á"
+  ],
+  [
+   "来!uāè,ĒXY!YìA·w-一谢啡È我",
+   "来uāèēxyyìaw一谢啡è我"
+  ],
+  [
+   "ēKKYW一IＡdǒ茶CǒfÁ。ē绿",
+   "ēkkyw一iadǒ茶cǒfáē绿"
+  ],
+  [
+   "要Cc?我b",
+   "要cc我b"
+  ],
+  [
+   "'",
+   ""
+  ],
+  [
+   "杯一我我À杯VǛx",
+   "杯一我我à杯vǜx"
+  ],
+  [
+   "àà,àÁ’LfXB。我ＣVīǛFX,ＡU杯",
+   "àààálfxb我cvīǜfxau杯"
+  ],
+  [
+   "ā的 牛ē？bÈI?我w",
+   "ā的牛ēbèi我w"
+  ],
+  [
+   "iＡ绿我我àDwＢ谢f一。ＡIē",
+   "ia绿我我àdwb谢f一aiē"
+  ],
+  [
+   "我H",
+   "我h"
+  ],
+  [
+   "咖ē杯À来eK",
+   "咖ē杯à来ek"
+  ],
+  [
+   "Ǒ的Y·LE的EìDe咖h",
+   "ǒ的yle的eìde咖h"
+  ],
+  [
+   "谢Ｃ",
+   "谢c"
+  ],
+  [
+   "茶谢",
+   "茶谢"
+  ],
+  [
+   "ī　。X杯E.aI一.ÈfE w!ＢÀ啡Ǒ咖来ī",
+   "īx杯eai一èfewbà啡ǒ咖来ī"
+  ],
+  [
+   "Lá",
+   "lá"
+  ],
+  [
+   "O绿-一一ÀĀHxLYK一wo",
+   "o绿一一àāhxlyk一wo"
+  ],
+  [
+   "WXĒc的LVĀ!一奶Wǒ",
+   "wxēc的lvā一奶wǒ"
+  ],
+  [
+   "要AcǑá的？Ｂ è杯Y谢我OＢA",
+   "要acǒá的bè杯y谢我oba"
+  ],
+  [
+   "来Ｂ\t?咖 è·’要　!WīＡǛ W谢'W茶",
+   "来b咖è要wīaǜw谢w茶"
+  ],
+  [
+   "vk绿ＢＡubE k来茶Y",
+   "vk绿baubek来茶y"
+  ],
+  [
+   "o一ā,È.杯绿。A,vHè",
+   "o一āè杯绿avhè"
+  ],
+  [
+   "!　ÀV？",
+   "àv"
+  ],
+  [
+   "WU奶绿咖e谢ì,的杯，à ?咖A咖牛，　",
+   "wu奶绿咖e谢ì的杯à咖a咖牛"
+  ],
+  [
+   "一·ĀīＡ一c·Ǒ谢茶A牛ÌxW一B牛C",
+   "一āīa一cǒ谢茶a牛ìxw一b牛c"
+  ],
+  [
+   "我绿要AK要咖w奶o\tĪ绿Ccǜ'，i",
+   "我绿要ak要咖w奶oī绿ccǜi"
+  ],
+  [
+   "Y",
+   "y"
+  ],
+  [
+   "来ycyU的Ｃà要A’W　WE一要",
+   "来ycyu的cà要awwe一要"
+  ],
+  [
+   "īǑ杯V咖?我áāēU!,ICＢBcyX",
+   "īǒ杯v咖我áāēuicbbcyx"
+  ],
+  [
+   "W 一’，我ǑFālWÌＡ，Y-bǒ",
+   "w一我ǒfālwìaybǒ"
+  ],
+  [
+   "ＡēyyvBＡKVFＡ来ÌÀ",
+   "aēyyvbakvfa来ìà"
+  ],
+  [
+   "绿",
+   "绿"
+  ],
+  [
+   "cＣFÁ一咖·KW啡奶杯o，谢",
+   "ccfá一咖kw啡奶杯o谢"
+  ],
+  [
+   "khaī·　ＡX一谢一,XWHo L",
+   "khaīax一谢一xwhol"
+  ],
+  [
+   "WVuǒĀ",
+   "wvuǒā"
+  ],
+  [
+   "BE-cÁ",
+   "becá"
+  ],
+  [
+   "XE我ī·　ÌĪǒ啡牛",
+   "xe我īìīǒ啡牛"
+  ],
+  [
+   "ＡǑFaykＡY’",
+   "aǒfaykay"
+  ],
+  [
+   "Ｃ绿XＢW.杯KWáĪ要h杯ÀLＢ",
+   "c绿xbw杯kwáī要h杯àlb"
+  ],
+  [
+   "OWCáＢo谢ào茶ＡWo杯",
+   "owcábo谢ào茶awo杯"
+  ],
+  [
+   "Ēo-áKＡY我\t’",
+   "ēoákay我"
+  ],
+  [
+   "谢ＣÀD杯d？咖来茶要牛àWI谢茶绿I",
+   "谢càd杯d咖来茶要牛àwi谢茶绿i"
+  ],
+  [
+   "Ａ咖àＢ要ǜÁ。UÁ牛,杯一à　īĀv",
+   "a咖àb要ǜáuá牛杯一àīāv"
+  ],
+  [
+   "YK啡ＢL的.H要y　E的H",
+   "yk啡bl的h要ye的h"
+  ],
+  [
+   "Ａ要È·y'杯谢!绿Wk",
+   "a要èy杯谢绿wk"
+  ],
+  [
+   "D要奶hＡV牛c奶咖ǜ奶aC",
+   "d要奶hav牛c奶咖ǜ奶ac"
+  ],
+  [
+   "　K’LＡÌl的èĒ要来,　Ì杯k要YＢ ",
+   "klaìl的èē要来ì杯k要yb"
+  ],
+  [
+   "的cǒx，ǒĒ",
+   "的cǒxǒē"
+  ],
+  [
+   "ＣOĒvÌ一V,w,ìVī?È杯我LÁＣC",
+   "coēvì一vwìvīè杯我lácc"
+  ],
+  [
+   "V谢？茶CÌ",
+   "v谢茶cì"
+  ],
+  [
+   "ＣhＢY",
+   "chby"
+  ],
+  [
+   "Ì要ĪkＢlx要àav",
+   "ì要īkblx要àav"
+  ],
+  [
+   "Ēd？啡咖啡我奶Ābo?一一ÈＡèǛǑW啡b",
+   "ēd啡咖啡我奶ābo一一èaèǜǒw啡b"
+  ],
+  [
+   "ē一啡?Yd'我一io来U",
+   "ē一啡yd我一io来u"
+  ],
+  [
+   "咖奶Avv",
+   "咖奶avv"
+  ],
+  [
+   "hèÁbbĀ一一Ａ牛Āī'Cv绿Ｃ　牛茶牛\tē",
+   "hèábbā一一a牛āīcv绿c牛茶牛ē"
+  ],
+  [
+   "E谢Ａ来WviEǛ",
+   "e谢a来wvieǜ"
+  ],
+  [
+   "ĒbÀ牛ĒĪ茶ĀǛì-kX ",
+   "ēbà牛ēī茶āǜìkx"
+  ],
+  [
+   "va杯L杯ＢǑCǜv要",
+   "va杯l杯bǒcǜv要"
+  ],
+  [
+   "e'牛b!",
+   "e牛b"
+  ],
+  [
+   "Ǜ绿　咖ieX　咖oＡǛ我杯Ǒw杯我',ĪＡ",
+   "ǜ绿咖iex咖oaǜ我杯ǒw杯我īa"
+  ],
+  [
+   "H来的Ａ一-绿Y咖一杯 .B要谢a，",
+   "h来的a一绿y咖一杯b要谢a"
+  ],
+  [
+   "咖杯茶Ｃì绿O\t Wul，V茶我啡的咖茶w",
+   "咖杯茶cì绿owulv茶我啡的咖茶w"
+  ],
+  [
+   "āW",
+   "āw"
+  ],
+  [
+   "āOＣ　我àE绿ＡＣÌl",
+   "āoc我àe绿acìl"
+  ],
+  [
+   "ǜ",
+   "ǜ"
+  ],
+  [
+   "牛，h来w·LĒ奶Á我ā绿Ǜyuw,fD谢茶a",
+   "牛h来wlē奶á我ā绿ǜyuwfd谢茶a"
+  ],
+  [
+   "ĪＣá啡杯.ＡOÀáA.ＣＢC-!iH·k",
+   "īcá啡杯aoàáacbcihk"
+  ],
+  [
+   "-luÈ啡’áÌCK　WXＣ!，UÁ奶Ē啡牛Ā",
+   "luè啡áìckwxcuá奶ē啡牛ā"
+  ],
+  [
+   "　?牛LǑe",
+   "牛lǒe"
+  ],
+  [
+   "ē",
+   "ē"
+  ],
+  [
+   "牛BdA来DfǜcuìＡ.",
+   "牛bda来dfǜcuìa"
+  ],
+  [
+   "·H啡hvUa　W　Á　á-K",
+   "h啡hvuawáák"
+  ],
+  [
+   "LＢǛ，ÀU，ＢkIy，vＡ!",
+   "lbǜàubkiyva"
+  ],
+  [
+   "W的.cVＣkＢ",
+   "w的cvckb"
+  ],
+  [
+   "vÀāw来ĒyàoWw奶vD茶咖　u， 来",
+   "vàāw来ēyàoww奶vd茶咖u来"
+  ],
+  [
+   ".C’ĪCī我Ａ啡VＡW牛啡",
+   "cīcī我a啡vaw牛啡"
+  ],
+  [
+   "·要杯c绿绿ＡEA啡ǑD来c",
+   "要杯c绿绿aea啡ǒd来c"
+  ],
+  [
+   "ĒDX",
+   "ēdx"
+  ],
+  [
+   "X来?·ＢyAIWáＡC　vEkB一?F·",
+   "x来byaiwáacvekb一f"
+  ],
+  [
+   "I谢e的咖 wĒ 一UĒIeＣ",
+   "i谢e的咖wē一uēiec"
+  ],
+  [
+   "来HB我eǑǛǒW的Ì.茶h'Ǒ来ÁW",
+   "来hb我eǒǜǒw的ì茶hǒ来áw"
+  ],
+  [
+   "牛cāìF咖.'acbĪ绿KKＡBf",
+   "牛cāìf咖acbī绿kkabf"
+  ],
+  [
+   "，奶谢来Ā!Ｃ杯杯",
+   "奶谢来āc杯杯"
+  ],
+  [
+   "Èà'FＣ奶ǛxavV　áEA",
+   "èàfc奶ǜxavváea"
+  ],
+  [
+   "ā牛奶绿绿h啡àÁH啡我OǜL绿·.ǜĪＡWÁ",
+   "ā牛奶绿绿h啡àáh啡我oǜl绿ǜīawá"
+  ],
+  [
+   "杯ǜ我谢茶杯ǜＢ谢’kecＡĪ咖á奶一",
+   "杯ǜ我谢茶杯ǜb谢kecaī咖á奶一"
+  ],
+  [
+   "KE绿,?e啡谢Y·w牛ÁＡd茶OÀＡW",
+   "ke绿e啡谢yw牛áad茶oàaw"
+  ],
+  [
+   "Ì来\tＣK奶Y啡ǜ？?？要H",
+   "ì来ck奶y啡ǜ要h"
+  ],
+  [
+   "WÈǑ·È绿’FＢCyv绿茶Ā咖",
+   "wèǒè绿fbcyv绿茶ā咖"
+  ],
+  [
+   "eÌĒ\t的U的f咖vfx-我eD",
+   "eìē的u的f咖vfx我ed"
+  ],
+  [
+   "　Ē?Wx啡Ī",
+   "ēwx啡ī"
+  ],
+  [
+   "一要·ＡbO",
+   "一要abo"
+  ],
+  [
+   "y要来　　bＡEx咖Ǜ.Ｃ茶绿绿āKĀkÁ",
+   "y要来baex咖ǜc茶绿绿ākāká"
+  ],
+  [
+   "　W谢Ā绿y奶-Ａ牛咖e’茶!要咖的",
+   "w谢ā绿y奶a牛咖e茶要咖的"
+  ],
+  [
+   "Ａwá茶OBY　ìēＣ牛d绿?W咖VＣ奶Ｃà一",
+   "awá茶obyìēc牛d绿w咖vc奶cà一"
+  ],
+  [
+   "　奶啡ī奶牛o 来",
+   "奶啡ī奶牛o来"
+  ],
+  [
+   "xw咖K。一.?一WF",
+   "xw咖k一一wf"
+  ],
+  [
+   "AE",
+   "ae"
+  ],
+  [
+   "牛V",
+   "牛v"
+  ],
+  [
+   "y绿!Ａ",
+   "y绿a"
+  ],
+  [
+   "ĪYēē.L的Ǒ啡F的",
+   "īyēēl的ǒ啡f的"
+  ],
+  [
+   "Ou·CＢ?à茶Eb.Vkè，,咖B",
+   "oucbà茶ebvkè咖b"
+  ],
+  [
+   "Cx我-!的uW,cＣ谢C。的.Ｂ的A",
+   "cx我的uwcc谢c的b的a"
+  ],
+  [
+   "杯谢奶vÈ’ÁwFHìF",
+   "杯谢奶vèáwfhìf"
+  ],
+  [
+   "OǜBＡē的的BuǑǜ要Ｂ杯i!奶的f",
+   "oǜbaē的的buǒǜ要b杯i奶的f"
+  ],
+  [
+   "ee奶Ａ谢Fǜ。f奶ＡcǒD",
+   "ee奶a谢fǜf奶acǒd"
+  ],
+  [
+   "杯W牛我啡ÀÀēF谢Yāw茶áUyǒ'A咖",
+   "杯w牛我啡ààēf谢yāw茶áuyǒa咖"
+  ],
+  [
+   "要Ｂ咖Ī·ĀＢV杯wb\tèdＢＡÈ一d来来",
+   "要b咖īābv杯wbèdbaè一d来来"
+  ],
+  [
+   "绿èWElF　Xu　",
+   "绿èwelfxu"
+  ],
+  [
+   "ì来K绿Èa",
+   "ì来k绿èa"
+  ],
+  [
+   "奶f的奶咖V一D来我F来eǒǛoǛ'?",
+   "奶f的奶咖v一d来我f来eǒǜoǜ"
+  ],
+  [
+   "!B谢牛ue咖,茶l？!谢Ǜ",
+   "b谢牛ue咖茶l谢ǜ"
+  ],
+  [
+   "一杯H我\t我Ēǜ\to要的W牛要Wa的UW",
+   "一杯h我我ēǜo要的w牛要wa的uw"
+  ],
+  [
+   "ＢＡi绿HDhī  谢lĒ绿oÌ？e啡",
+   "bai绿hdhī谢lē绿oìe啡"
+  ],
+  [
+   "Ｃ.谢ǒÁ-Ī",
+   "c谢ǒáī"
+  ],
+  [
+   "奶ìHWÁUBàO咖AĀÀＣǜ要ＢＢEU",
+   "奶ìhwáubào咖aāàcǜ要bbeu"
+  ],
+  [
+   "的",
+   "的"
+  ],
+  [
+   "ī!来绿茶īＡ杯īW",
+   "ī来绿茶īa杯īw"
+  ],
+  [
+   "。牛O来",
+   "牛o来"
+  ],
+  [
+   "ī。Ｃ’Ì\t'　á咖ＡAǒD’一咖\t奶",
+   "īcìá咖aaǒd一咖奶"
+  ],
+  [
+   "w.ÌＡĪǛiIhB",
+   "wìaīǜiihb"
+  ],
+  [
+   "Īi我ā奶Hd'Ｃ?杯viá",
+   "īi我ā奶hdc杯viá"
+  ],
+  [
+   "Ｂ我咖要我aĒīＣ我Ａ我à·I'K,C",
+   "b我咖要我aēīc我a我àikc"
+  ],
+  [
+   "茶hD我咖d 咖牛",
+   "茶hd我咖d咖牛"
+  ],
+  [
+   "yUuĀ",
+   "yuuā"
+  ],
+  [
+   "茶àēÁ'绿f我F？ǜ\tc绿牛’Wk啡来áE",
+   "茶àēá绿f我fǜc绿牛wk啡来áe"
+  ],
+  [
+   "!Cf绿Ｃ?ＡĀ来茶XǑW'Wvk",
+   "cf绿caā来茶xǒwwvk"
+  ],
+  [
+   "Áli　Ａi要HāÌ牛绿fcE牛W",
+   "áliai要hāì牛绿fce牛w"
+  ],
+  [
+   "\t",
+   ""
+  ],
+  [
+   "牛UcW.dĀＡaāēＡǜVĪKĪ绿WC",
+   "牛ucwdāaaāēaǜvīkī绿wc"
+  ],
+  [
+   "o咖yWīǒX　啡ＡlÈĪkWＢ来l谢来",
+   "o咖ywīǒx啡alèīkwb来l谢来"
+  ],
+  [
+   "\tＡ",
+   "a"
+  ],
+  [
+   "茶dǜev咖Lu牛牛我k",
+   "茶dǜev咖lu牛牛我k"
+  ],
+  [
+   "x，áIǛVＡÌ",
+   "xáiǜvaì"
+  ],
+  [
+   "èvＡ。ÁＢ一XO牛V·xìＡ，Ｃ一来à来Do",
+   "èvaáb一xo牛vxìac一来à来do"
+  ],
+  [
+   "·，Á奶IＢ绿’x·Ｃē",
+   "á奶ib绿xcē"
+  ],
+  [
+   "ÈǛ谢啡一OX啡a'ĪcＣì要Liwà-,W",
+   "èǜ谢啡一ox啡aīccì要liwàw"
+  ],
+  [
+   "vＡ·hè奶VǑ茶!",
+   "vahè奶vǒ茶"
+  ],
+  [
+   "f咖的的u",
+   "f咖的的u"
+  ],
+  [
+   "杯W咖bHībÀē？U的ＣeX,lx要一绿",
+   "杯w咖bhībàēu的cexlx要一绿"
+  ],
+  [
+   "LHÌＡxW谢Ǒ要Wa杯？",
+   "lhìaxw谢ǒ要wa杯"
+  ],
+  [
+   "牛，·Ǒy谢",
+   "牛ǒy谢"
+  ],
+  [
+   "，UǛhBOXI茶ÈkＡ’,要,ǒ　,u要",
+   "uǜhboxi茶èka要ǒu要"
+  ],
+  [
+   "ＢCÌiByǒxao谢要牛谢啡谢Ａ",
+   "bcìibyǒxao谢要牛谢啡谢a"
+  ],
+  [
+   "Eīē谢w牛要Ǜ",
+   "eīē谢w牛要ǜ"
+  ],
+  [
+   "Ā奶ＡwＣ?一要ĪＣÀĪ谢Ｃ谢d!奶Á咖的Ì",
+   "ā奶awc一要īcàī谢c谢d奶á咖的ì"
+  ],
+  [
+   "。来牛o.ì!Ａx我Ｂi’-!BE奶",
+   "来牛oìax我bibe奶"
+  ],
+  [
+   "Ｂēèv杯要AàÈx奶U来d",
+   "bēèv杯要aàèx奶u来d"
+  ],
+  [
+   "W来b",
+   "w来b"
+  ],
+  [
+   "b奶Ā,IWVＣuǑ要-牛EO啡奶ǜǑ牛啡",
+   "b奶āiwvcuǒ要牛eo啡奶ǜǒ牛啡"
+  ],
+  [
+   "ǒＡ",
+   "ǒa"
+  ],
+  [
+   "啡á。？c",
+   "啡ác"
+  ],
+  [
+   "’ì",
+   "ì"
+  ],
+  [
+   "茶Ev牛vk？·ǜ’咖的牛!Ｃ咖我",
+   "茶ev牛vkǜ咖的牛c咖我"
+  ],
+  [
+   "来奶一āAǜＡdOUIiOfＣ茶á",
+   "来奶一āaǜadouiiofc茶á"
+  ],
+  [
+   " 要Ｂ要W茶E咖ǜ，kÀUēk一L一eＡ ",
+   "要b要w茶e咖ǜkàuēk一l一ea"
+  ],
+  [
+   "āHàU",
+   "āhàu"
+  ]
+ ],
+ "cases": [
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "我要一杯茶",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "要 一杯 咖啡。",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "我要，一杯茶！",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "来一杯茶",
+   "verdict": "right-with-note",
+   "note": "short"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "我要一茶",
+   "verdict": "wrong",
+   "note": "classifier",
+   "difference": [
+    "missing 3  > 杯"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào yì bēi chá",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "Wǒ yào yī bēi chá.",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wo3 yao4 yi1 bei1 cha2",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wo3yao4yi4bei1cha2",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào yì bēi kā fēi",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "我要一杯 chá",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào yì chá",
+   "verdict": "wrong",
+   "note": "classifier"
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào yì bēi chā",
+   "verdict": "wrong",
+   "difference": [
+    "tone 4 chā > chá"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wo3 yao4 yi1 bei1 cha4",
+   "verdict": "wrong",
+   "difference": [
+    "tone 4 cha4 > chá"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wo yao yi bei cha",
+   "verdict": "wrong",
+   "difference": [
+    "tone 0 wo > wǒ",
+    "tone 1 yao > yào",
+    "tone 2 yi > yī",
+    "tone 3 bei > bēi",
+    "tone 4 cha > chá"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào yì bēi cá",
+   "verdict": "wrong",
+   "difference": [
+    "word 4 cá > chá"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "wǒ yào bēi chá",
+   "verdict": "wrong",
+   "difference": [
+    "missing 2  > yī"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "我要一杯牛奶",
+   "verdict": "wrong",
+   "difference": [
+    "word 4 牛奶 > 茶"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q01",
+   "attempt": "一杯茶我要",
+   "verdict": "wrong",
+   "difference": [
+    "order 0 一杯茶我要 > 我要一杯茶"
+   ]
+  },
+  {
+   "q": "zh-a1-u03-q02",
+   "attempt": "wo3 yao4 lv4 de5",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q02",
+   "attempt": "wo3 yao4 lu:4 de",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q02",
+   "attempt": "wǒ yào lǜ de",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q02",
+   "attempt": "xie4xie5",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q02",
+   "attempt": "xièxie",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q03",
+   "attempt": "我要５杯茶",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q03",
+   "attempt": "wǒ yào 5 bēi chá",
+   "verdict": "right"
+  },
+  {
+   "q": "zh-a1-u03-q03",
+   "attempt": "wǒ yào bēi chá",
+   "verdict": "wrong",
+   "difference": [
+    "missing 2  > 5"
+   ]
+  },
+  {
+   "q": "zh-a2-u01-q01",
+   "attempt": "wǒ yào yì bēi chá",
+   "verdict": "almost",
+   "difference": [
+    "script 0 wǒ yào yì bēi chá > 我要一杯茶"
+   ]
+  },
+  {
+   "q": "zh-a2-u01-q01",
+   "attempt": "我要一杯茶",
+   "verdict": "right"
+  }
+ ]
+}

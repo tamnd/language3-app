@@ -5,4 +5,8 @@ cd "$(dirname "$0")/.."
 
 python3 scripts/changes.py check ${CHANGES_BASE:+--base "$CHANGES_BASE"}
 python3 scripts/style.py
+npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
+npm run --silent check
+npm run --silent types
+npm test --silent
 echo "ci: all checks passed"

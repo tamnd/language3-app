@@ -1,0 +1,1247 @@
+{
+ "language": "Esperanto",
+ "course": {
+  "rules": {
+   "spaces": "words",
+   "fold": "NFC",
+   "case": "ignore",
+   "typo_from": 5,
+   "same": {
+    "letters": {
+     "cx": "ĉ",
+     "gx": "ĝ",
+     "hx": "ĥ",
+     "jx": "ĵ",
+     "sx": "ŝ",
+     "ux": "ŭ",
+     "ch": "ĉ",
+     "gh": "ĝ",
+     "hh": "ĥ",
+     "jh": "ĵ",
+     "sh": "ŝ"
+    }
+   },
+   "joined_by": "'",
+   "marks": {
+    "mark": [
+     "U+0302",
+     "U+0306"
+    ]
+   },
+   "marks_missing": {
+    "verdict": "almost",
+    "until": "a1-u20"
+   },
+   "endings": [
+    "n",
+    "j",
+    "jn",
+    "as",
+    "is",
+    "os",
+    "us",
+    "u"
+   ]
+  },
+  "units": [
+   {
+    "unit": "a1-u03",
+    "words": [
+     {
+      "text": "kafo"
+     },
+     {
+      "text": "teo"
+     },
+     {
+      "text": "trinki",
+      "forms": [
+       "trinkas"
+      ]
+     },
+     {
+      "text": "ĉokolado"
+     }
+    ],
+    "questions": [
+     {
+      "id": "eo-a1-u03-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Mi petas kafon",
+         "Mi petas teon",
+         "kafon",
+         "teon"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Mi ŝatus trinki kafon",
+         "Mi ŝatus kafon"
+        ]
+       },
+       {
+        "kind": "noted",
+        "note": "direct",
+        "text": "About direct.",
+        "answers": [
+         "Donu al mi kafon",
+         "Donu kafon"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "object",
+        "text": "About object.",
+        "answers": [
+         "Mi ŝatus kafo"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "eo-a1-u03-q02",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Ĉu vi trinkas ĉokoladon"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "eo-a1-u03-q03",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "La floro estas ruĝa"
+        ]
+       }
+      ]
+     }
+    ],
+    "sentences": []
+   },
+   {
+    "unit": "a2-u01",
+    "questions": [
+     {
+      "id": "eo-a2-u01-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Ĉu vi trinkas ĉokoladon"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [],
+    "sentences": []
+   }
+  ]
+ },
+ "normal": [
+  [
+   "Ĉu",
+   "ĉu"
+  ],
+  [
+   "Cxu",
+   "ĉu"
+  ],
+  [
+   "Chu",
+   "ĉu"
+  ],
+  [
+   "ĈU",
+   "ĉu"
+  ],
+  [
+   "l' amiko",
+   "l' amiko"
+  ],
+  [
+   "l’amiko",
+   "l'amiko"
+  ],
+  [
+   "ruĝa",
+   "ruĝa"
+  ],
+  [
+   "rugxa",
+   "ruĝa"
+  ],
+  [
+   "Mi petas kafon",
+   "mi petas kafon"
+  ],
+  [
+   "Mi petas teon",
+   "mi petas teon"
+  ],
+  [
+   "kafon",
+   "kafon"
+  ],
+  [
+   "teon",
+   "teon"
+  ],
+  [
+   "Mi ŝatus trinki kafon",
+   "mi ŝatus trinki kafon"
+  ],
+  [
+   "Mi ŝatus kafon",
+   "mi ŝatus kafon"
+  ],
+  [
+   "Donu al mi kafon",
+   "donu al mi kafon"
+  ],
+  [
+   "Donu kafon",
+   "donu kafon"
+  ],
+  [
+   "Mi ŝatus kafo",
+   "mi ŝatus kafo"
+  ],
+  [
+   "Ĉu vi trinkas ĉokoladon",
+   "ĉu vi trinkas ĉokoladon"
+  ],
+  [
+   "La floro estas ruĝa",
+   "la floro estas ruĝa"
+  ],
+  [
+   "Teon!",
+   "teon"
+  ],
+  [
+   "Mi sxatus kafon",
+   "mi ŝatus kafon"
+  ],
+  [
+   "Mi shatus trinki kafon",
+   "mi ŝatus trinki kafon"
+  ],
+  [
+   "Mi satus kafo",
+   "mi satus kafo"
+  ],
+  [
+   "Mi petas kafo",
+   "mi petas kafo"
+  ],
+  [
+   "Mi satus kafon",
+   "mi satus kafon"
+  ],
+  [
+   "Mi petas teojn",
+   "mi petas teojn"
+  ],
+  [
+   "Ĉu vi trinkas ĉokoladon?",
+   "ĉu vi trinkas ĉokoladon"
+  ],
+  [
+   "Cxu vi trinkas cxokoladon?",
+   "ĉu vi trinkas ĉokoladon"
+  ],
+  [
+   "Chu vi trinkas chokoladon?",
+   "ĉu vi trinkas ĉokoladon"
+  ],
+  [
+   "Cu vi trinkas cokoladon",
+   "cu vi trinkas cokoladon"
+  ],
+  [
+   "Ĉu vi trinkas cokoladon",
+   "ĉu vi trinkas cokoladon"
+  ],
+  [
+   "Ĉu vi trinkis ĉokoladon",
+   "ĉu vi trinkis ĉokoladon"
+  ],
+  [
+   "Ĉu vi trinkas ĉokolaton",
+   "ĉu vi trinkas ĉokolaton"
+  ],
+  [
+   "Vi trinkas ĉokoladon",
+   "vi trinkas ĉokoladon"
+  ],
+  [
+   "La floro estas rugxa",
+   "la floro estas ruĝa"
+  ],
+  [
+   "Floro estas la ruĝa",
+   "floro estas la ruĝa"
+  ],
+  [
+   "ĝNaV",
+   "ĝnav"
+  ],
+  [
+   "-chrruht?Khx-chE？hx",
+   "ĉrruht kĥ ĉe ĥ"
+  ],
+  [
+   "MĈOPVjhFcxx!lVpLMLNFEh",
+   "mĉopvĵfĉx lvplmlnfeh"
+  ],
+  [
+   "？-CrĝŜ,L?rVTĜeTF　Ａ!ĜUT\tP",
+   "crĝŝ l rvtĝetf ａ ĝut p"
+  ],
+  [
+   "!uĈuLĈ!ClＡV?.Dshrs",
+   "uĉulĉ clａv dŝrs"
+  ],
+  [
+   "uHs\thhP",
+   "uhs ĥp"
+  ],
+  [
+   "PlĈcx\tacRuVMlT'sghJMILuxiL",
+   "plĉĉ acruvmlt'sĝjmilŭil"
+  ],
+  [
+   "cĜ-COAＡOjhjh-NaＡŜGEch",
+   "cĝ coaａoĵĵ naａŝgeĉ"
+  ],
+  [
+   "j’gh",
+   "j'ĝ"
+  ],
+  [
+   "ＡkTUJL-MHjhiLsxŝMs",
+   "ａktujl mhĵilŝŝms"
+  ],
+  [
+   "UC\tĈ'u.Egx.mＡCLS·Pj'uch hhV",
+   "uc ĉ'u eĝ mａcls pj'uĉ ĥv"
+  ],
+  [
+   "CusVLSĝ!",
+   "cusvlsĝ"
+  ],
+  [
+   "DVfŝKĉdjxhh。OVOsx",
+   "dvfŝkĉdĵĥ ovoŝ"
+  ],
+  [
+   "pTUFA!ch·VCd·",
+   "ptufa ĉ vcd"
+  ],
+  [
+   "ĈiM,feMDV’Ĉ",
+   "ĉim femdv'ĉ"
+  ],
+  [
+   "pŝĉM。Ĝ",
+   "pŝĉm ĝ"
+  ],
+  [
+   "kgxOCUch",
+   "kĝocuĉ"
+  ],
+  [
+   "'ĈlHl。shJav",
+   "'ĉlhl ŝjav"
+  ],
+  [
+   "Uhgh。ĈVD\trU’'JuxC",
+   "uhĝ ĉvd ru''jŭc"
+  ],
+  [
+   "TgxiI’PŝTJcĈĝ?-　i？nＡCv　ĉ",
+   "tĝii'pŝtjcĉĝ i nａcv ĉ"
+  ],
+  [
+   "F",
+   "f"
+  ],
+  [
+   "?pPv\t?nkIPND’UKLĈ’jIjx？R?",
+   "ppv nkipnd'uklĉ'jiĵ r"
+  ],
+  [
+   "XCCvMMMhxUME。hR’'ĉjVAT",
+   "xccvmmmĥume hr''ĉjvat"
+  ],
+  [
+   "he？AOleE!agsgx",
+   "he aolee agsĝ"
+  ],
+  [
+   "t?CĈCfCCgxfXUhx",
+   "t cĉcfccĝfxuĥ"
+  ],
+  [
+   "FFmuJU",
+   "ffmuju"
+  ],
+  [
+   "aFoFCe\tlMt!Dn’lMLHＡxsTkＡ",
+   "afofce lmt dn'lmlhａxstkａ"
+  ],
+  [
+   "。ghPcxjĈgx ",
+   "ĝpĉjĉĝ"
+  ],
+  [
+   "OCDMiAxsM’",
+   "ocdmiaxsm'"
+  ],
+  [
+   "Nk'pMTCe　-sCĜＡiVD",
+   "nk'pmtce scĝａivd"
+  ],
+  [
+   "UFĉfd!ltĉThĜAshJjxuĈTjhe",
+   "ufĉfd ltĉthĝaŝjĵuĉtĵe"
+  ],
+  [
+   "gKl!'VhxM。Ĝ",
+   "gkl 'vĥm ĝ"
+  ],
+  [
+   "-'Odjxm’O",
+   "'odĵm'o"
+  ],
+  [
+   "G，ĈVDhhsxiELsh　vFnU。m!，",
+   "g ĉvdĥŝielŝ vfnu m"
+  ],
+  [
+   "jxhrĈLL.hhĝ？SnDeOMdnIDt　vcx",
+   "ĵhrĉll ĥĝ sndeomdnidt vĉ"
+  ],
+  [
+   "DiMFjhCeFokEjh ssaĝU!U",
+   "dimfĵcefokeĵ ssaĝu u"
+  ],
+  [
+   "jx　nsxccxlŝrFtC",
+   "ĵ nŝcĉlŝrftc"
+  ],
+  [
+   "hxh\t,e",
+   "ĥh e"
+  ],
+  [
+   ".S.aĜEDnĈFD\tuJ。，CCiERTU",
+   "s aĝednĉfd uj cciertu"
+  ],
+  [
+   "Ĉ。ashmVjhĈpS。VhxMCiTDĝ",
+   "ĉ aŝmvĵĉps vĥmcitdĝ"
+  ],
+  [
+   ".Krxxhx　TgxF·uEUp，V\tIU",
+   "krxxĥ tĝf ueup v iu"
+  ],
+  [
+   "jhxIgVF'\t-L?c·Ujxx\t",
+   "jĥigvf' l c uĵx"
+  ],
+  [
+   "Ŝ?　Ut",
+   "ŝ ut"
+  ],
+  [
+   "UuV",
+   "uuv"
+  ],
+  [
+   "HŝRkĈoUsx-",
+   "hŝrkĉouŝ"
+  ],
+  [
+   "。KĈKcxcxDD\tDsxcKŜAlULCvV　",
+   "kĉkĉĉdd dŝckŝalulcvv"
+  ],
+  [
+   "CDD'.",
+   "cdd'"
+  ],
+  [
+   "　phxEVĉ'hxHjŜm PMCuxEchD",
+   "pĥevĉ'ĥhjŝm pmcŭeĉd"
+  ],
+  [
+   "pEcxuLshM-jhhhMU，D",
+   "peĉulŝm jĥhmu d"
+  ],
+  [
+   "!DV。FT。E",
+   "dv ft e"
+  ],
+  [
+   "A，ĈUUＡgx",
+   "a ĉuuａĝ"
+  ],
+  [
+   ".TVSgh？ĉCJUĈr",
+   "tvsĝ ĉcjuĉr"
+  ],
+  [
+   "\tgJhŝr !VjxdeLhxDPLVDMAI-",
+   "gĵŝr vĵdelĥdplvdmai"
+  ],
+  [
+   "TPXvshŝsxVlC' HdPLxgx",
+   "tpxvŝŝŝvlc' hdplxĝ"
+  ],
+  [
+   "lD",
+   "ld"
+  ],
+  [
+   "j·lĈ",
+   "j lĉ"
+  ],
+  [
+   "jjx\tTŝDIIFĉjxcxkhh-X\tn",
+   "jĵ tŝdiifĉĵĉkĥ x n"
+  ],
+  [
+   "TUogx　LkLTN,tĈĉ",
+   "tuoĝ lkltn tĉĉ"
+  ],
+  [
+   "cFTxCUi？THĈMjhGVmmuxLug",
+   "cftxcui thĉmĵgvmmŭlug"
+  ],
+  [
+   "jhĈ·GĉFghĈrsujxux’·'VUui-,Ĉ",
+   "ĵĉ gĉfĝĉrsuĵŭ' 'vuui ĉ"
+  ],
+  [
+   "lĈPexŜgUihhHnRgxPĜ,ＡuxFhĈR",
+   "lĉpexŝguiĥhnrĝpĝ ａŭfhĉr"
+  ],
+  [
+   "taIgxTLjJjx",
+   "taiĝtljjĵ"
+  ],
+  [
+   "cxĉhHTiIS",
+   "ĉĉĥtiis"
+  ],
+  [
+   "ŝCn\tĝMh'T",
+   "ŝcn ĝmh't"
+  ],
+  [
+   "cM’LĈĉCĜn。C\tＡGDV",
+   "cm'lĉĉcĝn c ａgdv"
+  ],
+  [
+   "xĝCsxgDaF　AcppTVXjL.i",
+   "xĝcŝgdaf acpptvxjl i"
+  ],
+  [
+   ".pLn?ĈUs!Ĉ'cx.CiĉEĉGT",
+   "pln ĉus ĉ'ĉ ciĉeĉgt"
+  ],
+  [
+   "hFonMVGCvĜ",
+   "hfonmvgcvĝ"
+  ],
+  [
+   "X\tMUKjTMM",
+   "x mukjtmm"
+  ],
+  [
+   "，TRILĉGXnRF",
+   "trilĉĝnrf"
+  ],
+  [
+   "tgLXgxRuĈjx。gsh",
+   "tglxĝruĉĵ gŝ"
+  ],
+  [
+   "ch’ĈDC\tŝ？ePalEm",
+   "ĉ'ĉdc ŝ epalem"
+  ],
+  [
+   "hxU？　ouVĝCdjh",
+   "ĥu ouvĝcdĵ"
+  ],
+  [
+   " F?",
+   "f"
+  ],
+  [
+   "c",
+   "c"
+  ],
+  [
+   "　VuLhvtn",
+   "vulhvtn"
+  ],
+  [
+   "ONTD'hhĈDhx!",
+   "ontd'ĥĉdĥ"
+  ],
+  [
+   ".ＡegxjĜFF·At'n.?·EjLjxJ　 a",
+   "ａeĝjĝff at'n ejlĵj a"
+  ],
+  [
+   "lejhMhx",
+   "leĵmĥ"
+  ],
+  [
+   "VotkMT’,PIKĈfFAGF",
+   "votkmt' pikĉffagf"
+  ],
+  [
+   "DjhHTUV",
+   "djĥtuv"
+  ],
+  [
+   "'",
+   "'"
+  ],
+  [
+   "'CmXnMĉjxj？gxTL",
+   "'cmxnmĉĵj ĝtl"
+  ],
+  [
+   "’eJMtg?CA",
+   "'ejmtg ca"
+  ],
+  [
+   "sh sx。h？ĉCLmrCNIf",
+   "ŝ ŝ h ĉclmrcnif"
+  ],
+  [
+   "\tfhkCĈXĈTxux。c'ŝTk",
+   "fhkcĉxĉtxŭ c'ŝtk"
+  ],
+  [
+   "gŝusSＡ。X.iicx，x",
+   "gŝussａ x iiĉ x"
+  ],
+  [
+   "DLTFCOMjh D!·D-CEgxuxchxgxĉ。",
+   "dltfcomĵ d d ceĝŭcĥĝĉ"
+  ],
+  [
+   "Dm!glTUAVoĈ.t",
+   "dm gltuavoĉ t"
+  ],
+  [
+   "ＡEjx cUguxＡ\tgxrPĈh",
+   "ａeĵ cugŭａ ĝrpĉh"
+  ],
+  [
+   "Mp，gxjĈD",
+   "mp ĝjĉd"
+  ],
+  [
+   "McxuS。",
+   "mĉus"
+  ],
+  [
+   "mrVpFUh",
+   "mrvpfuh"
+  ],
+  [
+   "UNS？VtmLcĈhhcx",
+   "uns vtmlcĉĥĉ"
+  ],
+  [
+   "'ĈOhxLU　ghDuV-t\t'GTjx",
+   "'ĉoĥlu ĝduv t 'gtĵ"
+  ],
+  [
+   "O'K’",
+   "o'k'"
+  ],
+  [
+   "Cĉ",
+   "cĉ"
+  ],
+  [
+   "？tcaMC,xĝKgxLCJ’fA",
+   "tcamc xĝkĝlcj'fa"
+  ],
+  [
+   "ONlhx’GĈKFD?UFKN",
+   "onlĥ'gĉkfd ufkn"
+  ],
+  [
+   "p’。T,P'hxĈ",
+   "p' t p'ĥĉ"
+  ],
+  [
+   "\t·I·’fpDuxjxĝ？TAoŝ-nFĜ？jxv",
+   "i 'fpdŭĵĝ taoŝ nfĝ ĵv"
+  ],
+  [
+   "shGKKPhxR·ĈĈC?IV-tĈf",
+   "ŝgkkpĥr ĉĉc iv tĉf"
+  ],
+  [
+   "PJ’C",
+   "pj'c"
+  ],
+  [
+   "hxU",
+   "ĥu"
+  ],
+  [
+   "S，sxiC,V。UĝjRsFjxdĈee，Fl",
+   "s ŝic v uĝjrsfĵdĉee fl"
+  ],
+  [
+   "chMLghi.vCDVj,",
+   "ĉmlĝi vcdvj"
+  ],
+  [
+   "ghŝcx？Fd?!",
+   "ĝŝĉ fd"
+  ],
+  [
+   "ĈPCiＡC·ĈCDdd",
+   "ĉpciａc ĉcddd"
+  ],
+  [
+   "C",
+   "c"
+  ],
+  [
+   "oCLL",
+   "ocll"
+  ],
+  [
+   "n PhxĈk",
+   "n pĥĉk"
+  ],
+  [
+   "hxUAK",
+   "ĥuak"
+  ],
+  [
+   "。U\thĈOcxＡLdhxCDchtEVkXsKfT",
+   "u hĉoĉａldĥcdĉtevkxskft"
+  ],
+  [
+   "DMOTUF.",
+   "dmotuf"
+  ],
+  [
+   "U",
+   "u"
+  ],
+  [
+   "dTHP",
+   "dthp"
+  ],
+  [
+   "?I·GdLhxaFftugxgmDvnP",
+   "i gdlĥafftuĝgmdvnp"
+  ],
+  [
+   "jxULk",
+   "ĵulk"
+  ],
+  [
+   "TchtHＡCGC'chgM’hh",
+   "tĉthａcgc'ĉgm'ĥ"
+  ],
+  [
+   "hxTToTĈadDĉvX？CĈKLĉ？\tsxIxA",
+   "ĥttotĉaddĉvx cĉklĉ ŝixa"
+  ],
+  [
+   "T·LviVML，chKŜeDrhh。Xiŝ",
+   "t lvivml ĉkŝedrĥ xiŝ"
+  ],
+  [
+   "D'-ĜĈVIM？PĉCĝPLŝjxOshĜm\t",
+   "d' ĝĉvim pĉcĝplŝĵoŝĝm"
+  ],
+  [
+   "chcxRVĝVDĝKĉDNr",
+   "ĉĉrvĝvdĝkĉdnr"
+  ],
+  [
+   "LX",
+   "lx"
+  ],
+  [
+   "ＡTvXM.\tNĈĉ，",
+   "ａtvxm nĉĉ"
+  ],
+  [
+   "FMCĝDFCuxdjh",
+   "fmcĝdfcŭdĵ"
+  ],
+  [
+   "D!pIrghLRmAUFM",
+   "d pirĝlrmaufm"
+  ],
+  [
+   "jFNP",
+   "jfnp"
+  ],
+  [
+   "?xＡFŜ",
+   "xａfŝ"
+  ],
+  [
+   "UT.M",
+   "ut m"
+  ],
+  [
+   "UjxV",
+   "uĵv"
+  ],
+  [
+   "k!，Td’VcN. ĝĈĈM’ TvCPMVＡ",
+   "k td'vcn ĝĉĉm' tvcpmvａ"
+  ],
+  [
+   "pĜtJ'jhsxc?kshuxjxKĈĈuＡeHf!T",
+   "pĝtj'ĵŝc kŝŭĵkĉĉuａehf t"
+  ],
+  [
+   "LgxE’ĝLŜĜFdF,U",
+   "lĝe'ĝlŝĝfdf u"
+  ],
+  [
+   "vmFgＡhxLLXd",
+   "vmfgａĥllxd"
+  ],
+  [
+   "ĝNsjxM?ĉa-　xvuxEnnjjĉL　t",
+   "ĝnsĵm ĉa xvŭennjjĉl t"
+  ],
+  [
+   "Es？uxV\tc!PsFNtfUvch,",
+   "es ŭv c psfntfuvĉ"
+  ],
+  [
+   "CsxDP.hxŜF’j，EFjhO.CV。fUjĈc",
+   "cŝdp ĥŝf'j efĵo cv fujĉc"
+  ],
+  [
+   "fMV？VPrĜ-O·!HI!MM",
+   "fmv vprĝ o hi mm"
+  ],
+  [
+   " jhFnCMp。EgxS。D ",
+   "ĵfncmp eĝs d"
+  ],
+  [
+   "　Ŝ’-？Ĉ",
+   "ŝ' ĉ"
+  ],
+  [
+   "e",
+   "e"
+  ],
+  [
+   "gUhxLŜ",
+   "guĥlŝ"
+  ],
+  [
+   "　-LcOcxcfĉoNl!N",
+   "lcoĉcfĉonl n"
+  ],
+  [
+   "uxPLjhjhghNndu.MchĈhxLMĈ？ghK，I",
+   "ŭplĵĵĝnndu mĉĉĥlmĉ ĝk i"
+  ],
+  [
+   "UＡＡchCgxi　mOhhM-f,kADk",
+   "uａａĉcĝi moĥm f kadk"
+  ],
+  [
+   "?-d’·VghXhNĈ？VVVg Tt",
+   "d' vgĥhnĉ vvvg tt"
+  ],
+  [
+   "DchVdŜiŜ·cxUcĝDo,gxch",
+   "dĉvdŝiŝ ĉucĝdo ĝĉ"
+  ],
+  [
+   "Ĉ",
+   "ĉ"
+  ],
+  [
+   "hLĝfcxxSEĉＡRfĈ？Dhh，A",
+   "hlĝfĉxseĉａrfĉ dĥ a"
+  ],
+  [
+   "pjhxR，fjh hT,n\t",
+   "pjĥr fĵ ht n"
+  ],
+  [
+   "·TIcxĈ'IL",
+   "tiĉĉ'il"
+  ],
+  [
+   "TllL",
+   "tlll"
+  ],
+  [
+   "pĜTsO·N",
+   "pĝtso n"
+  ],
+  [
+   "ĝS，jlĜcjxglR. VU .Pg？，oE?",
+   "ĝs jlĝcĵglr vu pg oe"
+  ],
+  [
+   "K,pOCrcxĝkFXchajx　C\tU 。",
+   "k pocrĉĝkfxĉaĵ c u"
+  ],
+  [
+   "?CFĜ?MJ",
+   "cfĝ mj"
+  ],
+  [
+   "GrDfMshMt’ hh",
+   "grdfmŝmt' ĥ"
+  ],
+  [
+   "VroSgLux",
+   "vrosglŭ"
+  ],
+  [
+   "chrxMŝdOnhmMĉhxuxEŜRUĈ ",
+   "ĉrxmŝdonhmmĉĥŭeŝruĉ"
+  ],
+  [
+   "IvCgx",
+   "ivcĝ"
+  ],
+  [
+   "ieĈsxĉcsh　’ !LŜ",
+   "ieĉŝĉcŝ ' lŝ"
+  ],
+  [
+   "nMCC’kI",
+   "nmcc'ki"
+  ],
+  [
+   "。dĉnmchdUvＡ",
+   "dĉnmĉduvａ"
+  ],
+  [
+   "a LvuxCd’MhＡ",
+   "a lvŭcd'mhａ"
+  ],
+  [
+   "CDjrlmgxcxL",
+   "cdjrlmĝĉl"
+  ],
+  [
+   "vjhrUKVTthxveosxDihxŜUd",
+   "vĵrukvttĥveoŝdiĥŝud"
+  ],
+  [
+   "shGxhM。t,DUUŜUsx-。chhXTiosxP",
+   "ŝĝhm t duuŝuŝ ĉĥtioŝp"
+  ],
+  [
+   "oLNjxLUTH",
+   "olnĵluth"
+  ],
+  [
+   "ŝ。FUdL",
+   "ŝ fudl"
+  ],
+  [
+   "jh-gSFc，h-ĜV\tuxĈ,cxt",
+   "ĵ gsfc h ĝv ŭĉ ĉt"
+  ],
+  [
+   "chTDuaDmhhJS",
+   "ĉtduadmĥjs"
+  ],
+  [
+   "　JFnghOSdmCshdLLurLＡ　T",
+   "jfnĝosdmcŝdllurlａ t"
+  ],
+  [
+   "h",
+   "h"
+  ],
+  [
+   "ICPĉjĈAŝ　hhr。uUluxcx",
+   "icpĉjĉaŝ ĥr uulŭĉ"
+  ],
+  [
+   "ExvFLP",
+   "exvflp"
+  ],
+  [
+   "cxCŜ'hx　’cx ŝTLuxRxＡĜK",
+   "ĉcŝ'ĥ 'ĉ ŝtlŭrxａĝk"
+  ],
+  [
+   "IĜĜĝLvChxlLVDLŝx　oL",
+   "iĝĝĝlvcĥllvdlŝx ol"
+  ],
+  [
+   "MDt,E　R",
+   "mdt e r"
+  ],
+  [
+   "hĉtChxChxjxdA,!ĈPnsVMGTuxCKV",
+   "hĉtcĥcĥĵda ĉpnsvmgtŭckv"
+  ],
+  [
+   "k-gx.!UC'ĜMŜROgrGTUUjjTT",
+   "k ĝ uc'ĝmŝrogrgtuujjtt"
+  ],
+  [
+   "XＡ。C-ĈŜghDDrXlNsVsh",
+   "xａ c ĉŝĝddrxlnsvŝ"
+  ],
+  [
+   "shFFVjxsVMVĝIcCvhIVfjxGĝv",
+   "ŝffvĵsvmvĝiccvhivfĵgĝv"
+  ],
+  [
+   "vscLDĜ。uxcxhhCrvĝOv·EfV",
+   "vscldĝ ŭĉĥcrvĝov efv"
+  ],
+  [
+   "tTOux’nĈL",
+   "ttoŭ'nĉl"
+  ],
+  [
+   "。gMP　p?vrI，LTfĈĈr，TD，G·",
+   "gmp p vri ltfĉĉr td g"
+  ],
+  [
+   "sxŝoj!chjx",
+   "ŝŝoj ĉĵ"
+  ],
+  [
+   "jh·UUidCuxŜFMDLUXaĉdf",
+   "ĵ uuidcŭŝfmdlŭaĉdf"
+  ],
+  [
+   "hxG",
+   "ĥg"
+  ],
+  [
+   "VUpjxTC，iDD·Fk，’ ĈFIŜGＡ。o",
+   "vupĵtc idd fk ' ĉfiŝgａ o"
+  ],
+  [
+   "ĈkDVL.DT？lUljGgxAghlTFN",
+   "ĉkdvl dt luljgĝaĝltfn"
+  ],
+  [
+   "TTmUVghNa",
+   "ttmuvĝna"
+  ],
+  [
+   "MCi",
+   "mci"
+  ],
+  [
+   "hxP。Ga.s-ĈchŜVEjx.'",
+   "ĥp ga s ĉĉŝveĵ '"
+  ],
+  [
+   "MĈPRgxeH",
+   "mĉprĝeh"
+  ],
+  [
+   "ĜpPgxTgxtKHĜhhĈ。'LĜNVTC\t",
+   "ĝppĝtĝtkhĝĥĉ 'lĝnvtc"
+  ],
+  [
+   "SFVmfＡUJTChsxsD.ghechM",
+   "sfvmfａujtĉŝsd ĝeĉm"
+  ],
+  [
+   "d。uxpUn,ĈEĈL",
+   "d ŭpun ĉeĉl"
+  ],
+  [
+   "·gxMV",
+   "ĝmv"
+  ]
+ ],
+ "cases": [
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi petas kafon",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Teon!",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi sxatus kafon",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi shatus trinki kafon",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Donu al mi kafon",
+   "verdict": "right-with-note",
+   "note": "direct"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi ŝatus kafo",
+   "verdict": "wrong",
+   "note": "object",
+   "difference": [
+    "ending 2 kafo > kafon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi satus kafo",
+   "verdict": "wrong",
+   "note": "object"
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi petas kafo",
+   "verdict": "wrong",
+   "difference": [
+    "ending 2 kafo > kafon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi satus kafon",
+   "verdict": "almost",
+   "difference": [
+    "mark 1 satus > ŝatus"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q01",
+   "attempt": "Mi petas teojn",
+   "verdict": "wrong",
+   "difference": [
+    "ending 2 teojn > teon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Ĉu vi trinkas ĉokoladon?",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Cxu vi trinkas cxokoladon?",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Chu vi trinkas chokoladon?",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Cu vi trinkas cokoladon",
+   "verdict": "almost",
+   "difference": [
+    "mark 0 cu > ĉu",
+    "mark 3 cokoladon > ĉokoladon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Ĉu vi trinkas cokoladon",
+   "verdict": "wrong",
+   "difference": [
+    "mark 3 cokoladon > ĉokoladon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Ĉu vi trinkis ĉokoladon",
+   "verdict": "wrong",
+   "difference": [
+    "ending 2 trinkis > trinkas"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Ĉu vi trinkas ĉokolaton",
+   "verdict": "almost",
+   "difference": [
+    "typo 3 ĉokolaton > ĉokoladon"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q02",
+   "attempt": "Vi trinkas ĉokoladon",
+   "verdict": "wrong",
+   "difference": [
+    "missing 0  > ĉu"
+   ]
+  },
+  {
+   "q": "eo-a1-u03-q03",
+   "attempt": "La floro estas rugxa",
+   "verdict": "right"
+  },
+  {
+   "q": "eo-a1-u03-q03",
+   "attempt": "Floro estas la ruĝa",
+   "verdict": "wrong",
+   "difference": [
+    "order 0 floro estas la > la floro estas"
+   ]
+  },
+  {
+   "q": "eo-a2-u01-q01",
+   "attempt": "Cu vi trinkas cokoladon",
+   "verdict": "wrong",
+   "difference": [
+    "mark 0 cu > ĉu",
+    "mark 3 cokoladon > ĉokoladon"
+   ]
+  }
+ ]
+}
