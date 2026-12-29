@@ -112,7 +112,7 @@ async function day(page, { pair, hands, seen, name }) {
   };
   await hands.press(page, link("toToday"));
   await title("today");
-  must((await page.locator("a.main").getAttribute("href")) === "#review", "after the unit there is no review");
+  await page.locator('a.main[href="#review"]').waitFor();
   const review = await walk(page, { course, words }, { hands, seen, from: "review" });
   console.log(`${name}: a review with ${review.exercises} exercises and ${review.events} events`);
   await hands.press(page, link("toToday"));

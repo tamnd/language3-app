@@ -8,7 +8,7 @@ import { extname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { prepare } from "../src/check.ts";
 import { checkText, checkTiles, make } from "../src/exercises/index.ts";
-import { today } from "../src/player/index.ts";
+import { dayOf, fold } from "../src/progress/index.ts";
 import { grade } from "../src/review/index.ts";
 
 const TYPES = {
@@ -257,11 +257,12 @@ export async function walk(
   let stopped = false;
   let last = "";
 
-  /** The plan of the day, from the log of the page. Each clip of these courses is there. */
-  const plan = async () => {
+  /** All exercises that a review can have now. The app chooses some of them, and the choice changes with the time. */
+  const possible = async () => {
     const zone = await page.evaluate(() => 0 - new Date().getTimezoneOffset());
-    const found = await placeOf(page, place);
-    return today(course, await logOf(page), { now: Date.now(), zone, placeOf: () => found, has: () => true });
+    const day = dayOf(Date.now(), zone);
+    const answers = fold(await logOf(page)).days.get(day)?.answers ?? 0;
+    return course.units.flatMap((u) => make(course, u.unit, `${day}/${answers}`, { all: true }).exercises);
   };
   /** Go from the screen Today or Path to the exercises. Return false when they are open. */
   const enter = async () => {
@@ -282,7 +283,7 @@ export async function walk(
     return true;
   };
   const seed = async () => {
-    const { exercises } = review ? await plan() : make(course, unit.unit, (await placeOf(page, place)).seed);
+    const exercises = review ? await possible() : make(course, unit.unit, (await placeOf(page, place)).seed).exercises;
     made = new Map(exercises.map((e) => [e.id, e]));
   };
   /** Wait until the screen shows another place, and return the kind of this place. */
@@ -565,7 +566,12 @@ export async function walk(
     counts[e.type] = count(e.type) + 1;
   }
   if (!stop && !review) events.push([`${course.target}-${unit.unit}`]);
-  const log = (await logOf(page)).slice(old);
+  // The app shows the next screen before the browser says that the last event is on the disk.
+  let log = [];
+  for (let i = 0; i < 100 && log.length < events.length; i++) {
+    if (i) await page.waitForTimeout(50);
+    log = (await logOf(page)).slice(old);
+  }
   const part = review ? "review" : "lesson";
   must(
     log.every((e) => e.kind === "unit" || e.part === part),
