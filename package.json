@@ -16,17 +16,23 @@
     "./review": "./src/review/index.ts"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
     "check": "biome check --error-on-warnings .",
     "types": "tsc",
-    "test": "node --test 'test/*.test.ts'"
+    "test": "node --test 'test/*.test.ts'",
+    "screen": "node scripts/screen.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.9",
+    "playwright-core": "1.66.1",
     "typescript": "7.1.2"
   },
   "dependencies": {
+    "preact": "11.3.0",
     "ts-fsrs": "6.0.1"
   }
 }
