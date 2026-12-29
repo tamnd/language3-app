@@ -30,6 +30,17 @@ export const NAMES = [
   "practised",
   "notPractised",
   "minutesEach",
+  // the file of the progress
+  "progress",
+  "fileAbout",
+  "fileSave",
+  "fileLoad",
+  "fileLoaded",
+  "fileSame",
+  "fileWrong",
+  "fileCut",
+  "fileNewer",
+  "filePrivate",
   // the screen Path
   "anyUnit",
   "unitNew",

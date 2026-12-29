@@ -88,7 +88,9 @@ The first line says what the file is and how many events it has. Each other line
 - The loaded events come to the log of the device, and nothing on the device goes away.
 - Loading the same file two times changes nothing, because a union has each event one time.
 - `readLog` takes all of a file or nothing. For a wrong file it throws a `LogFileError`, and its `code` gives the reason: `format`, `newer`, `cut` or `event`.
-- The file has no name and no address. It has the ids of the devices and the time of each answer, so it shows when a person learns. The app must say this before the learner gives the file to another person.
+- The file has no name and no address. It has the ids of the devices and the time of each answer, so it shows when a person learns. The app says this next to the button.
+- The screen Today has the button to save the file and the field to load one. The app says how many events are new, or why it does not take the file.
+- The file has the progress of all courses. It does not have the open place in a unit, so a unit that is not done starts from its beginning on the other device.
 - A year with 70 answers a day makes a file of about 4 MB.
 
 ## The state
