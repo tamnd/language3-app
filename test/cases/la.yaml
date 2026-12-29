@@ -1,0 +1,35 @@
+units:
+  - unit: a1-u03
+    words:
+      - {text: aqua}
+      - {text: vīnum, forms: [vīnō]}
+      - {text: pānis}
+      - {text: quaesō}
+    questions:
+      - id: la-a1-u03-q01
+        answers:
+          - '[Quaesō] dā mihi (aquam | vīnum | pānem)'
+          - '~ Aquam, puer :: slave'
+          - '! Dā mihi aqua :: object'
+      - id: la-a1-u03-q02
+        answers:
+          - Iūlia aquam bibit
+          - Aquam Iūlia bibit
+texts: [Iūlia, JULIA, ivlia, vīnum, uinum, 'dā, mihi!', ā, Ǖ]
+cases:
+  - {q: la-a1-u03-q01, attempt: Dā mihi aquam, verdict: right}
+  - {q: la-a1-u03-q01, attempt: da mihi aquam, verdict: right}
+  - {q: la-a1-u03-q01, attempt: 'Quaeso, da mihi vinum.', verdict: right}
+  - {q: la-a1-u03-q01, attempt: DA MIHI VINVM, verdict: right}
+  - {q: la-a1-u03-q01, attempt: da mihi uinum, verdict: right}
+  - {q: la-a1-u03-q01, attempt: 'Aquam, puer!', verdict: right-with-note, note: slave}
+  - {q: la-a1-u03-q01, attempt: da mihi aqua, verdict: wrong, note: object, difference: [ending 2 aqua > aquam]}
+  - {q: la-a1-u03-q01, attempt: da mihi vino, verdict: wrong, difference: [ending 2 uino > uinum]}
+  - {q: la-a1-u03-q01, attempt: da mihi panis, verdict: wrong, difference: [ending 2 panis > panem]}
+  - {q: la-a1-u03-q01, attempt: queso da mihi aquam, verdict: almost, difference: [typo 0 queso > quaeso]}
+  - {q: la-a1-u03-q01, attempt: mihi da aquam, verdict: wrong, difference: [order 0 mihi da > da mihi]}
+  - {q: la-a1-u03-q01, attempt: da aquam, verdict: wrong, difference: [missing 1  > mihi]}
+  - {q: la-a1-u03-q02, attempt: Julia aquam bibit, verdict: right}
+  - {q: la-a1-u03-q02, attempt: aquam iulia bibit, verdict: right}
+  - {q: la-a1-u03-q02, attempt: Iulia aquam bibt, verdict: almost, difference: [typo 2 bibt > bibit]}
+  - {q: la-a1-u03-q02, attempt: Iulia aquam bibo, verdict: wrong, difference: [word 2 bibo > bibit]}

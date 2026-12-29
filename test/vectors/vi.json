@@ -1,0 +1,1600 @@
+{
+ "language": "Vietnamese",
+ "course": {
+  "rules": {
+   "spaces": "syllables",
+   "fold": "NFC",
+   "case": "ignore",
+   "typo_from": 0,
+   "same": {
+    "letters": {
+     "òa": "oà",
+     "óa": "oá",
+     "ỏa": "oả",
+     "õa": "oã",
+     "ọa": "oạ",
+     "òe": "oè",
+     "óe": "oé",
+     "ỏe": "oẻ",
+     "õe": "oẽ",
+     "ọe": "oẹ",
+     "ùy": "uỳ",
+     "úy": "uý",
+     "ủy": "uỷ",
+     "ũy": "uỹ",
+     "ụy": "uỵ"
+    },
+    "words": {
+     "kỷ": "kỉ",
+     "mỹ": "mĩ",
+     "lý": "lí",
+     "sỹ": "sĩ",
+     "bác sỹ": "bác sĩ"
+    }
+   },
+   "marks": {
+    "tone": [
+     "U+0300",
+     "U+0301",
+     "U+0303",
+     "U+0309",
+     "U+0323"
+    ],
+    "mark": [
+     "U+0302",
+     "U+0306",
+     "U+031B"
+    ]
+   },
+   "plain": {
+    "đ": "d"
+   },
+   "marks_missing": {
+    "verdict": "almost",
+    "until": "a1-u02"
+   }
+  },
+  "units": [
+   {
+    "unit": "a1-u02",
+    "questions": [
+     {
+      "id": "vi-a1-u02-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Cho em một ly cà phê sữa đá ạ",
+         "Cho em một ly cà phê sữa đá",
+         "Cho em một ly cà phê sữa ạ",
+         "Cho em một ly cà phê sữa",
+         "Cho em một cốc cà phê sữa đá ạ",
+         "Cho em một cốc cà phê sữa đá",
+         "Cho em một cốc cà phê sữa ạ",
+         "Cho em một cốc cà phê sữa",
+         "Cho em một cà phê sữa đá ạ",
+         "Cho em một cà phê sữa đá",
+         "Cho em một cà phê sữa ạ",
+         "Cho em một cà phê sữa",
+         "Cho em ly cà phê sữa đá ạ",
+         "Cho em ly cà phê sữa đá",
+         "Cho em ly cà phê sữa ạ",
+         "Cho em ly cà phê sữa",
+         "Cho em cốc cà phê sữa đá ạ",
+         "Cho em cốc cà phê sữa đá",
+         "Cho em cốc cà phê sữa ạ",
+         "Cho em cốc cà phê sữa",
+         "Cho em cà phê sữa đá ạ",
+         "Cho em cà phê sữa đá",
+         "Cho em cà phê sữa ạ",
+         "Cho em cà phê sữa"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "you-give",
+        "text": "About you-give.",
+        "answers": [
+         "Em cho một cà phê sữa"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [],
+    "sentences": []
+   },
+   {
+    "unit": "a1-u03",
+    "words": [
+     {
+      "text": "trà"
+     },
+     {
+      "text": "cà phê"
+     },
+     {
+      "text": "muốn"
+     }
+    ],
+    "questions": [
+     {
+      "id": "vi-a1-u03-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Cho em một ly cà phê sữa đá ạ",
+         "Cho em một ly cà phê sữa đá nhé",
+         "Cho em một ly cà phê sữa đá",
+         "Cho em một ly nâu đá ạ",
+         "Cho em một ly nâu đá nhé",
+         "Cho em một ly nâu đá",
+         "Cho em một cốc cà phê sữa đá ạ",
+         "Cho em một cốc cà phê sữa đá nhé",
+         "Cho em một cốc cà phê sữa đá",
+         "Cho em một cốc nâu đá ạ",
+         "Cho em một cốc nâu đá nhé",
+         "Cho em một cốc nâu đá",
+         "Cho em một cà phê sữa đá ạ",
+         "Cho em một cà phê sữa đá nhé",
+         "Cho em một cà phê sữa đá",
+         "Cho em một nâu đá ạ",
+         "Cho em một nâu đá nhé",
+         "Cho em một nâu đá",
+         "Cho em ly cà phê sữa đá ạ",
+         "Cho em ly cà phê sữa đá nhé",
+         "Cho em ly cà phê sữa đá",
+         "Cho em ly nâu đá ạ",
+         "Cho em ly nâu đá nhé",
+         "Cho em ly nâu đá",
+         "Cho em cốc cà phê sữa đá ạ",
+         "Cho em cốc cà phê sữa đá nhé",
+         "Cho em cốc cà phê sữa đá",
+         "Cho em cốc nâu đá ạ",
+         "Cho em cốc nâu đá nhé",
+         "Cho em cốc nâu đá",
+         "Cho em cà phê sữa đá ạ",
+         "Cho em cà phê sữa đá nhé",
+         "Cho em cà phê sữa đá",
+         "Cho em nâu đá ạ",
+         "Cho em nâu đá nhé",
+         "Cho em nâu đá"
+        ]
+       },
+       {
+        "kind": "noted",
+        "note": "older-seller",
+        "text": "About older-seller.",
+        "answers": [
+         "Cho tôi một ly cà phê sữa đá ạ",
+         "Cho tôi một ly cà phê sữa đá",
+         "Cho tôi một ly nâu đá ạ",
+         "Cho tôi một ly nâu đá",
+         "Cho tôi một cốc cà phê sữa đá ạ",
+         "Cho tôi một cốc cà phê sữa đá",
+         "Cho tôi một cốc nâu đá ạ",
+         "Cho tôi một cốc nâu đá",
+         "Cho tôi một cà phê sữa đá ạ",
+         "Cho tôi một cà phê sữa đá",
+         "Cho tôi một nâu đá ạ",
+         "Cho tôi một nâu đá",
+         "Cho tôi ly cà phê sữa đá ạ",
+         "Cho tôi ly cà phê sữa đá",
+         "Cho tôi ly nâu đá ạ",
+         "Cho tôi ly nâu đá",
+         "Cho tôi cốc cà phê sữa đá ạ",
+         "Cho tôi cốc cà phê sữa đá",
+         "Cho tôi cốc nâu đá ạ",
+         "Cho tôi cốc nâu đá",
+         "Cho tôi cà phê sữa đá ạ",
+         "Cho tôi cà phê sữa đá",
+         "Cho tôi nâu đá ạ",
+         "Cho tôi nâu đá",
+         "Cho mình một ly cà phê sữa đá ạ",
+         "Cho mình một ly cà phê sữa đá",
+         "Cho mình một ly nâu đá ạ",
+         "Cho mình một ly nâu đá",
+         "Cho mình một cốc cà phê sữa đá ạ",
+         "Cho mình một cốc cà phê sữa đá",
+         "Cho mình một cốc nâu đá ạ",
+         "Cho mình một cốc nâu đá",
+         "Cho mình một cà phê sữa đá ạ",
+         "Cho mình một cà phê sữa đá",
+         "Cho mình một nâu đá ạ",
+         "Cho mình một nâu đá",
+         "Cho mình ly cà phê sữa đá ạ",
+         "Cho mình ly cà phê sữa đá",
+         "Cho mình ly nâu đá ạ",
+         "Cho mình ly nâu đá",
+         "Cho mình cốc cà phê sữa đá ạ",
+         "Cho mình cốc cà phê sữa đá",
+         "Cho mình cốc nâu đá ạ",
+         "Cho mình cốc nâu đá",
+         "Cho mình cà phê sữa đá ạ",
+         "Cho mình cà phê sữa đá",
+         "Cho mình nâu đá ạ",
+         "Cho mình nâu đá"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "you-give",
+        "text": "About you-give.",
+        "answers": [
+         "Em cho một cà phê sữa đá"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "vi-a1-u03-q02",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Hoà uống trà"
+        ]
+       }
+      ]
+     }
+    ],
+    "sentences": []
+   }
+  ]
+ },
+ "normal": [
+  [
+   "Hòa",
+   "hoà"
+  ],
+  [
+   "hoà",
+   "hoà"
+  ],
+  [
+   "HÒA",
+   "hoà"
+  ],
+  [
+   "khỏe",
+   "khoẻ"
+  ],
+  [
+   "khoẻ",
+   "khoẻ"
+  ],
+  [
+   "thủy",
+   "thuỷ"
+  ],
+  [
+   "thuỷ",
+   "thuỷ"
+  ],
+  [
+   "Mỹ và lý",
+   "mĩ và lí"
+  ],
+  [
+   "Cho em,một  trà!",
+   "cho em một trà"
+  ],
+  [
+   "đá",
+   "đá"
+  ],
+  [
+   "ĐÁ",
+   "đá"
+  ],
+  [
+   "Cho em một ly cà phê sữa đá ạ",
+   "cho em một ly cà phê sữa đá ạ"
+  ],
+  [
+   "Cho em một ly cà phê sữa đá",
+   "cho em một ly cà phê sữa đá"
+  ],
+  [
+   "Cho em một ly cà phê sữa ạ",
+   "cho em một ly cà phê sữa ạ"
+  ],
+  [
+   "Cho em một ly cà phê sữa",
+   "cho em một ly cà phê sữa"
+  ],
+  [
+   "Cho em một cốc cà phê sữa đá ạ",
+   "cho em một cốc cà phê sữa đá ạ"
+  ],
+  [
+   "Cho em một cốc cà phê sữa đá",
+   "cho em một cốc cà phê sữa đá"
+  ],
+  [
+   "Cho em một cốc cà phê sữa ạ",
+   "cho em một cốc cà phê sữa ạ"
+  ],
+  [
+   "Cho em một cốc cà phê sữa",
+   "cho em một cốc cà phê sữa"
+  ],
+  [
+   "Cho em một cà phê sữa đá ạ",
+   "cho em một cà phê sữa đá ạ"
+  ],
+  [
+   "Cho em một cà phê sữa đá",
+   "cho em một cà phê sữa đá"
+  ],
+  [
+   "Cho em một cà phê sữa ạ",
+   "cho em một cà phê sữa ạ"
+  ],
+  [
+   "Cho em một cà phê sữa",
+   "cho em một cà phê sữa"
+  ],
+  [
+   "Cho em ly cà phê sữa đá ạ",
+   "cho em ly cà phê sữa đá ạ"
+  ],
+  [
+   "Cho em ly cà phê sữa đá",
+   "cho em ly cà phê sữa đá"
+  ],
+  [
+   "Cho em ly cà phê sữa ạ",
+   "cho em ly cà phê sữa ạ"
+  ],
+  [
+   "Cho em ly cà phê sữa",
+   "cho em ly cà phê sữa"
+  ],
+  [
+   "Cho em cốc cà phê sữa đá ạ",
+   "cho em cốc cà phê sữa đá ạ"
+  ],
+  [
+   "Cho em cốc cà phê sữa đá",
+   "cho em cốc cà phê sữa đá"
+  ],
+  [
+   "Cho em cốc cà phê sữa ạ",
+   "cho em cốc cà phê sữa ạ"
+  ],
+  [
+   "Cho em cốc cà phê sữa",
+   "cho em cốc cà phê sữa"
+  ],
+  [
+   "Em cho một cà phê sữa",
+   "em cho một cà phê sữa"
+  ],
+  [
+   "Cho em một ly cà phê sữa đá nhé",
+   "cho em một ly cà phê sữa đá nhé"
+  ],
+  [
+   "Cho em một ly nâu đá ạ",
+   "cho em một ly nâu đá ạ"
+  ],
+  [
+   "Cho em một ly nâu đá nhé",
+   "cho em một ly nâu đá nhé"
+  ],
+  [
+   "Cho em một ly nâu đá",
+   "cho em một ly nâu đá"
+  ],
+  [
+   "Cho em một cốc cà phê sữa đá nhé",
+   "cho em một cốc cà phê sữa đá nhé"
+  ],
+  [
+   "Cho em một cốc nâu đá ạ",
+   "cho em một cốc nâu đá ạ"
+  ],
+  [
+   "Cho em một cốc nâu đá nhé",
+   "cho em một cốc nâu đá nhé"
+  ],
+  [
+   "Cho em một cốc nâu đá",
+   "cho em một cốc nâu đá"
+  ],
+  [
+   "Cho em một cà phê sữa đá nhé",
+   "cho em một cà phê sữa đá nhé"
+  ],
+  [
+   "Cho em một nâu đá ạ",
+   "cho em một nâu đá ạ"
+  ],
+  [
+   "Cho em một nâu đá nhé",
+   "cho em một nâu đá nhé"
+  ],
+  [
+   "Cho em một nâu đá",
+   "cho em một nâu đá"
+  ],
+  [
+   "Cho em ly cà phê sữa đá nhé",
+   "cho em ly cà phê sữa đá nhé"
+  ],
+  [
+   "Cho tôi một ly cà phê sữa đá ạ",
+   "cho tôi một ly cà phê sữa đá ạ"
+  ],
+  [
+   "Cho tôi một ly cà phê sữa đá",
+   "cho tôi một ly cà phê sữa đá"
+  ],
+  [
+   "Cho tôi một ly nâu đá ạ",
+   "cho tôi một ly nâu đá ạ"
+  ],
+  [
+   "Cho tôi một ly nâu đá",
+   "cho tôi một ly nâu đá"
+  ],
+  [
+   "Cho tôi một cốc cà phê sữa đá ạ",
+   "cho tôi một cốc cà phê sữa đá ạ"
+  ],
+  [
+   "Cho tôi một cốc cà phê sữa đá",
+   "cho tôi một cốc cà phê sữa đá"
+  ],
+  [
+   "Cho tôi một cốc nâu đá ạ",
+   "cho tôi một cốc nâu đá ạ"
+  ],
+  [
+   "Cho tôi một cốc nâu đá",
+   "cho tôi một cốc nâu đá"
+  ],
+  [
+   "Cho tôi một cà phê sữa đá ạ",
+   "cho tôi một cà phê sữa đá ạ"
+  ],
+  [
+   "Cho tôi một cà phê sữa đá",
+   "cho tôi một cà phê sữa đá"
+  ],
+  [
+   "Cho tôi một nâu đá ạ",
+   "cho tôi một nâu đá ạ"
+  ],
+  [
+   "Cho tôi một nâu đá",
+   "cho tôi một nâu đá"
+  ],
+  [
+   "Cho tôi ly cà phê sữa đá ạ",
+   "cho tôi ly cà phê sữa đá ạ"
+  ],
+  [
+   "Cho tôi ly cà phê sữa đá",
+   "cho tôi ly cà phê sữa đá"
+  ],
+  [
+   "Cho tôi ly nâu đá ạ",
+   "cho tôi ly nâu đá ạ"
+  ],
+  [
+   "Cho tôi ly nâu đá",
+   "cho tôi ly nâu đá"
+  ],
+  [
+   "Cho tôi cốc cà phê sữa đá ạ",
+   "cho tôi cốc cà phê sữa đá ạ"
+  ],
+  [
+   "Cho tôi cốc cà phê sữa đá",
+   "cho tôi cốc cà phê sữa đá"
+  ],
+  [
+   "Cho tôi cốc nâu đá ạ",
+   "cho tôi cốc nâu đá ạ"
+  ],
+  [
+   "Cho tôi cốc nâu đá",
+   "cho tôi cốc nâu đá"
+  ],
+  [
+   "Em cho một cà phê sữa đá",
+   "em cho một cà phê sữa đá"
+  ],
+  [
+   "Hoà uống trà",
+   "hoà uống trà"
+  ],
+  [
+   "cho em nâu đá ạ.",
+   "cho em nâu đá ạ"
+  ],
+  [
+   "CHO EM MỘT LY CÀ PHÊ SỮA ĐÁ NHÉ",
+   "cho em một ly cà phê sữa đá nhé"
+  ],
+  [
+   "  Cho em, một cốc   nâu đá!",
+   "cho em một cốc nâu đá"
+  ],
+  [
+   "Cho em một cà phê sữa đá",
+   "cho em một cà phê sữa đá"
+  ],
+  [
+   "Cho mình nâu đá",
+   "cho mình nâu đá"
+  ],
+  [
+   "Cho em một cà phê sửa đá",
+   "cho em một cà phê sửa đá"
+  ],
+  [
+   "Cho em một ca phê sữa đá",
+   "cho em một ca phê sữa đá"
+  ],
+  [
+   "Cho em một cà phe sữa đá",
+   "cho em một cà phe sữa đá"
+  ],
+  [
+   "Cho em mot ca phe sua da",
+   "cho em mot ca phe sua da"
+  ],
+  [
+   "Cho em cà phê đá sữa",
+   "cho em cà phê đá sữa"
+  ],
+  [
+   "Cho em cà phê sữa",
+   "cho em cà phê sữa"
+  ],
+  [
+   "Cho em một trà đá",
+   "cho em một trà đá"
+  ],
+  [
+   "Em muốn một nâu đá",
+   "em muốn một nâu đá"
+  ],
+  [
+   "Cho em một ly nâu đá đi",
+   "cho em một ly nâu đá đi"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "?!",
+   ""
+  ],
+  [
+   "Hòa uống trà",
+   "hoà uống trà"
+  ],
+  [
+   "hoá uống trà",
+   "hoá uống trà"
+  ],
+  [
+   "hóa uống trà",
+   "hoá uống trà"
+  ],
+  [
+   "cho em mot ca phe sua da",
+   "cho em mot ca phe sua da"
+  ],
+  [
+   "em cho mot ca phe sua",
+   "em cho mot ca phe sua"
+  ],
+  [
+   "cho em một ca phe sua da",
+   "cho em một ca phe sua da"
+  ],
+  [
+   "ỏLõeYTẺMÊr",
+   "ỏloẽytẻmêr"
+  ],
+  [
+   "ỏeyỮúyÊÔRĐEＡÉGĐlỮ",
+   "oẻyữuýêôrđeａégđlữ"
+  ],
+  [
+   "òe’óeÒSoHụyÀóeE",
+   "oè oéòsohuỵàoée"
+  ],
+  [
+   "CÀ õa",
+   "cà oã"
+  ],
+  [
+   "MOEgửCÁẠTĐỦố",
+   "moegửcáạtđủố"
+  ],
+  [
+   "éLọedaUiOÁỏaPúyùyCC Aóa",
+   "éloẹdauioáoảpuýuỳcc aoá"
+  ],
+  [
+   "ÒỏVO",
+   "òỏvo"
+  ],
+  [
+   "v",
+   "v"
+  ],
+  [
+   "Á？Ô　.ÁYàLĐẠAử　ó",
+   "á ô áyàlđạaử ó"
+  ],
+  [
+   "ẻÊLẠĐYI PE",
+   "ẻêlạđyi pe"
+  ],
+  [
+   "ÀC!PÀsộHÁáẻọetYPMECÒÁUs?",
+   "àc pàsộhááẻoẹtypmecòáus"
+  ],
+  [
+   "ĐG-。，ẺY",
+   "đg ẻy"
+  ],
+  [
+   "ÊNỮdẠÁUÁUÒMlsL'd",
+   "ênữdạáuáuòmlsl d"
+  ],
+  [
+   "T’à áET·ÌỮNn",
+   "t à áet ìữnn"
+  ],
+  [
+   "SọeÒNÉỮỐýỏepỘdĐvEÒTSêD",
+   "soẹònéữốýoẻpộdđveòtsêd"
+  ],
+  [
+   "ỐÂốCESYhRũyMốLÁMÁỹâCOO",
+   "ốâốcesyhruỹmốlámáỹâcoo"
+  ],
+  [
+   "ỶÊTỶÓEìỘ\téửiHũyCdÀc",
+   "ỷêtỷoéìộ éửihuỹcdàc"
+  ],
+  [
+   "ÌmkỏeTỹỏaMẻàỎ",
+   "ìmkoẻtỹoảmẻàỏ"
+  ],
+  [
+   "DÊ",
+   "dê"
+  ],
+  [
+   "òeÒá？òaGỹSÔnỮyỸDữC？đGLM’Ữ",
+   "oèòá oàgỹsônữyỹdữc đglm ữ"
+  ],
+  [
+   "ÌÉỏe",
+   "ìéoẻ"
+  ],
+  [
+   "ÁT'CỘÒỏủyĐrg ỏaộtýụy",
+   "át cộòỏuỷđrg oảộtýuỵ"
+  ],
+  [
+   "ＡCũyyruỘéỘYùy’ửCÊN?Oddòa",
+   "ａcuỹyruộéộyuỳ ửcên oddoà"
+  ],
+  [
+   "PPòaÁLì-Ａ",
+   "ppoàálì ａ"
+  ],
+  [
+   "ỐỹE?òePÊ",
+   "ốỹe oèpê"
+  ],
+  [
+   "ÝPN?·PĐ　",
+   "ýpn pđ"
+  ],
+  [
+   "HàỮ",
+   "hàữ"
+  ],
+  [
+   "EÀSủDAđLcNO",
+   "eàsủdađlcno"
+  ],
+  [
+   "HP？Sg·’ạòaEÊpò",
+   "hp sg ạoàeêpò"
+  ],
+  [
+   "AĐÒ　",
+   "ađò"
+  ],
+  [
+   "ìKõeO!ÔỘạMYẻSiEéÉ",
+   "ìkoẽo ôộạmyẻsieéé"
+  ],
+  [
+   "ủyÁ。H-EĐ-MCũyehPỮ？Ì",
+   "uỷá h eđ mcuỹehpữ ì"
+  ],
+  [
+   "VOúyửHGùyYMỹÉÒTỦÒCP",
+   "vouýửhguỳymỹéòtủòcp"
+  ],
+  [
+   "ỘiaẺHìYòa",
+   "ộiaẻhìyoà"
+  ],
+  [
+   "ỐYóÒcọePLÉAòeR",
+   "ốyóòcoẹpléaoèr"
+  ],
+  [
+   "âỹéMýÊCVúyÉNlỸMnKÁÊỘỘỘ",
+   "âỹémýêcvuýénlỹmnkáêộộộ"
+  ],
+  [
+   "HỸS.ũyủòaTỦAAmÂÉủỮ.ÂÂTNp",
+   "hỹs uỹủoàtủaamâéủữ ââtnp"
+  ],
+  [
+   "YỎêA",
+   "yỏêa"
+  ],
+  [
+   "ỦẺmàúyYPORUPmtC?SS",
+   "ủẻmàuýyporupmtc ss"
+  ],
+  [
+   "ÝIYử",
+   "ýiyử"
+  ],
+  [
+   "ửúyÊạNAÒLCủÌĐTEủyaõatH",
+   "ửuýêạnaòlcủìđteuỷaoãth"
+  ],
+  [
+   "HEh’TskõaÁLéỏaữùyóemltỏarEÊPử",
+   "heh tskoãáléoảữuỳoémltoảreêpử"
+  ],
+  [
+   "EANrỐữÂốđ·H",
+   "eanrốữâốđ h"
+  ],
+  [
+   "ÀCrNẻEõaia'VõaÁỦN？Đ",
+   "àcrnẻeoãia voãáủn đ"
+  ],
+  [
+   "ỮéOò’vỏủyý",
+   "ữéoò vỏuỷý"
+  ],
+  [
+   "ỦLữẻMý？yúyạaỘóTĐỮÀỘụy",
+   "ủlữẻmý yuýạaộótđữàộuỵ"
+  ],
+  [
+   "KHE'Ê\tÒẠPhÂộ，ÌÂgố",
+   "khe ê òạphâộ ìâgố"
+  ],
+  [
+   "!đEỏủykửõa。ỷỬỐìÊ'ÔP",
+   "đeỏuỷkửoã ỷửốìê ôp"
+  ],
+  [
+   "DõaòaDOÌYÁỮCAÀỹýỘòỸ",
+   "doãoàdoìyáữcaàỹýộòỹ"
+  ],
+  [
+   "Ữ òỏCCGC.ỏevÒMữ　òamAàNpU",
+   "ữ òỏccgc oẻvòmữ oàmaànpu"
+  ],
+  [
+   "-E·ủyÝCõan,' .àTÀõa",
+   "e uỷýcoãn àtàoã"
+  ],
+  [
+   "OỮUTＡ EPÁÒCPPủyẺRỹ.ÉN U",
+   "oữutａ epáòcppuỷẻrỹ én u"
+  ],
+  [
+   "ỬỘÒđỦỶÉỮ",
+   "ửộòđủỷéữ"
+  ],
+  [
+   "VL",
+   "vl"
+  ],
+  [
+   "ỬLùy Hùy\tÊAóPỮuGnỷEn",
+   "ửluỳ huỳ êaópữugnỷen"
+  ],
+  [
+   "GTỬgLóa",
+   "gtửgloá"
+  ],
+  [
+   "Á\tHỏaÀOpỐ.m,ONmNÁÉCY",
+   "á hoảàopố m onmnáécy"
+  ],
+  [
+   "Hu,ÉSọam-ốủy’!ửCKóóavđ",
+   "hu ésoạm ốuỷ ửckóoávđ"
+  ],
+  [
+   "ỷùyYéHỶＡẠGmAòe'ủyóClĐô",
+   "ỷuỳyéhỷａạgmaoè uỷóclđô"
+  ],
+  [
+   "òaA ÌcÂHÒCẺD.tÌ",
+   "oàa ìcâhòcẻd tì"
+  ],
+  [
+   "M",
+   "m"
+  ],
+  [
+   "òTĐỏOYnọeÀ",
+   "òtđỏoynoẹà"
+  ],
+  [
+   "Ỷ。ẠửNL'LÀC\týàＡPHcMũy",
+   "ỷ ạửnl làc ýàａphcmuỹ"
+  ],
+  [
+   "CỮáSÒửdnuỐÊ",
+   "cữásòửdnuốê"
+  ],
+  [
+   "ÝÝỮOÉ!u’yDỷử·ỎúyẠI",
+   "ýýữoé u ydỷử ỏuýại"
+  ],
+  [
+   "ẠSòYÉOrTGPọeY'vùyÉỘYy,-Ê",
+   "ạsòyéortgpoẹy vuỳéộyy ê"
+  ],
+  [
+   "SÓEỎ'.PòaÀELốỮrỶũyLỶỹ",
+   "soéỏ poààelốữrỷuỹlỷỹ"
+  ],
+  [
+   "OẺUOỏeữA？ỶỮlĐYHụyMóa",
+   "oẻuooẻữa ỷữlđyhuỵmoá"
+  ],
+  [
+   " iòeTE",
+   "ioète"
+  ],
+  [
+   "YòaH　hP",
+   "yoàh hp"
+  ],
+  [
+   "ỮSTũyTLó.úyNỦÝSHLYỏaĐỎĐOọeO",
+   "ữstuỹtló uýnủýshlyoảđỏđooẹo"
+  ],
+  [
+   "ỏeỷ",
+   "oẻỷ"
+  ],
+  [
+   "ÊYPl,ĐlDSọedGọeôNủLN·hỏeÁo",
+   "êypl đldsoẹdgoẹônủln hoẻáo"
+  ],
+  [
+   "aTêạSéũyỶ-GólEúyshrNVv",
+   "atêạséuỹỷ góleuýshrnvv"
+  ],
+  [
+   "Ỹý",
+   "ỹý"
+  ],
+  [
+   "òeC",
+   "oèc"
+  ],
+  [
+   "À!ẻOÊCHrSĐP　EUêlNỏaÀỐGN",
+   "à ẻoêchrsđp euêlnoảàốgn"
+  ],
+  [
+   "HHỮSATVĐôỷộHÓIỘL",
+   "hhữsatvđôỷộhóiộl"
+  ],
+  [
+   "c，ＡỸỘL。ÓÊỮỮDÌdĐCéOrêO.uÊ",
+   "c ａỹộl óêữữdìdđcéorêo uê"
+  ],
+  [
+   "LCMT-",
+   "lcmt"
+  ],
+  [
+   "？",
+   ""
+  ],
+  [
+   "TÉọa,óỦÉÁÀAẻẺH-õeYhụyùyUMÊÀÀ",
+   "téoạ óủéáàaẻẻh oẽyhuỵuỳumêàà"
+  ],
+  [
+   "MLọah　ố",
+   "mloạh ố"
+  ],
+  [
+   "ủugSĐÉáERkỎùyủ",
+   "ủugsđéáerkỏuỳủ"
+  ],
+  [
+   "úyÉNLCcỐÓHPọe-Ố",
+   "uýénlccốóhpoẹ ố"
+  ],
+  [
+   "ùyÉEÒAỦỎỮHÀộ",
+   "uỳéeoàủỏữhàộ"
+  ],
+  [
+   "YĐC",
+   "yđc"
+  ],
+  [
+   "DòaĐỮ\tS",
+   "doàđữ s"
+  ],
+  [
+   " SêKỸ-rRóỎAóđìósTTl",
+   "sêkỹ rróoảóđìósttl"
+  ],
+  [
+   "ốHỸòaêＡ'ÒõeòaỬữỏa",
+   "ốhỹoàêａ òoẽoàửữoả"
+  ],
+  [
+   "ý OSÀNSmýÝÀ ẺỏaỶÀgYỶt",
+   "ý osànsmýýà ẻoảỷàgyỷt"
+  ],
+  [
+   "òeYạ!ÂÒ!ẺNõeủNV,àỮỸúycĐimụyỐ",
+   "oèyạ âò ẻnoẽủnv àữỹuýcđimuỵố"
+  ],
+  [
+   "ÒỮ",
+   "òữ"
+  ],
+  [
+   "ỶúyEGĐ 　R",
+   "ỷuýegđ r"
+  ],
+  [
+   "À？Nòa，eÂ-ÉỘÒ",
+   "à noà eâ éộò"
+  ],
+  [
+   "L\tọeEỘÊpẻ",
+   "l oẹeộêpẻ"
+  ],
+  [
+   "ỮõeỶuÒ·Lý.vọeYÊ,NÒPÀP",
+   "ữoẽỷuò lí voẹyê nòpàp"
+  ],
+  [
+   "MạsỮôọeòaÂòa.lTHÊH·Ý，S",
+   "mạsữôoẹoàâoà lthêh ý s"
+  ],
+  [
+   "ộLYYYÁóK",
+   "ộlyyyáók"
+  ],
+  [
+   "ỏoẠỹý　Võe，óaẺủyỐoÀọaÒNÒÒÊỶỹA",
+   "ỏoạỹý voẽ oáẻuỷốoàoạònòòêỷỹa"
+  ],
+  [
+   "Ec!òaMÉuỐửCĐõe",
+   "ec oàméuốửcđoẽ"
+  ],
+  [
+   "GĐCAỏỶỷÒnLCòeS",
+   "gđcaỏỷỷònlcoès"
+  ],
+  [
+   "'T.lạI!SDOHủy　ỏúyeAAcỎọe",
+   "t lại sdohuỷ ỏuýeaacỏoẹ"
+  ],
+  [
+   "uÉÒTùy,gẺLỏĐâ’",
+   "uéòtuỳ gẻlỏđâ"
+  ],
+  [
+   "vÁÀTÊACSTcÀÊTÁ",
+   "váàtêacstcàêtá"
+  ],
+  [
+   "ĐIpỘ'ủPòMTkLÔKêÝ",
+   "đipộ ủpòmtklôkêý"
+  ],
+  [
+   "TáiỎỷ\tHÔak",
+   "táiỏỷ hôak"
+  ],
+  [
+   "ủyÒùyTÁỐMEDÉEỮ'ÒÀA",
+   "uỷòuỳtáốmedéeữ òàa"
+  ],
+  [
+   "　YK’còeCLCPÊỘõaóe",
+   "yk coèclcpêộoãoé"
+  ],
+  [
+   "âPẠỷọaÀÌủ",
+   "âpạỷoạàìủ"
+  ],
+  [
+   "HỶÉiẠữỬSõaKữ-Gửóe,CòeL’đ!NỐ",
+   "hỷéiạữửsoãkữ gửoé coèl đ nố"
+  ],
+  [
+   "Véh　OPvOPỎSìẠNkNNÒCHÀ。’",
+   "véh opvopỏsìạnknnòchà"
+  ],
+  [
+   "ÒLOòeĐIcẺôôọacýÀNOọaâõa",
+   "òlooèđicẻôôoạcýànooạâoã"
+  ],
+  [
+   "　ỮnoOủũydúy",
+   "ữnooủuỹduý"
+  ],
+  [
+   "eụyyYòaMĐ’\tRlụyỐDủụy",
+   "euỵyyoàmđ rluỵốdủuỵ"
+  ],
+  [
+   "A　PỸLÀÀÌêGLỦÉỎ。Ỏ.",
+   "a pỹlààìêglủéỏ ỏ"
+  ],
+  [
+   "，ĐhỐÀS-ỎõeủyủHóaỏaĐ　。",
+   "đhốàs ỏoẽuỷủhoáoảđ"
+  ],
+  [
+   "’ỹúyhõaYMSOọe",
+   "ỹuýhoãymsooẹ"
+  ],
+  [
+   "!。ÊEÉàm，ụyĐđÌÊtLＡ",
+   "êeéàm uỵđđìêtlａ"
+  ],
+  [
+   "。p？òeÀ",
+   "p oèà"
+  ],
+  [
+   "。êKụyũyPYâM",
+   "êkuỵuỹpyâm"
+  ],
+  [
+   ".T-ũyĐ？òeỏeÉÒl",
+   "t uỹđ oèoẻéòl"
+  ],
+  [
+   "Ủ",
+   "ủ"
+  ],
+  [
+   "ỮdĐ,,ũym？CÀcạỬ",
+   "ữdđ uỹm càcạử"
+  ],
+  [
+   "PEHỷìÁàê.-",
+   "pehỷìáàê"
+  ],
+  [
+   "，P",
+   "p"
+  ],
+  [
+   "óPÔL。AàHõaDỬuMlEẺH",
+   "ópôl aàhoãdửumleẻh"
+  ],
+  [
+   "uuĐÒốcỘＡ!.",
+   "uuđòốcộａ"
+  ],
+  [
+   "sHtÂcÂPMmAùyọaＡYE’ApVẺụy",
+   "shtâcâpmmauỳoạａye apvẻuỵ"
+  ],
+  [
+   "YỷlÝÊÁỹÁEs",
+   "yỷlýêáỹáes"
+  ],
+  [
+   "ạmỦY OốÔTOôỸvm·óaỹỮỹM",
+   "ạmuỷ oốôtoôỹvm oáỹữỹm"
+  ],
+  [
+   "P!rỘLÁýÌỬủyNỦGHhÉ",
+   "p rộláýìửuỷnủghhé"
+  ],
+  [
+   "iSSÊkỸóeòaióeòeOGủm",
+   "issêkỹoéoàioéoèogủm"
+  ],
+  [
+   "ÀC â.OòỮÀgNCKOÉMLỘ",
+   "àc â oòữàgnckoémlộ"
+  ],
+  [
+   "Tỹ",
+   "tỹ"
+  ],
+  [
+   "ẻỮÀAìeÉ",
+   "ẻữàaìeé"
+  ],
+  [
+   "ÊPgỐòedÊỮdÒỏaNỷòaaĐỮỘõeỮ",
+   "êpgốoèdêữdòoảnỷoàađữộoẽữ"
+  ],
+  [
+   "ỹAôửSckSMOLÀ",
+   "ỹaôửscksmolà"
+  ],
+  [
+   "OLIÁcMDp？OÝô？ÀỘóaHAêÉ.",
+   "oliácmdp oýô àộoáhaêé"
+  ],
+  [
+   "áủÀĐyLÊọeＡNõauÒĐỐP？ÁùyNỮpÉ",
+   "áủàđylêoẹａnoãuòđốp áuỳnữpé"
+  ],
+  [
+   "?LẻnĐ",
+   "lẻnđ"
+  ],
+  [
+   "pＡ·ụyÌ ÒđIYNẠTL，S-ỐÁpdL",
+   "pａ uỵì òđiynạtl s ốápdl"
+  ],
+  [
+   ",HỐÀìEỸ?ÒÉTỮMYốÁYÒõaỸòeTõe",
+   "hốàìeỹ òétữmyốáyòoãỹoètoẽ"
+  ],
+  [
+   "　Liv，.NÀÉ!ÒÓC，Áụy",
+   "liv nàé òóc áuỵ"
+  ],
+  [
+   "đLPP。,ttMòEốPÊgAộL",
+   "đlpp ttmoèốpêgaộl"
+  ],
+  [
+   "ÁAỮÁàủỏeòeTdkHỦỘÒĐ",
+   "áaữáàủoẻoètdkhủộòđ"
+  ],
+  [
+   "YũynSGHSiSÁRâiOAô　Aủyh",
+   "yuỹnsghsisárâioaô auỷh"
+  ],
+  [
+   "AòOỹÌMÊỎÉvYÀòavLóaóaũyÀđt",
+   "aòoỹìmêỏévyàoàvloáoáuỹàđt"
+  ],
+  [
+   "ÌỘ IkHỘOLÝũyọaYỸỬ",
+   "ìộ ikhộolýuỹoạyỹử"
+  ],
+  [
+   "ỘIuâ",
+   "ộiuâ"
+  ],
+  [
+   "òe ùyéMÁ。òaÁLa",
+   "oè uỳémá oàála"
+  ],
+  [
+   "ôy",
+   "ôy"
+  ],
+  [
+   "VạỎ\tLÊÒYẺõeĐLỮiúy·ỸIyCiNỮH",
+   "vạỏ lêòyẻoẽđlữiuý ỹiycinữh"
+  ],
+  [
+   "kPl",
+   "kpl"
+  ],
+  [
+   "IỐge",
+   "iốge"
+  ],
+  [
+   "s'ĐỘêọeÊÊìỘêÒõeÉNĐGG",
+   "s độêoẹêêìộêòoẽénđgg"
+  ],
+  [
+   "YÀỐẠủyò",
+   "yàốạuỷò"
+  ],
+  [
+   "ÁC,Y",
+   "ác y"
+  ],
+  [
+   "？Hàk·HỘtiPCỮ",
+   "hàk hộtipcữ"
+  ],
+  [
+   "KCâAÁoÓóeộＡÊ-ePÊủốÉNĐũy",
+   "kcâaáoóoéộａê epêủốénđuỹ"
+  ],
+  [
+   "ốCõaEÉMõaủyÂkMEÒéIaN ôYÒ",
+   "ốcoãeémoãuỷâkmeòéian ôyò"
+  ],
+  [
+   "nRHsỏaÁnỎửsòĐủyMAAHIỸcC",
+   "nrhsoảánỏửsòđuỷmaahiỹcc"
+  ],
+  [
+   "óỦộgỐIỮ-òe Ỹ，ođRPYSEOLcVẺ",
+   "óủộgốiữ oè ỹ ođrpyseolcvẻ"
+  ],
+  [
+   "ọapỶòeＡâỘÒòeẺóaCĐOẺKtVá",
+   "oạpỷoèａâộòoèẻoácđoẻktvá"
+  ],
+  [
+   "ỬẠỬU·iHNỦeCP",
+   "ửạửu ihnủecp"
+  ],
+  [
+   "õa’RùyDộ",
+   "oã ruỳdộ"
+  ],
+  [
+   "aÀỘọaâoỘYKẺ",
+   "aàộoạâoộykẻ"
+  ],
+  [
+   "óeI ỦMÁỐỶE",
+   "oéi ủmáốỷe"
+  ],
+  [
+   "KuạỬ ÀôạòeMiđ.Y",
+   "kuạử àôạoèmiđ y"
+  ],
+  [
+   "ÒHLữMTÁÊĐọekNỏÒEÂHùy!",
+   "òhlữmtáêđoẹknỏoèâhuỳ"
+  ],
+  [
+   "N?ủy\tÁÉ。OHỬ·P?TủÊố",
+   "n uỷ áé ohử p tủêố"
+  ],
+  [
+   "D。oO·Kâọe",
+   "d oo kâoẹ"
+  ],
+  [
+   "ÝâéMT，Đ,\tPọaọe",
+   "ýâémt đ poạoẹ"
+  ],
+  [
+   "ọaÀoùyHiỮỘÔRYỏaEÁỏaâ",
+   "oạàouỳhiữộôryoảeáoảâ"
+  ],
+  [
+   "ĐâĐrỏõeÓYÝÀOòeóỶỏaỏaọeT",
+   "đâđrỏoẽóyýàooèóỷoảoảoẹt"
+  ],
+  [
+   "cỘÁCÉAọaNÓYA",
+   "cộácéaoạnóya"
+  ],
+  [
+   "an.dÁ",
+   "an dá"
+  ],
+  [
+   "LÀG。GỦỬkRmÊùyMàS",
+   "làg gủửkrmêuỳmàs"
+  ],
+  [
+   "g，ỬỏaỘỷùydCOgÁộửYEU",
+   "g ửoảộỷuỳdcogáộửyeu"
+  ],
+  [
+   "eÂ",
+   "eâ"
+  ],
+  [
+   "UgúyÔNLỎMủyPYỸỹỹ",
+   "uguýônlỏmuỷpyỹỹỹ"
+  ],
+  [
+   "rÀaùyỮỐòeＡNPÒọeọeỦỸÉĐỏeỘẻ",
+   "ràauỳữốoèａnpòoẹoẹủỹéđoẻộẻ"
+  ],
+  [
+   "ÓộSõehâVõeÉýâÁ",
+   "óộsoẽhâvoẽéýâá"
+  ],
+  [
+   "ỘõaÒẻOýủyÁＡỷỏaùyÂYCÂ",
+   "ộoãòẻoýuỷáａỷoảuỳâycâ"
+  ],
+  [
+   "ê.iiý",
+   "ê iiý"
+  ],
+  [
+   "USÉCỶỶvML",
+   "usécỷỷvml"
+  ],
+  [
+   "ÓlÒỮóeLỐ，　ĐẻnA!A",
+   "ólòữoélố đẻna a"
+  ],
+  [
+   "ÀỏÉÓtÒ’ò",
+   "àỏéótò ò"
+  ],
+  [
+   "ＡAọaòeYÂEỘđÊ'Eộ",
+   "ａaoạoèyâeộđê eộ"
+  ],
+  [
+   "ụyC",
+   "uỵc"
+  ],
+  [
+   "ỶÊNHõeÀÊLAMóa",
+   "ỷênhoẽàêlamoá"
+  ],
+  [
+   "ôdnÁÒLMP。ÊY。ủ",
+   "ôdnáòlmp êy ủ"
+  ],
+  [
+   ",uýryÊcũyỎ!",
+   "uýryêcuỹỏ"
+  ],
+  [
+   "TaẺéỷoHỘOYCn",
+   "taẻéỷohộoycn"
+  ],
+  [
+   "HũyNlê　-NũyọeụyÉ,",
+   "huỹnlê nuỹoẹuỵé"
+  ],
+  [
+   "CÂhóavcOỸMàL’Ỏn",
+   "câhoávcoỹmàl ỏn"
+  ],
+  [
+   "Ốùy",
+   "ốuỳ"
+  ],
+  [
+   "ÁéâẠvCÁỘ",
+   "áéâạvcáộ"
+  ],
+  [
+   "SＡKÉòArcỶMđEỬỏeóaYĐÉìcĐử",
+   "sａkéoàrcỷmđeửoẻoáyđéìcđử"
+  ],
+  [
+   "ũyohúy。HÔNữnMCiẺySô",
+   "uỹohuý hônữnmciẻysô"
+  ]
+ ],
+ "cases": [
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một cà phê sữa đá",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "cho em nâu đá ạ.",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "CHO EM MỘT LY CÀ PHÊ SỮA ĐÁ NHÉ",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "  Cho em, một cốc   nâu đá!",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một cà phê sữa đá",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một cà phê sữa đá",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho tôi một ly cà phê sữa đá",
+   "verdict": "right-with-note",
+   "note": "older-seller"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho mình nâu đá",
+   "verdict": "right-with-note",
+   "note": "older-seller"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Em cho một cà phê sữa đá",
+   "verdict": "wrong",
+   "note": "you-give",
+   "difference": [
+    "order 0 em cho > cho em"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một cà phê sửa đá",
+   "verdict": "wrong",
+   "difference": [
+    "tone 5 sửa > sữa"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một ca phê sữa đá",
+   "verdict": "wrong",
+   "difference": [
+    "tone 3 ca > cà"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một cà phe sữa đá",
+   "verdict": "wrong",
+   "difference": [
+    "mark 4 phe > phê"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em mot ca phe sua da",
+   "verdict": "wrong",
+   "difference": [
+    "mark 2 mot > một",
+    "tone 3 ca > cà",
+    "mark 4 phe > phê",
+    "mark 5 sua > sữa",
+    "mark 6 da > đá"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em cà phê đá sữa",
+   "verdict": "wrong",
+   "difference": [
+    "order 4 đá sữa > sữa đá"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em cà phê sữa",
+   "verdict": "wrong",
+   "difference": [
+    "missing 5  > đá"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một trà đá",
+   "verdict": "wrong",
+   "difference": [
+    "word 3 trà > nâu"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Em muốn một nâu đá",
+   "verdict": "wrong",
+   "difference": [
+    "word 0 em > cho",
+    "word 1 muốn > em"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "Cho em một ly nâu đá đi",
+   "verdict": "wrong",
+   "difference": [
+    "word 6 đi > ạ"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "",
+   "verdict": "wrong"
+  },
+  {
+   "q": "vi-a1-u03-q01",
+   "attempt": "?!",
+   "verdict": "wrong"
+  },
+  {
+   "q": "vi-a1-u03-q02",
+   "attempt": "Hòa uống trà",
+   "verdict": "right"
+  },
+  {
+   "q": "vi-a1-u03-q02",
+   "attempt": "hoá uống trà",
+   "verdict": "wrong",
+   "difference": [
+    "tone 0 hoá > hoà"
+   ]
+  },
+  {
+   "q": "vi-a1-u03-q02",
+   "attempt": "hóa uống trà",
+   "verdict": "wrong",
+   "difference": [
+    "tone 0 hoá > hoà"
+   ]
+  },
+  {
+   "q": "vi-a1-u02-q01",
+   "attempt": "cho em mot ca phe sua da",
+   "verdict": "almost",
+   "difference": [
+    "mark 2 mot > một",
+    "tone 3 ca > cà",
+    "mark 4 phe > phê",
+    "mark 5 sua > sữa",
+    "mark 6 da > đá"
+   ]
+  },
+  {
+   "q": "vi-a1-u02-q01",
+   "attempt": "em cho mot ca phe sua",
+   "verdict": "wrong",
+   "note": "you-give"
+  },
+  {
+   "q": "vi-a1-u02-q01",
+   "attempt": "cho em một ca phe sua da",
+   "verdict": "wrong",
+   "difference": [
+    "tone 3 ca > cà",
+    "mark 4 phe > phê",
+    "mark 5 sua > sữa",
+    "mark 6 da > đá"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1308 @@
+{
+ "language": "English",
+ "course": {
+  "rules": {
+   "spaces": "words",
+   "fold": "NFC",
+   "case": "ignore",
+   "typo_from": 5,
+   "same": {
+    "words": {
+     "i'm": "i am",
+     "you're": "you are",
+     "he's": "he is",
+     "she's": "she is",
+     "it's": "it is",
+     "we're": "we are",
+     "they're": "they are",
+     "i'd": "i would",
+     "isn't": "is not",
+     "aren't": "are not",
+     "don't": "do not",
+     "doesn't": "does not",
+     "can't": "cannot",
+     "colour": "color",
+     "favourite": "favorite"
+    }
+   },
+   "joined_by": "'",
+   "endings": [
+    "s",
+    "es",
+    "ed",
+    "d",
+    "ing"
+   ]
+  },
+  "units": [
+   {
+    "unit": "a1-u03",
+    "words": [
+     {
+      "text": "coffee"
+     },
+     {
+      "text": "tea"
+     },
+     {
+      "text": "drink",
+      "forms": [
+       "drinks"
+      ]
+     },
+     {
+      "text": "table"
+     },
+     {
+      "text": "cable"
+     }
+    ],
+    "questions": [
+     {
+      "id": "en-a1-u03-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Can I have a coffee, please",
+         "Can I have a coffee",
+         "Can I have one coffee, please",
+         "Can I have one coffee",
+         "Could I have a coffee, please",
+         "Could I have a coffee",
+         "Could I have one coffee, please",
+         "Could I have one coffee"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "I'd like a coffee, please",
+         "I'd like a coffee",
+         "I'd like one coffee, please",
+         "I'd like one coffee"
+        ]
+       },
+       {
+        "kind": "noted",
+        "note": "direct",
+        "text": "About direct.",
+        "answers": [
+         "Give me a coffee, please",
+         "Give me a coffee"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "like",
+        "text": "About like.",
+        "answers": [
+         "I like a coffee, please"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "en-a1-u03-q02",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "She drinks two coffees"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "en-a1-u03-q03",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "My favorite color is green"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "This is my table"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "I don't drink tea"
+        ]
+       }
+      ]
+     }
+    ],
+    "sentences": []
+   }
+  ]
+ },
+ "normal": [
+  [
+   "I’m here",
+   "i am here"
+  ],
+  [
+   "I'M HERE",
+   "i am here"
+  ],
+  [
+   "Can't you?",
+   "cannot you"
+  ],
+  [
+   "colour",
+   "color"
+  ],
+  [
+   "re-do",
+   "re do"
+  ],
+  [
+   "‘tea’",
+   "'tea'"
+  ],
+  [
+   "don’t",
+   "do not"
+  ],
+  [
+   "Can I have a coffee, please",
+   "can i have a coffee please"
+  ],
+  [
+   "Can I have a coffee",
+   "can i have a coffee"
+  ],
+  [
+   "Can I have one coffee, please",
+   "can i have one coffee please"
+  ],
+  [
+   "Can I have one coffee",
+   "can i have one coffee"
+  ],
+  [
+   "Could I have a coffee, please",
+   "could i have a coffee please"
+  ],
+  [
+   "Could I have a coffee",
+   "could i have a coffee"
+  ],
+  [
+   "Could I have one coffee, please",
+   "could i have one coffee please"
+  ],
+  [
+   "Could I have one coffee",
+   "could i have one coffee"
+  ],
+  [
+   "I'd like a coffee, please",
+   "i would like a coffee please"
+  ],
+  [
+   "I'd like a coffee",
+   "i would like a coffee"
+  ],
+  [
+   "I'd like one coffee, please",
+   "i would like one coffee please"
+  ],
+  [
+   "I'd like one coffee",
+   "i would like one coffee"
+  ],
+  [
+   "Give me a coffee, please",
+   "give me a coffee please"
+  ],
+  [
+   "Give me a coffee",
+   "give me a coffee"
+  ],
+  [
+   "I like a coffee, please",
+   "i like a coffee please"
+  ],
+  [
+   "She drinks two coffees",
+   "she drinks two coffees"
+  ],
+  [
+   "My favorite color is green",
+   "my favorite color is green"
+  ],
+  [
+   "This is my table",
+   "this is my table"
+  ],
+  [
+   "I don't drink tea",
+   "i do not drink tea"
+  ],
+  [
+   "Can I have a coffee, please?",
+   "can i have a coffee please"
+  ],
+  [
+   "could i have one coffee",
+   "could i have one coffee"
+  ],
+  [
+   "I would like a coffee",
+   "i would like a coffee"
+  ],
+  [
+   "I’d like a coffee, please.",
+   "i would like a coffee please"
+  ],
+  [
+   "I like a coffee please",
+   "i like a coffee please"
+  ],
+  [
+   "Can I have a cofee",
+   "can i have a cofee"
+  ],
+  [
+   "Can I have a coffee plaese",
+   "can i have a coffee plaese"
+  ],
+  [
+   "Can I hav a coffee",
+   "can i hav a coffee"
+  ],
+  [
+   "Can I have a cofee plese",
+   "can i have a cofee plese"
+  ],
+  [
+   "Can I have coffee",
+   "can i have coffee"
+  ],
+  [
+   "I can have a coffee",
+   "i can have a coffee"
+  ],
+  [
+   "Can I have a tea",
+   "can i have a tea"
+  ],
+  [
+   "Can I please have a coffee",
+   "can i please have a coffee"
+  ],
+  [
+   "She drink two coffee",
+   "she drink two coffee"
+  ],
+  [
+   "She drinking two coffees",
+   "she drinking two coffees"
+  ],
+  [
+   "She drinks two cofees",
+   "she drinks two cofees"
+  ],
+  [
+   "My favourite colour is green",
+   "my favorite color is green"
+  ],
+  [
+   "This is my cable",
+   "this is my cable"
+  ],
+  [
+   "This is my tabel",
+   "this is my tabel"
+  ],
+  [
+   "I do not drink tea",
+   "i do not drink tea"
+  ],
+  [
+   "I dont drink tea",
+   "i dont drink tea"
+  ],
+  [
+   "!'fT",
+   "'ft"
+  ],
+  [
+   "HeO?-LGnRGFIdK-tIRpSAIH-",
+   "heo lgnrgfidk tirpsaih"
+  ],
+  [
+   "HReuvOIH",
+   "hreuvoih"
+  ],
+  [
+   "UNayc,tHEs\tpCgHi·　",
+   "unayc thes pcghi"
+  ],
+  [
+   "VSMWLOyRSMbv'",
+   "vsmwloyrsmbv'"
+  ],
+  [
+   "MlCp",
+   "mlcp"
+  ],
+  [
+   "ＡbskIFDs，Ylh R？H。I",
+   "ａbskifds ylh r h i"
+  ],
+  [
+   "V-I WMkE?y？r ",
+   "v i wmke y r"
+  ],
+  [
+   "I",
+   "i"
+  ],
+  [
+   "DvNutI!EwHSVaFS？KcIRkEH",
+   "dvnuti ewhsvafs kcirkeh"
+  ],
+  [
+   "’tA\tM",
+   "'ta m"
+  ],
+  [
+   "A ewCCTEC　·CkＡcw,",
+   "a ewcctec ckａcw"
+  ],
+  [
+   " ?SsiGEflIRoAKWMfot!",
+   "ssigefliroakwmfot"
+  ],
+  [
+   "，",
+   ""
+  ],
+  [
+   "\tRyl-uG",
+   "ryl ug"
+  ],
+  [
+   "e\tR",
+   "e r"
+  ],
+  [
+   "?mSgE,HSfegT·S’RH",
+   "msge hsfegt s'rh"
+  ],
+  [
+   "puISAuIK，yRL-HvvCGSshnI-",
+   "puisauik yrl hvvcgsshni"
+  ],
+  [
+   "O-O　\tOPE",
+   "o o ope"
+  ],
+  [
+   "SM-PGO",
+   "sm pgo"
+  ],
+  [
+   "f.s.Ik·G EyCMMGOIPN",
+   "f s ik g eycmmgoipn"
+  ],
+  [
+   "gIi'wr",
+   "gii'wr"
+  ],
+  [
+   "CMtvhDEd。GS-P",
+   "cmtvhded gs p"
+  ],
+  [
+   "DmVkt",
+   "dmvkt"
+  ],
+  [
+   "\tFSUcrFyK,Hi,KTV",
+   "fsucrfyk hi ktv"
+  ],
+  [
+   "·IEdMpeEMw，a'SkK,M？SNg-a",
+   "iedmpeemw a'skk m sng a"
+  ],
+  [
+   "MCCgHRR",
+   "mccghrr"
+  ],
+  [
+   "pHT\tE，cu,aIrLE。SdHeES",
+   "pht e cu airle sdhees"
+  ],
+  [
+   "CVtYInauEvUaH",
+   "cvtyinauevuah"
+  ],
+  [
+   "s·FaD　dDHＡMcE,!LEIETtal",
+   "s fad ddhａmce leiettal"
+  ],
+  [
+   "ERHyClbm",
+   "erhyclbm"
+  ],
+  [
+   "　b？yu.H。TT。bK,",
+   "b yu h tt bk"
+  ],
+  [
+   "ME ssTM",
+   "me sstm"
+  ],
+  [
+   "S\ttM？EdＡMtYCMmHpH",
+   "s tm edａmtycmmhph"
+  ],
+  [
+   "C’\tC?Tr？UyDkCI,aaT-TSP",
+   "c' c tr uydkci aat tsp"
+  ],
+  [
+   "hybSnOuK",
+   "hybsnouk"
+  ],
+  [
+   "HwC，'HR? MM-·？\tPi，CSsm",
+   "hwc 'hr mm pi cssm"
+  ],
+  [
+   "HgG\tw，urKECLFy!rT’",
+   "hgg w urkeclfy rt'"
+  ],
+  [
+   "'ALciU？Ed",
+   "'alciu ed"
+  ],
+  [
+   "'GhG\t-o’II'CvUOGi　",
+   "'ghg o'ii'cvuogi"
+  ],
+  [
+   "V?GNSBpby",
+   "v gnsbpby"
+  ],
+  [
+   "oSHLPCItP·GMm",
+   "oshlpcitp gmm"
+  ],
+  [
+   "ukNDhsCyfI",
+   "ukndhscyfi"
+  ],
+  [
+   "tCaIISO？f-Iu",
+   "tcaiiso f iu"
+  ],
+  [
+   "C，paHEIIC？DhＡdkk’ GＡHi",
+   "c paheiic dhａdkk' gａhi"
+  ],
+  [
+   "HK.IGRvWk’AKCH\tT",
+   "hk igrvwk'akch t"
+  ],
+  [
+   "FMBIeH'ERNRD’IRNI",
+   "fmbieh'ernrd'irni"
+  ],
+  [
+   "EMcCSbＡH？C. nho,fd-",
+   "emccsbａh c nho fd"
+  ],
+  [
+   "PcEATTY'HSoSIY",
+   "pceatty'hsosiy"
+  ],
+  [
+   "dw TvMcdylA'DDS!，M",
+   "dw tvmcdyla'dds m"
+  ],
+  [
+   "。T!hARREubTpOm",
+   "t harreubtpom"
+  ],
+  [
+   "MTRICTＡgTR.T·M。AfyUＡhCE",
+   "mtrictａgtr t m afyuａhce"
+  ],
+  [
+   "Hv？CgptiReaHt",
+   "hv cgptireaht"
+  ],
+  [
+   "?,O,T　YE？，IL",
+   "o t ye il"
+  ],
+  [
+   "b sGe",
+   "b sge"
+  ],
+  [
+   "GvI?vTTlMasnvSPGDw\tM-",
+   "gvi vttlmasnvspgdw m"
+  ],
+  [
+   "IaEa",
+   "iaea"
+  ],
+  [
+   "uE’o.SＡsgWaoffHHkIH’·mnK",
+   "ue'o sａsgwaoffhhkih' mnk"
+  ],
+  [
+   "HpCH\tEgUTIEUiTERS’t",
+   "hpch egutieuiters't"
+  ],
+  [
+   "　·",
+   ""
+  ],
+  [
+   "YeRaGgSBcBbHSDS.t",
+   "yeraggsbcbbhsds t"
+  ],
+  [
+   "S 'r。Hf’uaMo ?",
+   "s 'r hf'uamo"
+  ],
+  [
+   "NYWffgn\t，Pv",
+   "nywffgn pv"
+  ],
+  [
+   "S-I\t，·c!F?hMMMEIE\t’E",
+   "s i c f hmmmeie 'e"
+  ],
+  [
+   "'SSHPRDeMrE.UdHCfIgecgG",
+   "'sshprdemre udhcfigecgg"
+  ],
+  [
+   "IWfGSvMpaOm　FETSLGf?DrV",
+   "iwfgsvmpaom fetslgf drv"
+  ],
+  [
+   "CggvYBGry，,S",
+   "cggvybgry s"
+  ],
+  [
+   "TSIＡWC?fTu\tG　ONs'",
+   "tsiａwc ftu g ons'"
+  ],
+  [
+   "Cr。VAEG。DusREhCRG·",
+   "cr vaeg dusrehcrg"
+  ],
+  [
+   "w,-?PEVRbUMHrS",
+   "w pevrbumhrs"
+  ],
+  [
+   "'sGd，-’BT",
+   "'sgd 'bt"
+  ],
+  [
+   "Iat?。A",
+   "iat a"
+  ],
+  [
+   "SnHsKe'R·-HfM",
+   "snhske'r hfm"
+  ],
+  [
+   "?'dR?IOWVPdMtyH-GSb",
+   "'dr iowvpdmtyh gsb"
+  ],
+  [
+   "sw。d?TEi。,NeHCrV",
+   "sw d tei nehcrv"
+  ],
+  [
+   "YSwWMKTVTiIDWg",
+   "yswwmktvtiidwg"
+  ],
+  [
+   "nGIkvＡLMAEpkiC？IRR　?Wyb",
+   "ngikvａlmaepkic irr wyb"
+  ],
+  [
+   "E'TE？VpT,T　.E",
+   "e'te vpt t e"
+  ],
+  [
+   "-Wi",
+   "wi"
+  ],
+  [
+   "f dH-，bvdEB ＡGHcTYgWLvm　",
+   "f dh bvdeb ａghctygwlvm"
+  ],
+  [
+   "Fhp'\t,yle.coPnBRICUtIo",
+   "fhp' yle copnbricutio"
+  ],
+  [
+   "hgSrNHercV",
+   "hgsrnhercv"
+  ],
+  [
+   "\tGFKV？Cg?EUCCk·VwyoS",
+   "gfkv cg eucck vwyos"
+  ],
+  [
+   "ECtHfupI TaoEsbSC-C",
+   "ecthfupi taoesbsc c"
+  ],
+  [
+   "aC？RGKrSCRSd",
+   "ac rgkrscrsd"
+  ],
+  [
+   "I?Im",
+   "i im"
+  ],
+  [
+   "TRMgIbCi sTFR",
+   "trmgibci stfr"
+  ],
+  [
+   "RＡR。HwIsywe",
+   "rａr hwisywe"
+  ],
+  [
+   "Bt",
+   "bt"
+  ],
+  [
+   "DCnGLRNoC",
+   "dcnglrnoc"
+  ],
+  [
+   "bPY·ErCi!\tA!\tBrkP ",
+   "bpy erci a brkp"
+  ],
+  [
+   "SddGWHv·yrEDeEHNh　",
+   "sddgwhv yredeehnh"
+  ],
+  [
+   "S BRＡE·bP",
+   "s brａe bp"
+  ],
+  [
+   "oBOTvIOYa?RIl·D。IIvGM",
+   "obotvioya ril d iivgm"
+  ],
+  [
+   "tE？",
+   "te"
+  ],
+  [
+   "HBv!RU.nWDhoIOw",
+   "hbv ru nwdhoiow"
+  ],
+  [
+   "sbITpCMNEOM'。aCn",
+   "sbitpcmneom' acn"
+  ],
+  [
+   "d",
+   "d"
+  ],
+  [
+   "C?PnmyR.EkeIMdpw·?i",
+   "c pnmyr ekeimdpw i"
+  ],
+  [
+   "E'wRvNl.\t'M",
+   "e'wrvnl 'm"
+  ],
+  [
+   "pGRF。P.OwE,MFu-kElSLCr",
+   "pgrf p owe mfu kelslcr"
+  ],
+  [
+   "upEGtR　 wFYGc　MSFRETS\t？y",
+   "upegtr wfygc msfrets y"
+  ],
+  [
+   "syw",
+   "syw"
+  ],
+  [
+   "vmPEgIR。cnIIＡpIaMv",
+   "vmpegir cniiａpiamv"
+  ],
+  [
+   "’PtwRrM",
+   "'ptwrrm"
+  ],
+  [
+   "THE·FRw AeRk？·，U\t,",
+   "the frw aerk u"
+  ],
+  [
+   "M?tnEbSHMWCuyuoGlI",
+   "m tnebshmwcuyuogli"
+  ],
+  [
+   "M　ＡsS’hE,mF",
+   "m ａss'he mf"
+  ],
+  [
+   "?,，GE!nT,ＡLOHgTSmgog",
+   "ge nt ａlohgtsmgog"
+  ],
+  [
+   "ShMlvFnRE",
+   "shmlvfnre"
+  ],
+  [
+   "，rSCmAEMIoRkTr，　Si ",
+   "rscmaemiorktr si"
+  ],
+  [
+   "SIＡO",
+   "siａo"
+  ],
+  [
+   "SNV。W",
+   "snv w"
+  ],
+  [
+   "hG.IvMGPdEnubHCMTl",
+   "hg ivmgpdenubhcmtl"
+  ],
+  [
+   "!U,V。CBGWK\t!tLRSVrBUC",
+   "u v cbgwk tlrsvrbuc"
+  ],
+  [
+   "'-Hhrru。!t，",
+   "' hhrru t"
+  ],
+  [
+   "sScmteGE·’eli?　w-RIEGiE",
+   "sscmtege 'eli w riegie"
+  ],
+  [
+   "HSRHHOVＡ。V -",
+   "hsrhhovａ v"
+  ],
+  [
+   "ccCMgHRmM'tni，H·DRaT",
+   "cccmghrmm'tni h drat"
+  ],
+  [
+   "eIMRvCY·LLMt。shIE!",
+   "eimrvcy llmt shie"
+  ],
+  [
+   "'VmSGuunfEyNo",
+   "'vmsguunfeyno"
+  ],
+  [
+   "gr",
+   "gr"
+  ],
+  [
+   "bTeGHBmgReG",
+   "bteghbmgreg"
+  ],
+  [
+   "gHyrSlmeHR，HeM，C",
+   "ghyrslmehr hem c"
+  ],
+  [
+   "H",
+   "h"
+  ],
+  [
+   "，EcG，?muIEUY？H.",
+   "ecg muieuy h"
+  ],
+  [
+   "hsP·B.kyHT\t",
+   "hsp b kyht"
+  ],
+  [
+   "m!GkOt　fBnHF",
+   "m gkot fbnhf"
+  ],
+  [
+   "CVANＡSKCc'T\tMwTbN",
+   "cvanａskcc't mwtbn"
+  ],
+  [
+   "pEu.CE？OmHutIko ",
+   "peu ce omhutiko"
+  ],
+  [
+   "'I?hG，NGTIr，\twＡsH'WlL.M’",
+   "'i hg ngtir wａsh'wll m'"
+  ],
+  [
+   "BGC.I",
+   "bgc i"
+  ],
+  [
+   "E\tMuMN rCS'C-·e，　",
+   "e mumn rcs'c e"
+  ],
+  [
+   "Tu",
+   "tu"
+  ],
+  [
+   "BC",
+   "bc"
+  ],
+  [
+   "　TvaWiHfEMＡ？WiIpThONs",
+   "tvawihfemａ wiipthons"
+  ],
+  [
+   "C'hHCSkSiHEr　FRGS",
+   "c'hhcsksiher frgs"
+  ],
+  [
+   "WIT-mNsCC",
+   "wit mnscc"
+  ],
+  [
+   "MHBv　M,’t？drH",
+   "mhbv m 't drh"
+  ],
+  [
+   "P　.GPpFC-?wmwOwMfvTI",
+   "p gppfc wmwowmfvti"
+  ],
+  [
+   "yYr-GU'g",
+   "yyr gu'g"
+  ],
+  [
+   "E",
+   "e"
+  ],
+  [
+   "-MG·\tGnD?Hh？BaMVＡVI",
+   "mg gnd hh bamvａvi"
+  ],
+  [
+   "tCf。\tCMI，HED",
+   "tcf cmi hed"
+  ],
+  [
+   "G,NCA，dPFvs'HeGk。s",
+   "g nca dpfvs'hegk s"
+  ],
+  [
+   "VIyk，’GMTM",
+   "viyk 'gmtm"
+  ],
+  [
+   "RTLU,-edH？EvgSeO",
+   "rtlu edh evgseo"
+  ],
+  [
+   "Vu。T　-N?!dmRCRThhTH.",
+   "vu t n dmrcrthhth"
+  ],
+  [
+   "hCPR·vH。-VH，VCoah!H",
+   "hcpr vh vh vcoah h"
+  ],
+  [
+   "HyYWVVmkHDhY asRH’’",
+   "hyywvvmkhdhy asrh''"
+  ],
+  [
+   "MdRhnWI sY",
+   "mdrhnwi sy"
+  ],
+  [
+   "　",
+   ""
+  ],
+  [
+   "UMRCmGHYKHF EECoGH？gY",
+   "umrcmghykhf eecogh gy"
+  ],
+  [
+   "pmPMwp",
+   "pmpmwp"
+  ],
+  [
+   "S?.　R-",
+   "s r"
+  ],
+  [
+   "UO IHRg",
+   "uo ihrg"
+  ],
+  [
+   "fA·EryDWRwV!HYIpGSKeYT",
+   "fa erydwrwv hyipgskeyt"
+  ],
+  [
+   "Dc NiMegNS?f’Ａ-",
+   "dc nimegns f'ａ"
+  ],
+  [
+   "n，L!\tＡM aEH!ITi　cG!M",
+   "n l ａm aeh iti cg m"
+  ],
+  [
+   "SsCSPNn",
+   "sscspnn"
+  ],
+  [
+   "HIGM",
+   "higm"
+  ],
+  [
+   "W　OfGnhMSoPu？EＡv，eVr",
+   "w ofgnhmsopu eａv evr"
+  ],
+  [
+   "mRCakTWkI",
+   "mrcaktwki"
+  ],
+  [
+   "cc，G'",
+   "cc g'"
+  ],
+  [
+   "’?TShIYgHn'NA。MeG，HC",
+   "' tshiyghn'na meg hc"
+  ],
+  [
+   "i。",
+   "i"
+  ],
+  [
+   "Ih　y。？’hApKSUmR",
+   "ih y 'hapksumr"
+  ],
+  [
+   "Ss'pYd’",
+   "ss'pyd'"
+  ],
+  [
+   "MPvTivodTBThSR",
+   "mpvtivodtbthsr"
+  ],
+  [
+   "WWN·KuRENTHNRwBrPsC",
+   "wwn kurenthnrwbrpsc"
+  ],
+  [
+   "bvn!He'!TCwYRFg。-c？",
+   "bvn he' tcwyrfg c"
+  ],
+  [
+   "R’GＡIMCＡLeRPEGT·",
+   "r'gａimcａlerpegt"
+  ],
+  [
+   "MlkIH",
+   "mlkih"
+  ],
+  [
+   "·",
+   ""
+  ],
+  [
+   "RmLovRbpeTkSFW.YMcTRMb",
+   "rmlovrbpetksfw ymctrmb"
+  ],
+  [
+   "oSVGM　ONVGSSchbRGsEWUMG",
+   "osvgm onvgsschbrgsewumg"
+  ],
+  [
+   "!ULpEHkＡCHMT!G·\tmCG- S",
+   "ulpehkａchmt g mcg s"
+  ],
+  [
+   "mSCHTrGV’?cdRskSv ASAiu",
+   "mschtrgv' cdrsksv asaiu"
+  ],
+  [
+   "，　ERns　tEHOG\tEYEhEMYTdY.",
+   "erns tehog eyehemytdy"
+  ],
+  [
+   "UＡAR\tuPlUlLgdTGmMRTIwE",
+   "uａar uplullgdtgmmrtiwe"
+  ],
+  [
+   "LMnWMT",
+   "lmnwmt"
+  ],
+  [
+   "TfgGF..T？　bCm·TCfR　。·p,!",
+   "tfggf t bcm tcfr p"
+  ],
+  [
+   "Ukt,pMdICcnFCeFfE,'fC.ia",
+   "ukt pmdiccnfceffe 'fc ia"
+  ],
+  [
+   "wafYTVＡ",
+   "wafytvａ"
+  ],
+  [
+   "　MHFBmmaEdcy　HRMf",
+   "mhfbmmaedcy hrmf"
+  ],
+  [
+   "WAEＡPsH,IeU",
+   "waeａpsh ieu"
+  ],
+  [
+   "MccG!mUUTGIrWsCKDCE-",
+   "mccg muutgirwsckdce"
+  ],
+  [
+   "　，TEVc，nRU-AtkdU",
+   "tevc nru atkdu"
+  ],
+  [
+   "C\tKId\tgEＡTG",
+   "c kid geａtg"
+  ],
+  [
+   "SPfO，IWtMGk，N'V？MOAM",
+   "spfo iwtmgk n'v moam"
+  ],
+  [
+   "T？u!pＡToKSS.HEGRm？SdOlT？",
+   "t u pａtokss hegrm sdolt"
+  ],
+  [
+   "S?uY",
+   "s uy"
+  ],
+  [
+   "lHcwhali。’NabHEEEfawb.i",
+   "lhcwhali 'nabheeefawb i"
+  ],
+  [
+   "oF,fhEIHPNKyEMEw",
+   "of fheihpnkyemew"
+  ],
+  [
+   "yTsWMs。nI,TEyItLSHO",
+   "ytswms ni teyitlsho"
+  ],
+  [
+   ",GWgyT,UsAfHy",
+   "gwgyt usafhy"
+  ],
+  [
+   "foPoGRHfSIO，　MU？SpEm",
+   "fopogrhfsio mu spem"
+  ],
+  [
+   "IA　u-?Cg!yGUgvBKYN·RRC",
+   "ia u cg ygugvbkyn rrc"
+  ],
+  [
+   "T-SK，",
+   "t sk"
+  ],
+  [
+   "VGRmD’tuEH.KU　'YiY",
+   "vgrmd'tueh ku 'yiy"
+  ]
+ ],
+ "cases": [
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have a coffee, please?",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "could i have one coffee",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "I would like a coffee",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "I’d like a coffee, please.",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Give me a coffee, please",
+   "verdict": "right-with-note",
+   "note": "direct"
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "I like a coffee please",
+   "verdict": "wrong",
+   "note": "like",
+   "difference": [
+    "missing 1  > would"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have a cofee",
+   "verdict": "almost",
+   "difference": [
+    "typo 4 cofee > coffee"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have a coffee plaese",
+   "verdict": "almost",
+   "difference": [
+    "typo 5 plaese > please"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I hav a coffee",
+   "verdict": "wrong",
+   "difference": [
+    "word 2 hav > have"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have a cofee plese",
+   "verdict": "wrong",
+   "difference": [
+    "typo 4 cofee > coffee",
+    "typo 5 plese > please"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have coffee",
+   "verdict": "wrong",
+   "difference": [
+    "missing 3  > a"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "I can have a coffee",
+   "verdict": "wrong",
+   "difference": [
+    "order 0 i can > can i"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I have a tea",
+   "verdict": "wrong",
+   "difference": [
+    "word 4 tea > coffee"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q01",
+   "attempt": "Can I please have a coffee",
+   "verdict": "wrong",
+   "difference": [
+    "order 2 please have a coffee > have a coffee please"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q02",
+   "attempt": "She drink two coffee",
+   "verdict": "wrong",
+   "difference": [
+    "ending 1 drink > drinks",
+    "ending 3 coffee > coffees"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q02",
+   "attempt": "She drinking two coffees",
+   "verdict": "wrong",
+   "difference": [
+    "ending 1 drinking > drinks"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q02",
+   "attempt": "She drinks two cofees",
+   "verdict": "almost",
+   "difference": [
+    "typo 3 cofees > coffees"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q03",
+   "attempt": "My favourite colour is green",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q03",
+   "attempt": "This is my cable",
+   "verdict": "wrong",
+   "difference": [
+    "word 3 cable > table"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q03",
+   "attempt": "This is my tabel",
+   "verdict": "almost",
+   "difference": [
+    "typo 3 tabel > table"
+   ]
+  },
+  {
+   "q": "en-a1-u03-q03",
+   "attempt": "I do not drink tea",
+   "verdict": "right"
+  },
+  {
+   "q": "en-a1-u03-q03",
+   "attempt": "I dont drink tea",
+   "verdict": "wrong",
+   "difference": [
+    "missing 1  > do",
+    "word 2 dont > not"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# A case is the attempt of a learner and what the engine must say. An item of `difference` has the kind, the place, the text of the learner, and after `>` the text of the course.
+units:
+  - unit: a1-u02
+    questions:
+      - id: vi-a1-u02-q01
+        answers:
+          - Cho em [một] [ly | cốc] cà phê sữa [đá] [ạ]
+          - '! Em cho một cà phê sữa :: you-give'
+  - unit: a1-u03
+    words:
+      - {text: trà}
+      - {text: cà phê}
+      - {text: muốn}
+    questions:
+      - id: vi-a1-u03-q01
+        answers:
+          - Cho em [một] [ly | cốc] (cà phê sữa đá | nâu đá) [ạ | nhé]
+          - '~ Cho (tôi | mình) [một] [ly | cốc] (cà phê sữa đá | nâu đá) [ạ] :: older-seller'
+          - '! Em cho một cà phê sữa đá :: you-give'
+      - id: vi-a1-u03-q02
+        answers:
+          - Hoà uống trà
+texts: [Hòa, hoà, HÒA, khỏe, khoẻ, thủy, thuỷ, Mỹ và lý, 'Cho em,một  trà!', đá, ĐÁ]
+cases:
+  - {q: vi-a1-u03-q01, attempt: Cho em một cà phê sữa đá, verdict: right}
+  - {q: vi-a1-u03-q01, attempt: cho em nâu đá ạ., verdict: right}
+  - {q: vi-a1-u03-q01, attempt: CHO EM MỘT LY CÀ PHÊ SỮA ĐÁ NHÉ, verdict: right}
+  - {q: vi-a1-u03-q01, attempt: '  Cho em, một cốc   nâu đá!', verdict: right}
+  - {q: vi-a1-u03-q01, attempt: Cho em một cà phê sữa đá, verdict: right}
+  # The same text with each mark as a character of its own, as some keyboards and systems write it.
+  - {q: vi-a1-u03-q01, attempt: "Cho em mo\u0323\u0302t ca\u0300 phe\u0302 su\u031b\u0303a \u0111a\u0301", verdict: right}
+  - {q: vi-a1-u03-q01, attempt: Cho tôi một ly cà phê sữa đá, verdict: right-with-note, note: older-seller}
+  - {q: vi-a1-u03-q01, attempt: Cho mình nâu đá, verdict: right-with-note, note: older-seller}
+  - {q: vi-a1-u03-q01, attempt: Em cho một cà phê sữa đá, verdict: wrong, note: you-give, difference: [order 0 em cho > cho em]}
+  - {q: vi-a1-u03-q01, attempt: Cho em một cà phê sửa đá, verdict: wrong, difference: [tone 5 sửa > sữa]}
+  - {q: vi-a1-u03-q01, attempt: Cho em một ca phê sữa đá, verdict: wrong, difference: [tone 3 ca > cà]}
+  - {q: vi-a1-u03-q01, attempt: Cho em một cà phe sữa đá, verdict: wrong, difference: [mark 4 phe > phê]}
+  - {q: vi-a1-u03-q01, attempt: Cho em mot ca phe sua da, verdict: wrong, difference: [mark 2 mot > một, tone 3 ca > cà, mark 4 phe > phê, mark 5 sua > sữa, mark 6 da > đá]}
+  - {q: vi-a1-u03-q01, attempt: Cho em cà phê đá sữa, verdict: wrong, difference: [order 4 đá sữa > sữa đá]}
+  - {q: vi-a1-u03-q01, attempt: Cho em cà phê sữa, verdict: wrong, difference: [missing 5  > đá]}
+  - {q: vi-a1-u03-q01, attempt: Cho em một trà đá, verdict: wrong, difference: [word 3 trà > nâu]}
+  - {q: vi-a1-u03-q01, attempt: Em muốn một nâu đá, verdict: wrong, difference: [word 0 em > cho, word 1 muốn > em]}
+  - {q: vi-a1-u03-q01, attempt: Cho em một ly nâu đá đi, verdict: wrong, difference: [word 6 đi > ạ]}
+  - {q: vi-a1-u03-q01, attempt: '', verdict: wrong}
+  - {q: vi-a1-u03-q01, attempt: '?!', verdict: wrong}
+  - {q: vi-a1-u03-q02, attempt: Hòa uống trà, verdict: right}
+  - {q: vi-a1-u03-q02, attempt: hoá uống trà, verdict: wrong, difference: [tone 0 hoá > hoà]}
+  - {q: vi-a1-u03-q02, attempt: hóa uống trà, verdict: wrong, difference: [tone 0 hoá > hoà]}
+  - {q: vi-a1-u02-q01, attempt: cho em mot ca phe sua da, verdict: almost, difference: [mark 2 mot > một, tone 3 ca > cà, mark 4 phe > phê, mark 5 sua > sữa, mark 6 da > đá]}
+  - {q: vi-a1-u02-q01, attempt: em cho mot ca phe sua, verdict: wrong, note: you-give}
+  - {q: vi-a1-u02-q01, attempt: cho em một ca phe sua da, verdict: wrong, difference: [tone 3 ca > cà, mark 4 phe > phê, mark 5 sua > sữa, mark 6 da > đá]}

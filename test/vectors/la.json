@@ -1,0 +1,1154 @@
+{
+ "language": "Latin",
+ "course": {
+  "rules": {
+   "spaces": "words",
+   "fold": "NFC",
+   "case": "ignore",
+   "typo_from": 5,
+   "same": {
+    "letters": {
+     "ā": "a",
+     "ē": "e",
+     "ī": "i",
+     "ō": "o",
+     "ū": "u",
+     "ȳ": "y",
+     "j": "i",
+     "v": "u"
+    }
+   },
+   "marks": {
+    "mark": [
+     "U+0304"
+    ]
+   },
+   "endings": [
+    "m",
+    "s",
+    "um",
+    "am",
+    "em",
+    "us",
+    "is",
+    "ō",
+    "a",
+    "ae"
+   ]
+  },
+  "units": [
+   {
+    "unit": "a1-u03",
+    "words": [
+     {
+      "text": "aqua"
+     },
+     {
+      "text": "vīnum",
+      "forms": [
+       "vīnō"
+      ]
+     },
+     {
+      "text": "pānis"
+     },
+     {
+      "text": "quaesō"
+     }
+    ],
+    "questions": [
+     {
+      "id": "la-a1-u03-q01",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Quaesō dā mihi aquam",
+         "Quaesō dā mihi vīnum",
+         "Quaesō dā mihi pānem",
+         "dā mihi aquam",
+         "dā mihi vīnum",
+         "dā mihi pānem"
+        ]
+       },
+       {
+        "kind": "noted",
+        "note": "slave",
+        "text": "About slave.",
+        "answers": [
+         "Aquam, puer"
+        ]
+       },
+       {
+        "kind": "mistake",
+        "note": "object",
+        "text": "About object.",
+        "answers": [
+         "Dā mihi aqua"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "la-a1-u03-q02",
+      "lines": [
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Iūlia aquam bibit"
+        ]
+       },
+       {
+        "kind": "right",
+        "note": null,
+        "text": null,
+        "answers": [
+         "Aquam Iūlia bibit"
+        ]
+       }
+      ]
+     }
+    ],
+    "sentences": []
+   }
+  ]
+ },
+ "normal": [
+  [
+   "Iūlia",
+   "iulia"
+  ],
+  [
+   "JULIA",
+   "iulia"
+  ],
+  [
+   "ivlia",
+   "iulia"
+  ],
+  [
+   "vīnum",
+   "uinum"
+  ],
+  [
+   "uinum",
+   "uinum"
+  ],
+  [
+   "dā, mihi!",
+   "da mihi"
+  ],
+  [
+   "ā",
+   "a"
+  ],
+  [
+   "Ǖ",
+   "ǖ"
+  ],
+  [
+   "Quaesō dā mihi aquam",
+   "quaeso da mihi aquam"
+  ],
+  [
+   "Quaesō dā mihi vīnum",
+   "quaeso da mihi uinum"
+  ],
+  [
+   "Quaesō dā mihi pānem",
+   "quaeso da mihi panem"
+  ],
+  [
+   "dā mihi aquam",
+   "da mihi aquam"
+  ],
+  [
+   "dā mihi vīnum",
+   "da mihi uinum"
+  ],
+  [
+   "dā mihi pānem",
+   "da mihi panem"
+  ],
+  [
+   "Aquam, puer",
+   "aquam puer"
+  ],
+  [
+   "Dā mihi aqua",
+   "da mihi aqua"
+  ],
+  [
+   "Iūlia aquam bibit",
+   "iulia aquam bibit"
+  ],
+  [
+   "Aquam Iūlia bibit",
+   "aquam iulia bibit"
+  ],
+  [
+   "Dā mihi aquam",
+   "da mihi aquam"
+  ],
+  [
+   "da mihi aquam",
+   "da mihi aquam"
+  ],
+  [
+   "Quaeso, da mihi vinum.",
+   "quaeso da mihi uinum"
+  ],
+  [
+   "DA MIHI VINVM",
+   "da mihi uinum"
+  ],
+  [
+   "da mihi uinum",
+   "da mihi uinum"
+  ],
+  [
+   "Aquam, puer!",
+   "aquam puer"
+  ],
+  [
+   "da mihi aqua",
+   "da mihi aqua"
+  ],
+  [
+   "da mihi vino",
+   "da mihi uino"
+  ],
+  [
+   "da mihi panis",
+   "da mihi panis"
+  ],
+  [
+   "queso da mihi aquam",
+   "queso da mihi aquam"
+  ],
+  [
+   "mihi da aquam",
+   "mihi da aquam"
+  ],
+  [
+   "da aquam",
+   "da aquam"
+  ],
+  [
+   "Julia aquam bibit",
+   "iulia aquam bibit"
+  ],
+  [
+   "aquam iulia bibit",
+   "aquam iulia bibit"
+  ],
+  [
+   "Iulia aquam bibt",
+   "iulia aquam bibt"
+  ],
+  [
+   "Iulia aquam bibo",
+   "iulia aquam bibo"
+  ],
+  [
+   "!PvHīINv,dhāM?dH",
+   "puhiinu dham dh"
+  ],
+  [
+   "TmOQNAoōNa？ŌōhōvǕ",
+   "tmoqnaoona oohouǖ"
+  ],
+  [
+   "O？DVS,　NVō,U。HāĪ",
+   "o dus nuo u hai"
+  ],
+  [
+   "ē",
+   "e"
+  ],
+  [
+   "MtvNＡtA’SAMāsUSBQ",
+   "mtunａta samasusbq"
+  ],
+  [
+   "MM",
+   "mm"
+  ],
+  [
+   "pVLǕ·J\t",
+   "pulǖ i"
+  ],
+  [
+   "Hb",
+   "hb"
+  ],
+  [
+   "haĪ’!ōŌHAIDv",
+   "hai oohaidu"
+  ],
+  [
+   "Mmvou，IVBā？LQūLr-ERǕNPBb",
+   "mmuou iuba lqulr erǖnpbb"
+  ],
+  [
+   "Ps",
+   "ps"
+  ],
+  [
+   "NtADOǕ",
+   "ntadoǖ"
+  ],
+  [
+   "Ī？H's D Vd\tvōi",
+   "i h s d ud uoi"
+  ],
+  [
+   "MEī·tV.A。Ltu'",
+   "mei tu a ltu"
+  ],
+  [
+   "a",
+   "a"
+  ],
+  [
+   "mIDōHBā",
+   "midohba"
+  ],
+  [
+   "īLqtaūBvA-ī",
+   "ilqtaubua i"
+  ],
+  [
+   "J？āIāIe",
+   "i aiaie"
+  ],
+  [
+   "Q-·UhDUO,DSǕm。Iū",
+   "q uhduo dsǖm iu"
+  ],
+  [
+   "MHDVUＡMȳōāUēVIS , ",
+   "mhduuａmyoaueuis"
+  ],
+  [
+   "　",
+   ""
+  ],
+  [
+   "hDVoeōIī ĀsbjāīMD’？A'I",
+   "hduoeoii asbiaimd a i"
+  ],
+  [
+   "EＡōO?BmnoNDĀǕN\tĀVn'h",
+   "eａoo bmnondaǖn aun h"
+  ],
+  [
+   "ll，ĪŪ,’HONāAŪdōB",
+   "ll iu honaaudob"
+  ],
+  [
+   "AQQr，D。'ŌH’ǕŪAuB-UNIJ",
+   "aqqr d oh ǖuaub unii"
+  ],
+  [
+   "Mū?Dmm?JdM·ＡNUurVpUQō",
+   "mu dmm idm ａnuurupuqo"
+  ],
+  [
+   "MRUe·TMp\tI",
+   "mrue tmp i"
+  ],
+  [
+   "sNDnUNIMȳĀUnǕ",
+   "sndnunimyaunǖ"
+  ],
+  [
+   "。,BSvHLūADaMMIpDS'Iā",
+   "bsuhluadammipds ia"
+  ],
+  [
+   "ēūImHeSA",
+   "euimhesa"
+  ],
+  [
+   "ＡtȳUĪI",
+   "ａtyuii"
+  ],
+  [
+   "MJJāǕIA!ǕuōlRĪHPM。",
+   "miiaǖia ǖuolrihpm"
+  ],
+  [
+   "vǕūRā\trubR VV",
+   "uǖura rubr uu"
+  ],
+  [
+   "ō,ǕVĀ？R。UQ.ĪǕrNU",
+   "o ǖua r uq iǖrnu"
+  ],
+  [
+   "OvH。",
+   "ouh"
+  ],
+  [
+   "dHLIHǕB　",
+   "dhlihǖb"
+  ],
+  [
+   "aP,Lt,Dōi",
+   "ap lt doi"
+  ],
+  [
+   "āVīūhI",
+   "auiuhi"
+  ],
+  [
+   "IbMVnāOUDＡōōīPqVQDNoM",
+   "ibmunaoudａooipquqdnom"
+  ],
+  [
+   "?QVUvitAVe",
+   "quuuitaue"
+  ],
+  [
+   "JDOUināBMLō？",
+   "idouinabmlo"
+  ],
+  [
+   "Tu",
+   "tu"
+  ],
+  [
+   "v.mQ",
+   "u mq"
+  ],
+  [
+   "ǕHTPImūQ",
+   "ǖhtpimuq"
+  ],
+  [
+   "-ī’āOqIhā。IiQOVJ，MvshVJ",
+   "i aoqiha iiqoui mushui"
+  ],
+  [
+   "UĀM,.ȳO'mR，Ī-·L",
+   "uam yo mr i l"
+  ],
+  [
+   "IŪMＡLSH",
+   "iumａlsh"
+  ],
+  [
+   "pD",
+   "pd"
+  ],
+  [
+   "。DIvA",
+   "diua"
+  ],
+  [
+   "?UI",
+   "ui"
+  ],
+  [
+   "AtŌmNEMSōmhVe",
+   "atomnemsomhue"
+  ],
+  [
+   "ōt。uĀ。eūJLL？īiIABmV·",
+   "ot ua euill iiiabmu"
+  ],
+  [
+   "oI!ĪǕ-ōD.",
+   "oi iǖ od"
+  ],
+  [
+   "VPMnHPDUȳ　DNU·MNjvTv",
+   "upmnhpduy dnu mniutu"
+  ],
+  [
+   "eN-p？A.!ūNōLoǕbǕVQō，",
+   "en p a unoloǖbǖuqo"
+  ],
+  [
+   "HA。ĪUīvVAR",
+   "ha iuiuuar"
+  ],
+  [
+   "h",
+   "h"
+  ],
+  [
+   "-·",
+   ""
+  ],
+  [
+   "SPqĪō",
+   "spqio"
+  ],
+  [
+   "ēＡīD·.",
+   "eａid"
+  ],
+  [
+   "MoǕHlDUlA。B'？vaDEā",
+   "moǖhldula b uadea"
+  ],
+  [
+   "OM？b PUdNī.ODtĪ,oQQBNēEI",
+   "om b pudni odti oqqbneei"
+  ],
+  [
+   "HqQEī·j",
+   "hqqei i"
+  ],
+  [
+   "Mam",
+   "mam"
+  ],
+  [
+   "’ūuMHǕūUv？IUōtotīīDrūvb",
+   "uumhǖuuu iuototiidruub"
+  ],
+  [
+   "SVA-vsĀ,.jSUAJ？S，Q",
+   "sua usa isuai s q"
+  ],
+  [
+   "-MAL,ATHDBIōJIHLn’",
+   "mal athdbioiihln"
+  ],
+  [
+   "ErAiLĀlrV,DBnājMo",
+   "erailalru dbnaimo"
+  ],
+  [
+   "ǕJLS·ōV？ĀsuL!Q",
+   "ǖils ou asul q"
+  ],
+  [
+   "U'mnIū ",
+   "u mniu"
+  ],
+  [
+   "’？aOīQIiī",
+   "aoiqiii"
+  ],
+  [
+   "?īUǕDAō’MūIUQMN",
+   "iuǖdao muiuqmn"
+  ],
+  [
+   "āNU\tL",
+   "anu l"
+  ],
+  [
+   "ŪQQāQ.？\tdMeūDōH",
+   "uqqaq dmeudoh"
+  ],
+  [
+   "ā ȳTMUoiǕdhhŌQUurNVmVJǕ",
+   "a ytmuoiǖdhhoquurnumuiǖ"
+  ],
+  [
+   "BＡ'NuLAsūMPōQǕoM",
+   "bａ nulasumpoqǖom"
+  ],
+  [
+   "nqtAJōnnōPvVHīU，NteMsIŪ\t",
+   "nqtaionnopuuhiu ntemsiu"
+  ],
+  [
+   "ȳĀ\tV!'t-DNĀtōOduDHiQO",
+   "ya u t dnatoodudhiqo"
+  ],
+  [
+   "NMHL　dnlLEsi？.-A",
+   "nmhl dnllesi a"
+  ],
+  [
+   "'-'vǕMSd",
+   "uǖmsd"
+  ],
+  [
+   "A",
+   "a"
+  ],
+  [
+   "?ȳū，bōVQNNŪQhDamīNǕ",
+   "yu bouqnnuqhdaminǖ"
+  ],
+  [
+   "s，DS.UHvNhHMq’H·",
+   "s ds uhunhhmq h"
+  ],
+  [
+   "V’MvūE'？",
+   "u muue"
+  ],
+  [
+   " sQJĀAnRōV.h",
+   "sqiaanrou h"
+  ],
+  [
+   "ōūAMpMbOā",
+   "ouampmboa"
+  ],
+  [
+   "ōoDQEsLēQN",
+   "oodqesleqn"
+  ],
+  [
+   "lAeUM",
+   "laeum"
+  ],
+  [
+   "ŪN!ōunDI",
+   "un oundi"
+  ],
+  [
+   "nĀīĪ!V!āŪvȳvēLAUl",
+   "naii u auuyuelaul"
+  ],
+  [
+   "m !LjUHJpDNUＡLQAQDQbu",
+   "m liuhipdnuａlqaqdqbu"
+  ],
+  [
+   "·l　ū.Ǖs’UIō-AJī　iN",
+   "l u ǖs uio aii in"
+  ],
+  [
+   "ēqāqǕȳĀuti",
+   "eqaqǖyauti"
+  ],
+  [
+   "?",
+   ""
+  ],
+  [
+   "vmīH",
+   "umih"
+  ],
+  [
+   "Ma\tĪUūōLBvU",
+   "ma iuuolbuu"
+  ],
+  [
+   "ȳŪMbL?",
+   "yumbl"
+  ],
+  [
+   "!",
+   ""
+  ],
+  [
+   "bŪVIUQJ,M",
+   "buuiuqi m"
+  ],
+  [
+   "JmōātMH",
+   "imoatmh"
+  ],
+  [
+   "NDUEMa，Lō\tD\t?Llā-AQN",
+   "nduema lo d lla aqn"
+  ],
+  [
+   "RvL.",
+   "rul"
+  ],
+  [
+   "BLD",
+   "bld"
+  ],
+  [
+   "H?MJǕŪǕ。",
+   "h miǖuǖ"
+  ],
+  [
+   "NAj-M.AMbHHUMVō？D",
+   "nai m ambhhumuo d"
+  ],
+  [
+   "uŌJ?qJāī?LQāsDIdN.IQ",
+   "uoi qiai lqasdidn iq"
+  ],
+  [
+   "M’tEDŪ",
+   "m tedu"
+  ],
+  [
+   "--JMāM'IO'.V",
+   "imam io u"
+  ],
+  [
+   "eIāhAABUvrĪ?SōVDNǕAM?N ",
+   "eiahaabuuri soudnǖam n"
+  ],
+  [
+   "IrS",
+   "irs"
+  ],
+  [
+   "HuLEā　v!ūV'ĀA",
+   "hulea u uu aa"
+  ],
+  [
+   "。nLSVUȳJĪi。’IQBōvuvUĪ-v",
+   "nlsuuyiii iqbouuuui u"
+  ],
+  [
+   "JIQv--āīIǕo",
+   "iiqu aiiǖo"
+  ],
+  [
+   "āj，DvRm",
+   "ai durm"
+  ],
+  [
+   "uUDrQ\tMbPJo\tv",
+   "uudrq mbpio u"
+  ],
+  [
+   "DpDāHtBUHǕI",
+   "dpdahtbuhǖi"
+  ],
+  [
+   "B，sriQǕLLāūĪsāUŪu,Uno",
+   "b sriqǖllauisauuu uno"
+  ],
+  [
+   "Pi，’AJUH　ūUQM JDmUJD’ēDō",
+   "pi aiuh uuqm idmuid edo"
+  ],
+  [
+   "'UBQŪs!’HV",
+   "ubqus hu"
+  ],
+  [
+   "uuȳreB　v　sūǕ",
+   "uuyreb u suǖ"
+  ],
+  [
+   "LĪMNQbī't-ūN",
+   "limnqbi t un"
+  ],
+  [
+   "AūM,īVMU'SLĀTī",
+   "aum iumu slati"
+  ],
+  [
+   "DEL",
+   "del"
+  ],
+  [
+   "TŌDDD",
+   "toddd"
+  ],
+  [
+   "tVV",
+   "tuu"
+  ],
+  [
+   "n",
+   "n"
+  ],
+  [
+   "qNRpRIM。AdTLHJVīāt",
+   "qnrprim adtlhiuiat"
+  ],
+  [
+   "ĀS!ǕōbLVūes",
+   "as ǖobluues"
+  ],
+  [
+   "JāTiUvUēVĀI\tLJŪLMāQ？eUQȳ",
+   "iatiuuueuai liulmaq euqy"
+  ],
+  [
+   "VDHMT-ōǕ·,rŌs",
+   "udhmt oǖ ros"
+  ],
+  [
+   "AūH，eD’OǕ？Ī?",
+   "auh ed oǖ i"
+  ],
+  [
+   "vtTVAūĪl",
+   "uttuauil"
+  ],
+  [
+   "nŪt·MLnIu。dN,ĀQoū",
+   "nut mlniu dn aqou"
+  ],
+  [
+   "N· tō,’·a!ho",
+   "n to a ho"
+  ],
+  [
+   "u　b,MōīmMȳNLaŌON",
+   "u b moimmynlaoon"
+  ],
+  [
+   "uIPDJMsAM　Ū\tIdpōdMȳqA",
+   "uipdimsam u idpodmyqa"
+  ],
+  [
+   "’DdDubRU.annUMĪUjbj",
+   "dddubru annumiuibi"
+  ],
+  [
+   "HIo",
+   "hio"
+  ],
+  [
+   "lAs，　HmHQm'lAAǕＡŌmū?t·",
+   "las hmhqm laaǖａomu t"
+  ],
+  [
+   "īIātBqURsaNIQŪＡEL'īabī。.",
+   "iiatbqursaniquａel iabi"
+  ],
+  [
+   "NNō？ūH'?o·ŌＡAēŪJUue’",
+   "nno uh o oａaeuiuue"
+  ],
+  [
+   "SDBDJMA'p.ŪǕQǕqŌIAj？，",
+   "sdbdima p uǖqǖqoiai"
+  ],
+  [
+   "I’h。DāiJ",
+   "i h daii"
+  ],
+  [
+   "ȳ\tMpQ\t.LUPō",
+   "y mpq lupo"
+  ],
+  [
+   "Ā·I·Iū。h",
+   "a i iu h"
+  ],
+  [
+   "I，？jM·O\tiĀvOJNōāHMmMＡIi",
+   "i im o iauoinoahmmmａii"
+  ],
+  [
+   "vLImōＡL’I",
+   "ulimoａl i"
+  ],
+  [
+   "ārtōǕȳD　dMoJnHvlUǕ,AO",
+   "artoǖyd dmoinhuluǖ ao"
+  ],
+  [
+   "T",
+   "t"
+  ],
+  [
+   "MjBŪIǕŪūNNNL",
+   "mibuiǖuunnnl"
+  ],
+  [
+   "mVr　UN'OUUQ？.ūH,ū,n",
+   "mur un ouuq uh u n"
+  ],
+  [
+   "HIMJmrLā'NEvUrUID \tIoHOȳ",
+   "himimrla neuuruid iohoy"
+  ],
+  [
+   "M.AhȳHJJQLȳIDaHl",
+   "m ahyhiiqlyidahl"
+  ],
+  [
+   "ōȳS，iNīQ'ŪhpĪONīU",
+   "oys iniq uhpioniu"
+  ],
+  [
+   "l’IＡĀōT!s",
+   "l iａaot s"
+  ],
+  [
+   "LDSjSＡLDoMDj.MĪDī",
+   "ldsisａldomdi midi"
+  ],
+  [
+   "JAūvI-H!ŪUMMisŌūōŪpL’",
+   "iauui h uummisououpl"
+  ],
+  [
+   "ē\tsO ī?，nONŌlpebH",
+   "e so i nonolpebh"
+  ],
+  [
+   "pUDpI",
+   "pudpi"
+  ],
+  [
+   "ELd　？？?aHLA",
+   "eld ahla"
+  ],
+  [
+   "ǕōShbUēM",
+   "ǖoshbuem"
+  ],
+  [
+   "qON",
+   "qon"
+  ],
+  [
+   "!ī",
+   "i"
+  ],
+  [
+   "IĪū·DHjĀAN ȳȳPMNHvū",
+   "iiu dhiaan yypmnhuu"
+  ],
+  [
+   "Ōōob?aA-ōVLLA。VŪr’AH？A",
+   "ooob aa oulla uur ah a"
+  ],
+  [
+   "，ms",
+   "ms"
+  ],
+  [
+   "Vl",
+   "ul"
+  ],
+  [
+   "ＡNTvbMōNI ",
+   "ａntubmoni"
+  ],
+  [
+   "ō",
+   "o"
+  ],
+  [
+   "TD？ILŪHU·Mt-dŪQ？QDU",
+   "td iluhu mt duq qdu"
+  ],
+  [
+   "IUQQNA,DĀ\tQJō",
+   "iuqqna da qio"
+  ],
+  [
+   "vQH",
+   "uqh"
+  ],
+  [
+   "-īvĀUIIj",
+   "iuauiii"
+  ],
+  [
+   "I",
+   "i"
+  ],
+  [
+   "bov!eqI？DĪＡŌmQUU",
+   "bou eqi diａomquu"
+  ],
+  [
+   "'H,jAIsLTo!Lt’ōū",
+   "h iaislto lt ou"
+  ],
+  [
+   "Ue",
+   "ue"
+  ],
+  [
+   "hui　qēLMDp",
+   "hui qelmdp"
+  ],
+  [
+   "DTPVm!.？UNＡīī-OMoAa'M",
+   "dtpum unａii omoaa m"
+  ],
+  [
+   "VemĪuM,q!Ī？　EJr?Ss",
+   "uemium q i eir ss"
+  ],
+  [
+   "Ā'UNMO",
+   "a unmo"
+  ],
+  [
+   "’sBPMIDUJEm",
+   "sbpmiduiem"
+  ],
+  [
+   "？ā？Nā-DAĀ",
+   "a na daa"
+  ],
+  [
+   "īū。NEUȳDpōāQA",
+   "iu neuydpoaqa"
+  ],
+  [
+   "LIvJĪ·UepUHLH-ViHM",
+   "liuii uepuhlh uihm"
+  ],
+  [
+   "ĀŌrMIL",
+   "aormil"
+  ],
+  [
+   "Ii",
+   "ii"
+  ],
+  [
+   "eA’vELĪāōeS",
+   "ea ueliaoes"
+  ],
+  [
+   "Lūq!UĪū’tNSjA　ēOO。LiōrU",
+   "luq uiu tnsia eoo lioru"
+  ],
+  [
+   "iBRiQo",
+   "ibriqo"
+  ],
+  [
+   "ǕQp,Ōvh，ŌnQMRH’ōDQ　qLD",
+   "ǖqp ouh onqmrh odq qld"
+  ],
+  [
+   "ȳL",
+   "yl"
+  ],
+  [
+   "U\tǕQŌ",
+   "u ǖqo"
+  ],
+  [
+   "jEDsV",
+   "iedsu"
+  ],
+  [
+   "JĪDS　vMIAīSDlTL'L'Ivi",
+   "iids umiaisdltl l iui"
+  ],
+  [
+   "sǕnIJrVL·h",
+   "sǖniirul h"
+  ],
+  [
+   "!ēVOuuAō.?qLnM。L",
+   "euouuao qlnm l"
+  ]
+ ],
+ "cases": [
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "Dā mihi aquam",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da mihi aquam",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "Quaeso, da mihi vinum.",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "DA MIHI VINVM",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da mihi uinum",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "Aquam, puer!",
+   "verdict": "right-with-note",
+   "note": "slave"
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da mihi aqua",
+   "verdict": "wrong",
+   "note": "object",
+   "difference": [
+    "ending 2 aqua > aquam"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da mihi vino",
+   "verdict": "wrong",
+   "difference": [
+    "ending 2 uino > uinum"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da mihi panis",
+   "verdict": "wrong",
+   "difference": [
+    "ending 2 panis > panem"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "queso da mihi aquam",
+   "verdict": "almost",
+   "difference": [
+    "typo 0 queso > quaeso"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "mihi da aquam",
+   "verdict": "wrong",
+   "difference": [
+    "order 0 mihi da > da mihi"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q01",
+   "attempt": "da aquam",
+   "verdict": "wrong",
+   "difference": [
+    "missing 1  > mihi"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q02",
+   "attempt": "Julia aquam bibit",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q02",
+   "attempt": "aquam iulia bibit",
+   "verdict": "right"
+  },
+  {
+   "q": "la-a1-u03-q02",
+   "attempt": "Iulia aquam bibt",
+   "verdict": "almost",
+   "difference": [
+    "typo 2 bibt > bibit"
+   ]
+  },
+  {
+   "q": "la-a1-u03-q02",
+   "attempt": "Iulia aquam bibo",
+   "verdict": "wrong",
+   "difference": [
+    "word 2 bibo > bibit"
+   ]
+  }
+ ]
+}

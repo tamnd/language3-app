@@ -1,0 +1,64 @@
+units:
+  - unit: a1-u03
+    words:
+      - {text: 我, readings: {pinyin: wǒ}}
+      - {text: 要, readings: {pinyin: yào}}
+      - {text: 一, readings: {pinyin: yī}}
+      - {text: 杯, readings: {pinyin: bēi}}
+      - {text: 茶, readings: {pinyin: chá}}
+      - {text: 咖啡, readings: {pinyin: kāfēi}}
+      - {text: 牛奶, readings: {pinyin: niúnǎi}}
+      - {text: 绿, readings: {pinyin: lǜ}}
+      - {text: 的, readings: {pinyin: de}}
+      - {text: 谢谢, readings: {pinyin: xièxie}}
+    sentences:
+      - {words: [我, 要, 一, 杯, 茶], readings: {pinyin: [wǒ, yào, yì, bēi, chá]}}
+    questions:
+      - id: zh-a1-u03-q01
+        answers:
+          - '[我]要一杯(茶 | 咖啡)'
+          - '~ 来一杯(茶 | 咖啡) :: short'
+          - '! 我要一茶 :: classifier'
+      - id: zh-a1-u03-q02
+        answers:
+          - 我要绿的
+          - 谢谢
+      - id: zh-a1-u03-q03
+        answers:
+          - 我要5杯茶
+  - unit: a2-u01
+    questions:
+      - id: zh-a2-u01-q01
+        answers:
+          - 我要一杯茶
+texts: [我要，一杯茶。, 我 要 一杯 茶, ＡＢＣ 茶？, ５杯, 「茶」]
+cases:
+  - {q: zh-a1-u03-q01, attempt: 我要一杯茶, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: 要 一杯 咖啡。, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: 我要，一杯茶！, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: 来一杯茶, verdict: right-with-note, note: short}
+  - {q: zh-a1-u03-q01, attempt: 我要一茶, verdict: wrong, note: classifier, difference: [missing 3  > 杯]}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào yì bēi chá, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: Wǒ yào yī bēi chá., verdict: right}
+  - {q: zh-a1-u03-q01, attempt: wo3 yao4 yi1 bei1 cha2, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: wo3yao4yi4bei1cha2, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào yì bēi kā fēi, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: 我要一杯 chá, verdict: right}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào yì chá, verdict: wrong, note: classifier}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào yì bēi chā, verdict: wrong, difference: [tone 4 chā > chá]}
+  - {q: zh-a1-u03-q01, attempt: wo3 yao4 yi1 bei1 cha4, verdict: wrong, difference: [tone 4 cha4 > chá]}
+  - {q: zh-a1-u03-q01, attempt: wo yao yi bei cha, verdict: wrong, difference: [tone 0 wo > wǒ, tone 1 yao > yào, tone 2 yi > yī, tone 3 bei > bēi, tone 4 cha > chá]}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào yì bēi cá, verdict: wrong, difference: [word 4 cá > chá]}
+  - {q: zh-a1-u03-q01, attempt: wǒ yào bēi chá, verdict: wrong, difference: [missing 2  > yī]}
+  - {q: zh-a1-u03-q01, attempt: 我要一杯牛奶, verdict: wrong, difference: [word 4 牛奶 > 茶]}
+  - {q: zh-a1-u03-q01, attempt: 一杯茶我要, verdict: wrong, difference: [order 0 一杯茶我要 > 我要一杯茶]}
+  - {q: zh-a1-u03-q02, attempt: wo3 yao4 lv4 de5, verdict: right}
+  - {q: zh-a1-u03-q02, attempt: 'wo3 yao4 lu:4 de', verdict: right}
+  - {q: zh-a1-u03-q02, attempt: wǒ yào lǜ de, verdict: right}
+  - {q: zh-a1-u03-q02, attempt: xie4xie5, verdict: right}
+  - {q: zh-a1-u03-q02, attempt: xièxie, verdict: right}
+  - {q: zh-a1-u03-q03, attempt: 我要５杯茶, verdict: right}
+  - {q: zh-a1-u03-q03, attempt: wǒ yào 5 bēi chá, verdict: right}
+  - {q: zh-a1-u03-q03, attempt: wǒ yào bēi chá, verdict: wrong, difference: [missing 2  > 5]}
+  - {q: zh-a2-u01-q01, attempt: wǒ yào yì bēi chá, verdict: almost, difference: [script 0 wǒ yào yì bēi chá > 我要一杯茶]}
+  - {q: zh-a2-u01-q01, attempt: 我要一杯茶, verdict: right}

@@ -2,11 +2,13 @@
 
 The app of Language 3.0 and its engine: one TypeScript library that checks answers, makes exercises and plans reviews, on the device and with no server.
 
-Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first course is Vietnamese for English speakers. The second is English for Vietnamese speakers.
+Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese, Japanese, Esperanto and Latin, for people who speak English, Vietnamese or Chinese.
 
 ## State
 
 Work in progress. The first goal is one unit on a phone with no network.
+
+The answer check works. It says if an answer is right, and it names each difference: a wrong tone, a missing mark, another ending, a typing error, a missing word, or another order. The tests use small examples in six languages, and no learner has used it yet. [docs/answer-check.md](docs/answer-check.md) describes it.
 
 ## The repositories
 
@@ -20,6 +22,16 @@ Work in progress. The first goal is one unit on a phone with no network.
 | [language3-app](https://github.com/tamnd/language3-app) | The app of Language 3.0 and its engine |
 
 The plan of the work is in the [milestone issues of tamnd/language3](https://github.com/tamnd/language3/issues?q=is%3Aissue+label%3Akind%2Ftracking).
+
+## Run the checks
+
+You need Node 24 or later and Python 3.
+
+```sh
+scripts/ci.sh
+```
+
+The script installs the packages, and then it runs the style check, the type check and the tests.
 
 ## Help
 

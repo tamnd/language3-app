@@ -1,0 +1,48 @@
+units:
+  - unit: a1-u03
+    words:
+      - {text: kafo}
+      - {text: teo}
+      - {text: trinki, forms: [trinkas]}
+      - {text: ĉokolado}
+    questions:
+      - id: eo-a1-u03-q01
+        answers:
+          - '[Mi petas] (kafon | teon)'
+          - Mi ŝatus [trinki] kafon
+          - '~ Donu [al mi] kafon :: direct'
+          - '! Mi ŝatus kafo :: object'
+      - id: eo-a1-u03-q02
+        answers:
+          - Ĉu vi trinkas ĉokoladon
+      - id: eo-a1-u03-q03
+        answers:
+          - La floro estas ruĝa
+  - unit: a2-u01
+    questions:
+      - id: eo-a2-u01-q01
+        answers:
+          - Ĉu vi trinkas ĉokoladon
+texts: [Ĉu, Cxu, Chu, ĈU, l' amiko, l’amiko, ruĝa, rugxa]
+cases:
+  - {q: eo-a1-u03-q01, attempt: Mi petas kafon, verdict: right}
+  - {q: eo-a1-u03-q01, attempt: Teon!, verdict: right}
+  - {q: eo-a1-u03-q01, attempt: Mi sxatus kafon, verdict: right}
+  - {q: eo-a1-u03-q01, attempt: Mi shatus trinki kafon, verdict: right}
+  - {q: eo-a1-u03-q01, attempt: Donu al mi kafon, verdict: right-with-note, note: direct}
+  - {q: eo-a1-u03-q01, attempt: Mi ŝatus kafo, verdict: wrong, note: object, difference: [ending 2 kafo > kafon]}
+  - {q: eo-a1-u03-q01, attempt: Mi satus kafo, verdict: wrong, note: object}
+  - {q: eo-a1-u03-q01, attempt: Mi petas kafo, verdict: wrong, difference: [ending 2 kafo > kafon]}
+  - {q: eo-a1-u03-q01, attempt: Mi satus kafon, verdict: almost, difference: [mark 1 satus > ŝatus]}
+  - {q: eo-a1-u03-q01, attempt: Mi petas teojn, verdict: wrong, difference: [ending 2 teojn > teon]}
+  - {q: eo-a1-u03-q02, attempt: 'Ĉu vi trinkas ĉokoladon?', verdict: right}
+  - {q: eo-a1-u03-q02, attempt: 'Cxu vi trinkas cxokoladon?', verdict: right}
+  - {q: eo-a1-u03-q02, attempt: 'Chu vi trinkas chokoladon?', verdict: right}
+  - {q: eo-a1-u03-q02, attempt: Cu vi trinkas cokoladon, verdict: almost, difference: [mark 0 cu > ĉu, mark 3 cokoladon > ĉokoladon]}
+  - {q: eo-a1-u03-q02, attempt: Ĉu vi trinkas cokoladon, verdict: wrong, difference: [mark 3 cokoladon > ĉokoladon]}
+  - {q: eo-a1-u03-q02, attempt: Ĉu vi trinkis ĉokoladon, verdict: wrong, difference: [ending 2 trinkis > trinkas]}
+  - {q: eo-a1-u03-q02, attempt: Ĉu vi trinkas ĉokolaton, verdict: almost, difference: [typo 3 ĉokolaton > ĉokoladon]}
+  - {q: eo-a1-u03-q02, attempt: Vi trinkas ĉokoladon, verdict: wrong, difference: [missing 0  > ĉu]}
+  - {q: eo-a1-u03-q03, attempt: La floro estas rugxa, verdict: right}
+  - {q: eo-a1-u03-q03, attempt: Floro estas la ruĝa, verdict: wrong, difference: [order 0 floro estas la > la floro estas]}
+  - {q: eo-a2-u01-q01, attempt: Cu vi trinkas cokoladon, verdict: wrong, difference: [mark 0 cu > ĉu, mark 3 cokoladon > ĉokoladon]}

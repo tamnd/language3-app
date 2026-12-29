@@ -1,0 +1,3 @@
+- Added: The engine compares an answer with the answers of a course, and it names each difference. The rules of a language are data, so a new language needs no change of code.
+- Added: Test vectors for Vietnamese, English, Chinese, Japanese, Esperanto and Latin.
+- Changed: The README names the first six languages.
