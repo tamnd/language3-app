@@ -1,6 +1,6 @@
 {
   "name": "language3-app",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "The app of Language 3.0 and its engine",
   "license": "MIT",
   "private": true,
