@@ -9,6 +9,7 @@ import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { TYPES } from "../src/exercises/index.ts";
+import { writeLog } from "../src/progress/index.ts";
 import { courseOf, finger, keyboard, logOf, serve, walk, writeByHand, writePacks } from "./browser.mjs";
 
 const PHONE = { width: 320, height: 640 };
@@ -98,8 +99,8 @@ const { origin, server } = await serve(app);
 const microphone = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];
 const browser = await chromium.launch({ channel: "chrome", args: microphone });
 
-/** What the learner does after a whole unit: the review, the list of the units, and other minutes for each day. */
-async function day(page, { pair, hands, seen, name }) {
+/** What the learner does after a whole unit: the review, the list of the units, other minutes, and another device. */
+async function day(page, { pair, hands, seen, name, laptop }) {
   const { course, words } = await courseOf(app, pair);
   const must = (right, what) => {
     if (!right) throw new Error(what);
@@ -134,6 +135,37 @@ async function day(page, { pair, hands, seen, name }) {
   await page.reload();
   await minutes.waitFor();
   must((await minutes.inputValue()) === "30", "the minutes of each day are not kept");
+
+  // The log goes to another device as a file.
+  const download = page.waitForEvent("download");
+  await hands.press(page, page.getByRole("button", { name: words.fileSave, exact: true }));
+  const file = await (await download).path();
+  // The two devices can keep the fields of an event in another order, and the file has them in one fixed order.
+  const log = writeLog(await logOf(page));
+  const other = await laptop();
+  await other.getByText(words.saved).waitFor();
+  const load = async (what, says) => {
+    await other.getByLabel(words.fileLoad, { exact: true }).setInputFiles(what);
+    await other.getByRole("status").getByText(says, { exact: true }).waitFor();
+  };
+  const text = await readFile(file, "utf8");
+  await load({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("a letter") }, words.fileWrong);
+  await load({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from(text.slice(0, -300)) }, words.fileCut);
+  must((await logOf(other)).length === 0, "a file with a fault changes the log");
+  const count = (await logOf(page)).length;
+  await load(file, words.fileLoaded.replace("{count}", count));
+  await seen(other, "today with a loaded file");
+  must((await minutes.inputValue()) === (await other.getByRole("combobox").inputValue()), "the minutes do not move");
+  await load(file, words.fileSame);
+  must((await logOf(other)).length === count, "a file that comes two times adds events");
+  must(writeLog(await logOf(other)) === log, "the two devices have different logs");
+  await other.reload();
+  await other.getByText(words.saved).waitFor();
+  const [here, there] = await Promise.all([page, other].map((p) => p.locator(".week").textContent()));
+  must(here === there, "the two devices show another week");
+  await other.getByRole("link", { name: words.path, exact: true }).click();
+  must((await other.locator(".path li").last().textContent()).includes(words.unitDone), "the done unit does not move");
+  console.log(`${name}: a file moves ${count} events to another device`);
 }
 
 async function run({ pair, hands, off, stop, from, strokes = false }) {
@@ -145,8 +177,8 @@ async function run({ pair, hands, off, stop, from, strokes = false }) {
   await context.addInitScript(() => {
     crypto.randomUUID = () => "00000000-0000-4000-8000-000000000001";
   });
-  const open = async () => {
-    const page = await context.newPage();
+  const open = async (device = context) => {
+    const page = await device.newPage();
     // The page asks early for the course of the usual pair, and these runs use other pairs.
     page.on("console", (m) => m.text().includes("link preload") || faults.push(`${name}: ${m.text()}`));
     page.on("pageerror", (e) => faults.push(`${name}: ${e.message}`));
@@ -194,7 +226,12 @@ async function run({ pair, hands, off, stop, from, strokes = false }) {
     if (strokes) console.log(`${name}: ${characters} characters to write by hand`);
     const more = asked.filter((url) => /\/(field-|[a-z]+-strokes\.)/.test(url));
     if (!strokes && more.length) faults.push(`${name}: a course with no strokes loads ${more[0]}`);
-    if (!stop) await day(done.page, { pair, hands, seen, name });
+    if (!stop) {
+      const second = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+      second.setDefaultTimeout(10_000);
+      await day(done.page, { pair, hands, seen, name, laptop: () => open(second) });
+      await second.close();
+    }
     await context.close();
     return { types: done.types, states: states.size };
   } catch (error) {

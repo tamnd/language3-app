@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { type Clip, clipOf } from "../packs/clips.ts";
 import { Player, readPlace, today } from "../player/index.ts";
+import { ProgressFile } from "./file.tsx";
 import type { Loaded } from "./load.ts";
 import { Path } from "./path.tsx";
 import { Lesson } from "./screen.tsx";
@@ -117,7 +118,10 @@ export function App({ course, journal, preview, keeperOf, sounds, writing, save 
       </nav>
       {preview && <p class="preview">{t("preview")}</p>}
       {screen === "today" && day && (
-        <Today day={day} onMinutes={(value) => keep(journal.record({ kind: "setting", name: "minutes", value }))} />
+        <>
+          <Today day={day} onMinutes={(value) => keep(journal.record({ kind: "setting", name: "minutes", value }))} />
+          <ProgressFile journal={journal} keep={keep} />
+        </>
       )}
       {screen === "path" && day && <Path course={course} units={day.units} />}
       {player && <Lesson key={open} player={player} clips={clips} writing={writing} keep={keep} />}

@@ -15,6 +15,7 @@ The app opens with the screen Today. It shows the plan of the day in minutes, an
 - The learner can open each unit on Path at all times. No unit is locked.
 - Today shows the minutes of the review and of the lesson. It never says how many reviews wait.
 - The setting for the minutes is an event of the log, so it goes with the progress. The learner can choose from 5 to 60 minutes.
+- Under the plan, the learner can save the progress as a file and load the file of another device. [progress.md](progress.md) describes the file.
 - After a review the learner goes back to Today, and Today makes the plan again.
 - The app keeps no place for a review. A learner who closes the page gets a new review from the log, and the answers so far count.
 - When a new screen opens, the page goes to its top and the focus goes to its heading.
