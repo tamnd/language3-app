@@ -12,6 +12,8 @@ await player.next();
 
 `course` is the field `course` of a pack. `journal` is [the log of progress](progress.md). `keeper` keeps the place of the learner, and it has two functions: `get` and `set`.
 
+`unit` can also be a list of exercises. Then the player leads the learner through [a review](today.md). It has one part, and `player.unit` is not there.
+
 ## What the learner sees
 
 | `view.kind` | The screen | How the learner goes on |

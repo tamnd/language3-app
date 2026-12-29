@@ -1,15 +1,17 @@
-// Lead a learner through one unit, one exercise after the other. This file knows no screen. docs/player.md describes it.
+// Lead a learner through one unit or one review, one exercise after the other. This file knows no screen.
+// docs/player.md describes it.
 
 import { prepare } from "../check.ts";
 import { checkChoice, checkMatch, checkText, checkTiles, type Made, make } from "../exercises/index.ts";
 import type { Clip, ShownWord } from "../exercises/types.ts";
 import type { Grade, Journal } from "../progress/index.ts";
-import { grade } from "../review/index.ts";
+import { fsrs7, grade } from "../review/index.ts";
 import type { Result, Verdict } from "../types.ts";
 import { clipsBefore, type PlayedCourse, type PlayedUnit } from "./course.ts";
 import { path, whole } from "./path.ts";
 import { type Piece, pieces } from "./pieces.ts";
 import { type Keeper, type Need, type Place, type Report, readPlace, type Tried } from "./place.ts";
+import { idInLog } from "./review.ts";
 
 /** A wrong exercise comes back after this number of other exercises, and not more often than `RETURNS`. */
 const AFTER = 4;
@@ -81,8 +83,8 @@ export type View = StepView | RestView | WaitView | EndView;
 
 export interface Settings {
   course: PlayedCourse;
-  /** The id of the unit. */
-  unit: string;
+  /** The id of the unit, or the exercises of a review. */
+  unit: string | readonly Made[];
   journal: Journal;
   keeper: Keeper;
   /** Milliseconds from any start. */
@@ -91,13 +93,18 @@ export interface Settings {
   seed?: () => string;
 }
 
+/** The model that chose the reviews. */
+const MODEL = fsrs7().name;
+
 const isRight = (verdict: Verdict | undefined) => verdict === "right" || verdict === "right-with-note";
 
 export class Player {
   readonly course: PlayedCourse;
-  readonly unit: PlayedUnit;
+  /** The unit. In a review it is not there. */
+  readonly unit: PlayedUnit | undefined;
   /** What the screen shows now. Each change makes a new object. */
   view!: View;
+  readonly #review: readonly Made[] | undefined;
   readonly #journal: Journal;
   readonly #keeper: Keeper;
   readonly #now: () => number;
@@ -111,8 +118,9 @@ export class Player {
 
   constructor({ course, unit, journal, keeper, now = () => performance.now(), seed = newSeed }: Settings) {
     this.course = course;
-    this.unit = course.units.find((u) => u.unit === unit) as PlayedUnit;
-    if (!this.unit) throw new Error(`the course has no unit ${unit}`);
+    this.#review = typeof unit === "string" ? undefined : unit;
+    this.unit = course.units.find((u) => u.unit === unit);
+    if (!this.unit && !this.#review) throw new Error(`the course has no unit ${unit}`);
     this.#journal = journal;
     this.#keeper = keeper;
     this.#now = now;
@@ -128,12 +136,18 @@ export class Player {
     }
   }
 
+  /** The exercises with this seed, and their parts. A review has one part, and the seed does not change it. */
+  #make(seed: string): { exercises: readonly Made[]; parts: string[][] } {
+    if (!this.unit) return { exercises: this.#review ?? [], parts: [(this.#review ?? []).map((e) => e.id)] };
+    const { exercises } = make(this.course, this.unit.unit, seed);
+    return { exercises, parts: path(this.course, this.unit.unit, exercises) };
+  }
+
   /** The new words of the part that is done, or of the whole unit at its end. Their order is the order of the unit. */
   get met(): readonly ShownWord[] {
     const { seed, stage, part } = this.#place;
-    const { exercises } = make(this.course, this.unit.unit, seed);
     // The place has only the exercises that are still to do, so this makes the parts again.
-    const parts = path(this.course, this.unit.unit, exercises);
+    const { exercises, parts } = this.#make(seed);
     const ids = stage === "end" ? parts.flat() : (parts[part] ?? []);
     const byId = new Map(exercises.map((e) => [e.id, e]));
     return ids.flatMap((id) => {
@@ -150,14 +164,13 @@ export class Player {
 
   #fresh(): Place {
     const seed = this.#seed();
-    const { exercises } = make(this.course, this.unit.unit, seed);
-    const parts = path(this.course, this.unit.unit, exercises);
+    const { parts } = this.#make(seed);
     const lists = { tried: [], cannot: [], waiting: [], silent: [] };
     return { schema: 1, seed, stage: "go", parts, part: 0, done: 0, ...lists, back: {}, report: {} };
   }
 
   #begin(place: Place): void {
-    const { exercises } = make(this.course, this.unit.unit, place.seed);
+    const { exercises } = this.#make(place.seed);
     const made = new Map(exercises.map((e) => [e.id, e]));
     // The course can be another one than at the last visit.
     const keep = (list: string[]) => list.filter((id) => made.has(id));
@@ -217,7 +230,7 @@ export class Player {
     if (stage === "rest") return { ...base, kind: "rest", part: part + 1, parts: parts.length };
     if (stage === "wait") return { ...base, kind: "wait", count: waiting.length };
     if (stage === "end") {
-      return { ...base, kind: "end", goal: this.unit.can_do ?? "", report: { ...report }, silent: silent.length };
+      return { ...base, kind: "end", goal: this.unit?.can_do ?? "", report: { ...report }, silent: silent.length };
     }
     const queue = parts[part] as string[];
     const exercise = this.#made.get(queue[0] as string) as Made;
@@ -459,14 +472,15 @@ export class Player {
 
   async #write(e: Made, grades: [item: string, grade: Grade][], seconds: number): Promise<void> {
     if (!e.event) return;
-    const same = { kind: "answer", skill: e.event, part: "lesson", seconds, exercise: e.type } as const;
+    const part = this.#review ? ({ part: "review", model: MODEL } as const) : ({ part: "lesson" } as const);
+    const same = { kind: "answer", skill: e.event, ...part, seconds, exercise: e.type } as const;
     // One write for all items: the next exercise is open already, and its events must come after these.
     await this.#journal.recordAll(grades.map(([item, grade]) => ({ ...same, item, grade })));
   }
 
-  /** The unit has an id that other languages have too, so the event has the language in front of it. */
+  /** Write the event of the unit. A review is no unit, so it has no event of its own. */
   async #finished(): Promise<void> {
-    await this.#journal.record({ kind: "unit", unit: `${this.course.target}-${this.unit.unit}` });
+    if (this.unit) await this.#journal.record({ kind: "unit", unit: idInLog(this.course, this.unit.unit) });
   }
 }
 

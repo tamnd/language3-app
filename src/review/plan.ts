@@ -49,12 +49,11 @@ export function plan(state: State, { now, zone, scheduler = fsrs7(), can = () =>
   let reviews: Review[] = [];
   for (const [id, item] of state.items) {
     for (const [skill, opened] of open(item, state.settings.get("write") === true)) {
-      if (!can(id, skill)) continue;
       const answers = item[skill];
-      if (answers) {
-        const memory = scheduler.replay(answers, target);
-        if (memory.due < end) reviews.push({ item: id, skill, recall: memory.recall(now) });
-      } else if (opened < today) reviews.push({ item: id, skill, recall: target });
+      const memory = answers && scheduler.replay(answers, target);
+      if (memory ? memory.due < end : opened < today) {
+        reviews.push({ item: id, skill, recall: memory ? memory.recall(now) : target });
+      }
     }
   }
 
@@ -64,6 +63,7 @@ export function plan(state: State, { now, zone, scheduler = fsrs7(), can = () =>
   const order = (r: Review) => (back ? Math.abs(r.recall - 0.5) : r.recall);
   reviews.sort((a, b) => order(a) - order(b) || (a.item < b.item ? -1 : a.item > b.item ? 1 : 0));
   if (since <= SPREAD) {
+    reviews = reviews.filter((r) => can(r.item, r.skill));
     const all = reviews.length + done.answers;
     const most = back ? FIRST : Math.max(FIRST, Math.ceil(all / (SPREAD + 1 - since)));
     reviews = reviews.slice(0, Math.max(0, most - done.answers));
@@ -71,14 +71,16 @@ export function plan(state: State, { now, zone, scheduler = fsrs7(), can = () =>
 
   const left = minutes * 60 * SHARE - done.review;
   let seconds = 0;
-  let count = 0;
-  for (const { skill } of reviews) {
-    const cost = pace(state, skill);
+  const chosen: Review[] = [];
+  for (const review of reviews) {
+    const cost = pace(state, review.skill);
     if (seconds + cost > left) break;
+    // `can` can need much time, so this asks only for the reviews that fit in the day.
+    if (!can(review.item, review.skill)) continue;
     seconds += cost;
-    count += 1;
+    chosen.push(review);
   }
-  return { minutes, reviews: reviews.slice(0, count), seconds, lesson: !back && remembers(state, today), back };
+  return { minutes, reviews: chosen, seconds, lesson: !back && remembers(state, today), back };
 }
 
 function setting(state: State, name: string, normal: number, min: number, max: number): number {
@@ -92,6 +94,8 @@ function open(item: Item, write: boolean): [Skill, number][] {
   all.sort((a, b) => a.at - b.at);
   const right = all.filter(({ grade }) => grade !== "again");
   const out: [Skill, number][] = [];
+  // A learner only writes a pattern or an answer to a question. So this skill is open, and there is no other one.
+  if (item.write?.length === all.length && all[0]) return [["write", all[0].day]];
   for (const [skill, needs] of Object.entries(OPENS) as [Skill, number][]) {
     const opener = needs ? right[needs - 1] : all[0];
     if (skill === "write" && !write) continue;

@@ -99,7 +99,7 @@ for (const [name, course] of courses) {
     const { language } = prepare(course);
     const news = exercises.flatMap((e) => (e.type === "show" ? [e.word] : []));
     const forms = new Map(
-      player.unit.words.map((w) => [w.id, [w.text, ...(w.forms ?? [])].map((f) => whole(language, f))]),
+      (player.unit?.words ?? []).map((w) => [w.id, [w.text, ...(w.forms ?? [])].map((f) => whole(language, f))]),
     );
     const met = new Set<string>();
     const ids = await until(player, "end", async (p) => {
@@ -118,7 +118,7 @@ for (const [name, course] of courses) {
       units.map((e) => "unit" in e && e.unit),
       [`${course.target}-${UNIT}`],
     );
-    assert.equal(player.view.kind === "end" && player.view.goal, player.unit.can_do);
+    assert.equal(player.view.kind === "end" && player.view.goal, player.unit?.can_do);
   });
 
   test(`${name}: a part has at most three new words and is about as long as a lesson`, () => {

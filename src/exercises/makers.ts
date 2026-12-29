@@ -9,6 +9,7 @@ import { near, right, type Source, short } from "./unit.ts";
 
 /** The most exercises of a type in one unit. The types that are not here follow the number of words or questions. */
 const MOST = { sound: 3, "hear-pick": 6, dictation: 4, tiles: 3, change: 4, "answer-aloud": 4 };
+const most = (source: Source, type: keyof typeof MOST) => (source.all ? Number.POSITIVE_INFINITY : MOST[type]);
 const PAIRS = 5;
 const OPTIONS = 4;
 /** A longer sentence is a test of memory and not of the ear. */
@@ -95,7 +96,8 @@ const match: Maker<"match"> = (source, random) => {
     };
   };
   if (!good.length) return "the unit has fewer than two new words with different meanings";
-  return [...good.map((set, i) => make(set, "meaning", i + 1)), make(good[0] as typeof fresh, "sound", 1)];
+  const heard = source.all ? good : good.slice(0, 1);
+  return [...good.map((set, i) => make(set, "meaning", i + 1)), ...heard.map((set, i) => make(set, "sound", i + 1))];
 };
 
 const isTone = ({ kind }: Contrast) => kind === "tone" || kind === "pitch";
@@ -105,7 +107,7 @@ const pair: Maker<"pair"> = (source, random) => {
   for (const contrast of source.contrasts(() => true)) {
     for (const [i, row] of contrast.examples.entries()) {
       const two = random.shuffle([...new Set(row)]).slice(0, 2);
-      if (two.length < 2 || made.length === MOST.sound) continue;
+      if (two.length < 2 || made.length === most(source, "sound")) continue;
       const text = random.pick(two) as string;
       made.push({
         id: id(source, "pair", contrast.id, i + 1),
@@ -138,7 +140,7 @@ const tone: Maker<"tone"> = (source, random) => {
     }),
   );
   rows.sort((a, b) => a.i - b.i);
-  const made = rows.slice(0, MOST.sound).map(({ contrast, row, i, places }): Of<"tone"> => {
+  const made = rows.slice(0, most(source, "sound")).map(({ contrast, row, i, places }): Of<"tone"> => {
     const at = random.below(row.length);
     const answer = contrast.items[places[at] as number] as string;
     return {
@@ -164,7 +166,7 @@ const hearPick: Maker<"hear-pick"> = (source, random) => {
   const { lesson, language } = source;
   const made: Of<"hear-pick">[] = [];
   for (const sentence of random.shuffle(lesson)) {
-    if (made.length === MOST["hear-pick"]) break;
+    if (made.length === most(source, "hear-pick")) break;
     const text = language.normal(sentence.text);
     const from = lesson.filter((other) => language.normal(other.text) !== text).map((other) => other.meaning);
     const wrong = others(random, sentence.meaning, from);
@@ -196,7 +198,7 @@ function mix(random: Random, words: string[]): string[] {
 
 const dictation: Maker<"dictation"> = (source, random) => {
   const fits = source.lesson.filter((s) => s.words.length > 1 && s.words.length <= LONGEST);
-  const made = random.shuffle(fits).slice(0, MOST.dictation);
+  const made = random.shuffle(fits).slice(0, most(source, "dictation"));
   if (!made.length) return `the unit has no sentence of 2 to ${LONGEST} words`;
   return made.map((sentence) => ({
     id: id(source, "dictation", sentence.id),
@@ -223,7 +225,7 @@ const tiles: Maker<"tiles"> = (source, random) => {
   });
   // Only the answers of a question say which other orders are right, so a sentence with a question is the better one.
   const known = all.filter(({ question }) => question);
-  const made = random.shuffle(known.length ? known : all).slice(0, MOST.tiles);
+  const made = random.shuffle(known.length ? known : all).slice(0, most(source, "tiles"));
   if (!made.length) return `the unit has no single sentence of 3 to ${LONGEST} words`;
   return made.map(({ sentence, question }) => {
     const want = letters(sentence.text);
@@ -350,7 +352,7 @@ const change: Maker<"change"> = (source, random) => {
       small.push({ ...base(pattern.id, from, to), want: to.meaning, swap: found, lines: [right(to.text)] });
     }
   }
-  const made = [...full, ...small].slice(0, MOST.change);
+  const made = [...full, ...small].slice(0, most(source, "change"));
   return made.length ? made : "no pattern has two sentences that differ in one place, or a sentence with a question";
 };
 
@@ -372,7 +374,16 @@ const sayIn: Maker<"say-in"> = ({ unit }) => {
 };
 
 const echo: Maker<"echo"> = (source, random) => {
-  const chosen = source.unit.patterns.flatMap((pattern) => random.pick(source.sentences(pattern.examples)) ?? []);
+  const { patterns, sentences } = source.unit;
+  // In a review each word needs a sentence, so a word that is only in long ones takes the shortest of them.
+  const byLength = sentences.toSorted((a, b) => a.words.length - b.words.length);
+  const has = (id: string) => (sentence: FullSentence) => source.items(sentence).includes(id);
+  const chosen = source.all
+    ? [
+        ...sentences.filter((s) => s.words.length <= LONGEST),
+        ...source.fresh.flatMap(({ id }) => byLength.find(has(id)) ?? []),
+      ]
+    : patterns.flatMap((pattern) => random.pick(source.sentences(pattern.examples)) ?? []);
   if (!chosen.length) return "the unit has no pattern with a sentence";
   return [...new Set(chosen)].map((sentence) => ({
     id: id(source, "echo", sentence.id),
@@ -419,7 +430,7 @@ const answerAloud: Maker<"answer-aloud"> = (source, random) => {
       },
     ];
   });
-  return made.length ? made.slice(0, MOST["answer-aloud"]) : "nobody in the scene speaks before the learner";
+  return made.length ? made.slice(0, most(source, "answer-aloud")) : "nobody in the scene speaks before the learner";
 };
 
 const role: Maker<"role"> = (source, random) => {

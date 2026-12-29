@@ -44,7 +44,9 @@ An item has its own memory for each skill: `hear`, `read`, `say` and `write`. Th
 
 A skill that opens has its first review on the next day or later.
 
-The option `can` removes reviews that are not possible now. Use it when the learner cannot speak, or when the course does not have an item.
+A learner only writes a pattern or an answer to a question. For an item where all answers are in `write`, this skill is open from the first answer, also without the setting, and the other skills do not open.
+
+The option `can` removes reviews that are not possible now. Use it when the learner cannot speak, or when the course does not have an item. The function can need much time, so `plan` asks it only for the reviews that fit in the day. In the two weeks after a pause it asks for all of them, because the plan spreads them. [today.md](today.md) describes the function that the app uses.
 
 ## The grade of an answer
 

@@ -47,6 +47,15 @@ for (const file of files) {
       for (const { exercises } of sets) run(exercises);
     };
 
+    test(`${name}: a review has an exercise to hear, to read and to say each new word`, () => {
+      const { exercises } = make(course, unit.unit, "review", { all: true });
+      assert.equal(new Set(exercises.map((e) => e.id)).size, exercises.length);
+      for (const { id } of unit.words.filter((w) => !w.unit && w.meanings.length)) {
+        const events = new Set(exercises.filter((e) => e.items.includes(id)).map((e) => e.event));
+        for (const skill of ["hear", "read", "say"] as const) assert.ok(events.has(skill), `${skill} ${id}`);
+      }
+    });
+
     test(`${name}: each type is made, or the reason is there`, () => {
       for (const { exercises, missing } of sets) {
         const made = new Set(exercises.map((e) => e.type));
