@@ -111,7 +111,8 @@ try {
         new Promise((done) => {
           const play = HTMLMediaElement.prototype.play;
           HTMLMediaElement.prototype.play = function () {
-            this.addEventListener("ended", () => done(this.currentTime > 0));
+            // The app lets the sound go when it ends, and then its time is 0 again. So look before the app does.
+            this.addEventListener("ended", () => done(this.currentTime > 0), { capture: true });
             return play.call(this);
           };
         }),
