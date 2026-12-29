@@ -1,1 +1,0 @@
-- Added: The learner can save the progress as a file on the screen Today, and load this file on another device.

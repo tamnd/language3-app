@@ -1,4 +1,0 @@
-- Added: `today` in `language3-app/player` makes the plan of a day in minutes and says which unit is next. The player can lead a learner through a review.
-- Added: `make` has the option `all`. It makes an exercise for each item, so that each word can come back in a review.
-- Changed: `plan` asks `can` only for the reviews that fit in the day, so the plan of a long course is about seven times faster.
-- Fixed: A pattern or an answer to a question came back only with the setting `write`. Now it always comes back.
