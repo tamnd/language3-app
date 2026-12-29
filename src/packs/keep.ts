@@ -28,7 +28,7 @@ export async function readPair(pair: string, get: Get): Promise<{ index: PackInd
 }
 
 const needed = (index: PackIndex, units: readonly string[]) =>
-  index.files.filter((f) => f.kind === "course" || units.includes(f.unit as string));
+  index.files.filter((f) => f.kind !== "audio" || units.includes(f.unit as string));
 
 const isRight = (file: PackFile, bytes: Bytes | undefined) =>
   bytes
@@ -39,8 +39,8 @@ const isRight = (file: PackFile, bytes: Bytes | undefined) =>
     : false;
 
 /**
- * Download the newest index of a pair, its course and the audio of some units, and keep them. A file that is on the
- * shelf and is right is not downloaded again.
+ * Download the newest index of a pair, its course, its strokes if it has them, and the audio of some units, and keep
+ * them. A file that is on the shelf and is right is not downloaded again.
  *
  * The index comes to the shelf last. So when the network stops or a file is damaged, the shelf still has the old index
  * and all files that it names.
@@ -53,7 +53,8 @@ export async function keep(shelf: Shelf, pair: string, units: readonly string[],
     if (await isRight(file, await shelf.get(file.name))) continue;
     const data = await download(file.name);
     if (file.kind === "course") await readCourse(index, data);
-    else await readClips(file, data);
+    else if (file.kind === "audio") await readClips(file, data);
+    else await verify(file, data);
     await shelf.put(file.name, data);
   }
   await shelf.put(indexName(pair), bytes);

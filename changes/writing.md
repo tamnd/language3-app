@@ -1,0 +1,2 @@
+- Added: `openWriting` puts a field into a page, and the learner writes a character in it by hand. It checks the order and the direction of each stroke, and roughly its shape, length and place. The app has no screen with this field yet. [docs/writing.md](docs/writing.md) describes it.
+- Added: The index of a pair can name a pack with strokes. A course with no such pack loads no strokes and no code of the field.

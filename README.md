@@ -20,6 +20,8 @@ The engine saves the progress of a learner as a log of events on the device. The
 
 The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
 
+A field for writing by hand checks the order and the direction of the strokes of a character. Its code and its strokes load only for a course that has strokes. No screen uses it yet. [docs/writing.md](docs/writing.md) describes it.
+
 There is one screen in the browser: the learner reads a situation and writes the sentence. It uses the packs, the answer check and the log, and it shows a preview course that no reader has read. [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 
 ## The repositories
