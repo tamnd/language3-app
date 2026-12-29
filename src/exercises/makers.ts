@@ -77,6 +77,10 @@ const match: Maker<"match"> = (source, random) => {
     if (set) set.push(word);
     else sets.push([word]);
   }
+  // A review needs each word, so a word that is alone gets other words around it.
+  for (const set of source.all ? sets.filter((s) => s.length === 1) : []) {
+    for (const word of fresh) if (set.length < PAIRS && !set.some((other) => same(word, other))) set.push(word);
+  }
   const good = sets.filter((set) => set.length > 1);
   const make = (set: typeof fresh, by: "meaning" | "sound", number: number): Of<"match"> => {
     const left = random.shuffle(set);

@@ -1,14 +1,17 @@
 // The list of words and its search, in each course of the tests.
+// To look at other courses, give a folder with the output of `lhb join`: COURSES=/tmp/courses node --test test/words.test.ts
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import type { FullCourse } from "../src/exercises/course.ts";
 import { type Event, fold } from "../src/progress/index.ts";
 import { WordList } from "../src/words/index.ts";
 
-const folder = new URL("courses/", import.meta.url);
-const read = (name: string): FullCourse => JSON.parse(readFileSync(new URL(name, folder), "utf8"));
+const folder = process.env.COURSES ?? fileURLToPath(new URL("courses/", import.meta.url));
+const read = (name: string): FullCourse => JSON.parse(readFileSync(join(folder, name), "utf8"));
 const names = readdirSync(folder).filter((f) => f.endsWith(".json"));
 const texts = (name: string, query: string) => new WordList(read(name)).find(query).map(({ word }) => word.text);
 const noMarks = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d");

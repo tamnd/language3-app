@@ -386,3 +386,18 @@ test("the tone comes from the marks of the script, also when the columns are in 
 test("an unknown unit is an error", () => {
   assert.throws(() => make(read(files[0] as string), "z9-u99", 1), /no unit z9-u99/);
 });
+
+test("a review joins each word with its meaning, also a word that is alone in the last set", () => {
+  const course = read("eo-from-en.json");
+  const [unit] = course.units as [FullCourse["units"][number]];
+  const meanings = ["water", "bread", "house", "tree", "stone", "river"];
+  const words = meanings.map((text, i) => ({ id: `w${i}`, text: `${text}o`, kind: "noun", meanings: [text] }));
+  const changed = { ...course, units: [{ ...unit, words }] } as FullCourse;
+  const joined = (all: boolean) => {
+    const sets = only(make(changed, unit.unit, 1, { all }).exercises, "match").filter(({ by }) => by === "meaning");
+    assert.ok(sets.every(({ items }) => items.length > 1 && items.length <= 5));
+    return new Set(sets.flatMap(({ items }) => items)).size;
+  };
+  assert.equal(joined(false), 5);
+  assert.equal(joined(true), 6);
+});
