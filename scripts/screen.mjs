@@ -9,6 +9,7 @@ import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { TYPES } from "../src/exercises/index.ts";
+import { writeLog } from "../src/progress/index.ts";
 import { courseOf, finger, keyboard, logOf, serve, walk, writeByHand, writePacks } from "./browser.mjs";
 
 const PHONE = { width: 320, height: 640 };
@@ -139,7 +140,8 @@ async function day(page, { pair, hands, seen, name, laptop }) {
   const download = page.waitForEvent("download");
   await hands.press(page, page.getByRole("button", { name: words.fileSave, exact: true }));
   const file = await (await download).path();
-  const log = JSON.stringify(await logOf(page));
+  // The two devices can keep the fields of an event in another order, and the file has them in one fixed order.
+  const log = writeLog(await logOf(page));
   const other = await laptop();
   await other.getByText(words.saved).waitFor();
   const load = async (what, says) => {
@@ -150,13 +152,13 @@ async function day(page, { pair, hands, seen, name, laptop }) {
   await load({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("a letter") }, words.fileWrong);
   await load({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from(text.slice(0, -300)) }, words.fileCut);
   must((await logOf(other)).length === 0, "a file with a fault changes the log");
-  const count = JSON.parse(log).length;
+  const count = (await logOf(page)).length;
   await load(file, words.fileLoaded.replace("{count}", count));
   await seen(other, "today with a loaded file");
   must((await minutes.inputValue()) === (await other.getByRole("combobox").inputValue()), "the minutes do not move");
   await load(file, words.fileSame);
-  // The browser gives the events of a device in the order of their numbers.
-  must(JSON.stringify(await logOf(other)) === log, "the two devices have different logs");
+  must((await logOf(other)).length === count, "a file that comes two times adds events");
+  must(writeLog(await logOf(other)) === log, "the two devices have different logs");
   await other.reload();
   await other.getByText(words.saved).waitFor();
   const [here, there] = await Promise.all([page, other].map((p) => p.locator(".week").textContent()));
