@@ -9,6 +9,7 @@ A pack is one file that the app downloads and keeps, so that a learner can use a
 | `<pair>.index.json` | The list of the packs of a pair. Its name is always the same |
 | `<pair>.<hash>.json` | The whole course of the pair, and the text about its licence |
 | `<language>-<unit>.<hash>.zip` | The audio of one unit: the clips and the file `clips.json`. All pairs with the same target language use the same file |
+| `<language>-strokes.<hash>.json` | The strokes of the characters, for a language that needs them. [writing.md](writing.md) describes the file |
 
 The hash in a name is the first 16 characters of the SHA-256 of the file. So a file with one name never changes.
 
