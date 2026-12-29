@@ -459,10 +459,9 @@ export class Player {
 
   async #write(e: Made, grades: [item: string, grade: Grade][], seconds: number): Promise<void> {
     if (!e.event) return;
-    for (const [item, grade] of grades) {
-      const event = { item, skill: e.event, grade, part: "lesson", seconds, exercise: e.type } as const;
-      await this.#journal.record({ kind: "answer", ...event });
-    }
+    const same = { kind: "answer", skill: e.event, part: "lesson", seconds, exercise: e.type } as const;
+    // One write for all items: the next exercise is open already, and its events must come after these.
+    await this.#journal.recordAll(grades.map(([item, grade]) => ({ ...same, item, grade })));
   }
 
   /** The unit has an id that other languages have too, so the event has the language in front of it. */

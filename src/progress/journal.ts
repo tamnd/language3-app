@@ -61,16 +61,20 @@ export class Journal {
 
   /** Write what the learner did. */
   async record(draft: Draft): Promise<Event> {
-    this.#n += 1;
-    const event = {
-      ...draft,
-      device: this.device,
-      n: this.#n,
-      at: this.#clock.now(),
-      zone: this.#clock.zone(),
-    } as Event;
-    await this.#add([event]);
-    return event;
+    const [event] = await this.recordAll([draft]);
+    return event as Event;
+  }
+
+  /** Write some events that belong together. The log gets all of them or none, and no other event comes between them. */
+  async recordAll(drafts: readonly Draft[]): Promise<Event[]> {
+    if (!drafts.length) return [];
+    const same = { device: this.device, at: this.#clock.now(), zone: this.#clock.zone() };
+    const events = drafts.map((draft) => {
+      this.#n += 1;
+      return { ...draft, ...same, n: this.#n } as Event;
+    });
+    await this.#add(events);
+    return events;
   }
 
   /** Take the events of another device. It returns the number of new events. A wrong value stops all of them. */

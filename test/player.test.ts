@@ -485,3 +485,18 @@ test("the screen learns when the log is not saved", async () => {
   await assert.rejects(done, /disk/);
   assert.equal(step(player).phase, "done");
 });
+
+test("a fast learner speaks two times, and the events stay in the order of the exercises", async () => {
+  const spoken = make(full, UNIT, "seed").exercises.filter((e) => e.needs.includes("speak") && e.event);
+  const many = spoken.find((e) => e.items.length > 1) as Made;
+  const next = spoken.find((e) => e !== many) as Made;
+  const { player, journal } = await open({ only: (e) => e.id === many.id || e.id === next.id });
+  const order = [step(player).exercise];
+  const first = player.speak(true);
+  order.push(step(player).exercise);
+  await Promise.all([first, player.speak(true)]);
+  assert.deepEqual(
+    journal.events.flatMap((e) => (e.kind === "answer" ? [e.item] : [])),
+    order.flatMap((e) => e.items),
+  );
+});

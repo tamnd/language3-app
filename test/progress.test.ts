@@ -198,6 +198,25 @@ for (const [name, make] of Object.entries(stores)) {
     assert.equal((await second.record(draft("w4"))).n, 4);
   });
 
+  test(`${name}: events that belong together stay together`, async () => {
+    const open = make();
+    const journal = await Journal.open(open(), clock(START));
+    // The second write does not wait for the first one.
+    await Promise.all([journal.recordAll(["w1", "w2", "w3"].map(draft)), journal.record(draft("w4"))]);
+    assert.deepEqual(await journal.recordAll([]), []);
+    const { events } = await open().load();
+    assert.deepEqual(
+      events.map((e) => [e.n, e.kind === "answer" && e.item]),
+      [
+        [1, "w1"],
+        [2, "w2"],
+        [3, "w3"],
+        [4, "w4"],
+      ],
+    );
+    assert.deepEqual(events, journal.events);
+  });
+
   test(`${name}: two devices exchange their events and have the same state`, async () => {
     const [phone, desktop] = await Promise.all([
       Journal.open(make()(), clock(START + 10)),
