@@ -2,7 +2,7 @@
 
 import { prepare } from "../check.ts";
 import { checkChoice, checkMatch, checkText, checkTiles, type Made, make } from "../exercises/index.ts";
-import type { Clip } from "../exercises/types.ts";
+import type { Clip, ShownWord } from "../exercises/types.ts";
 import type { Grade, Journal } from "../progress/index.ts";
 import { grade } from "../review/index.ts";
 import type { Result, Verdict } from "../types.ts";
@@ -126,6 +126,20 @@ export class Player {
       // The place does not fit the course, for example after an update of the course.
       this.restart();
     }
+  }
+
+  /** The new words of the part that is done, or of the whole unit at its end. Their order is the order of the unit. */
+  get met(): readonly ShownWord[] {
+    const { seed, stage, part } = this.#place;
+    const { exercises } = make(this.course, this.unit.unit, seed);
+    // The place has only the exercises that are still to do, so this makes the parts again.
+    const parts = path(this.course, this.unit.unit, exercises);
+    const ids = stage === "end" ? parts.flat() : (parts[part] ?? []);
+    const byId = new Map(exercises.map((e) => [e.id, e]));
+    return ids.flatMap((id) => {
+      const e = byId.get(id);
+      return e?.type === "show" ? [e.word] : [];
+    });
   }
 
   /** Start the unit from its first exercise, with new sentences and a new order. */

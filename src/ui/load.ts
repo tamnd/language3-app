@@ -4,6 +4,7 @@ import { PackError, type PackIndex } from "../packs/index.ts";
 import { clean, type Get, isKept, keep, readPair } from "../packs/keep.ts";
 import { type Keeper, type PlayedCourse, Player, readPlace } from "../player/index.ts";
 import { IndexedDbStore, Journal } from "../progress/index.ts";
+import { type CharacterWriting, openWriting } from "../writing/index.ts";
 import { use } from "./words.ts";
 
 const FOLDER = new URL("packs/", document.baseURI).href;
@@ -39,6 +40,11 @@ export interface Loaded {
   preview: boolean;
   /** The clips of the course. Call it after the first draw, because it can download much. */
   sounds(): Promise<ReadonlyMap<string, Clip>>;
+  /**
+   * Load the strokes and the field to write characters by hand. It is not there when the course has no strokes. Call it
+   * when the learner wants to write, because it can download much.
+   */
+  writing?: () => Promise<CharacterWriting | undefined>;
   /** Keep the units on this device. */
   save(): Promise<boolean>;
 }
@@ -101,6 +107,7 @@ export async function load(usual: string, search: string): Promise<Loaded> {
     player: new Player({ course, unit, journal, keeper: keeperOf(pair, unit) }),
     preview: pack.preview,
     sounds: () => sounds(index, units),
+    writing: index.files.some((f) => f.kind === "strokes") ? () => openWriting(index, from("default")) : undefined,
     save: () => save(pair, units),
   };
 }

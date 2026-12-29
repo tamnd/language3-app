@@ -3,6 +3,7 @@ import type { Trains } from "../exercises/index.ts";
 import { type Clip, clipOf } from "../packs/clips.ts";
 import type { EndView, Need, RestView, View, WaitView } from "../player/index.ts";
 import type { Loaded } from "./load.ts";
+import { ByHand } from "./hand.tsx";
 import { silence } from "./sound.ts";
 import { StageContext, useStage } from "./stage.ts";
 import { Step } from "./step.tsx";
@@ -15,7 +16,7 @@ const placeOf = (view: View) =>
     ? `${view.key} ${view.phase} ${view.wrong.length}`
     : `${view.kind} ${"part" in view && view.part}`;
 
-export function Screen({ player, preview, sounds, save }: Loaded) {
+export function Screen({ player, preview, sounds, writing, save }: Loaded) {
   const [view, setView] = useState(player.view);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -59,9 +60,9 @@ export function Screen({ player, preview, sounds, save }: Loaded) {
       <div ref={box}>
         {preview && <p class="preview">{t("preview")}</p>}
         {view.kind === "step" && <Step key={view.key} view={view} />}
-        {view.kind === "rest" && <Rest view={view} />}
+        {view.kind === "rest" && <Rest view={view} writing={writing} />}
         {view.kind === "wait" && <Wait view={view} />}
-        {view.kind === "end" && <End view={view} />}
+        {view.kind === "end" && <End view={view} writing={writing} />}
         {(view.kind === "step" || view.kind === "rest") && <Waits cannot={view.cannot} />}
         <p role="alert">{failed && t("notSaved")}</p>
         {saved && <p class="saved">{t("saved")}</p>}
@@ -94,7 +95,7 @@ const Head = ({ children }: { children: string }) => (
 );
 
 /** The end of a part. To stop is as easy as to go on. */
-function Rest({ view }: { view: RestView }) {
+function Rest({ view, writing }: { view: RestView; writing: Loaded["writing"] }) {
   const { player, act } = useStage();
   const [stopped, setStopped] = useState(false);
   return (
@@ -110,6 +111,7 @@ function Rest({ view }: { view: RestView }) {
         </button>
       </div>
       <p role="status">{stopped && t("stopped")}</p>
+      <ByHand key={view.part} writing={writing} />
     </>
   );
 }
@@ -140,7 +142,7 @@ const SKILLS: [Trains, Name][] = [
   ["sound", "sound-skill"],
 ];
 
-function End({ view }: { view: EndView }) {
+function End({ view, writing }: { view: EndView; writing: Loaded["writing"] }) {
   const { player, act } = useStage();
   const say = (skill: Trains) => {
     const found = view.report[skill];
@@ -169,6 +171,7 @@ function End({ view }: { view: EndView }) {
       <button type="button" class="main" onClick={() => act(player.restart())}>
         {t("restart")}
       </button>
+      <ByHand writing={writing} />
     </>
   );
 }

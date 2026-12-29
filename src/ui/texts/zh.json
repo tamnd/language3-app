@@ -118,5 +118,14 @@
   "aloud": "大声说了 {done} 次，由你自己判断",
   "notCounted": "不计算",
   "silent": "因为应用还没有声音，所以没有出现的练习：{count}",
-  "restart": "重新开始"
+  "restart": "重新开始",
+  "byHand": "手写新字",
+  "byHandWhy": "这一步不是必做的。手写可以帮助你记住这些字。",
+  "strokesLoad": "正在加载笔画。",
+  "noStrokes": "笔画没有加载成功。请检查网络，然后再试一次。",
+  "noCharacters": "这些词还没有笔画数据。",
+  "character": "第 {number} 个字，共 {total} 个",
+  "inWord": "所在的词：",
+  "nextCharacter": "下一个字",
+  "closeHand": "不写了"
 }

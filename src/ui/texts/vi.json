@@ -118,5 +118,14 @@
   "aloud": "Số lần nói thành tiếng: {done}, bạn tự đánh giá",
   "notCounted": "không tính",
   "silent": "Số bài tập không có ở đây vì ứng dụng chưa có âm thanh: {count}",
-  "restart": "Học lại từ đầu"
+  "restart": "Học lại từ đầu",
+  "byHand": "Viết tay các chữ mới",
+  "byHandWhy": "Bài học không bắt buộc phần này. Viết tay giúp bạn nhớ chữ.",
+  "strokesLoad": "Đang tải các nét chữ.",
+  "noStrokes": "Chưa tải được các nét chữ. Hãy kiểm tra mạng rồi thử lại.",
+  "noCharacters": "Các từ này chưa có nét chữ.",
+  "character": "Chữ {number} trên {total}",
+  "inWord": "Trong từ:",
+  "nextCharacter": "Chữ tiếp theo",
+  "closeHand": "Thôi viết"
 }

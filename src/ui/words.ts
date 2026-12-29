@@ -133,6 +133,16 @@ export const NAMES = [
   "notCounted",
   "silent",
   "restart",
+  // writing by hand
+  "byHand",
+  "byHandWhy",
+  "strokesLoad",
+  "noStrokes",
+  "noCharacters",
+  "character",
+  "inWord",
+  "nextCharacter",
+  "closeHand",
 ] as const;
 export type Name = (typeof NAMES)[number];
 
