@@ -8,6 +8,7 @@ import { extname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { prepare } from "../src/check.ts";
 import { checkText, checkTiles, make } from "../src/exercises/index.ts";
+import { dayOf, fold } from "../src/progress/index.ts";
 import { grade } from "../src/review/index.ts";
 
 const TYPES = {
@@ -204,15 +205,25 @@ function orderOf(course, e) {
   throw new Error(`${e.id} has no right order`);
 }
 
-/** The place that the app keeps for the unit that is open. */
-const placeOf = (page) =>
-  page.evaluate(() => {
-    const name = Object.keys(localStorage).find((key) => key.startsWith("place/"));
-    return JSON.parse(localStorage.getItem(name));
-  });
+/** The place that the app keeps for a unit. */
+const placeOf = (page, name) => page.evaluate((name) => JSON.parse(localStorage.getItem(name)), name);
+
+/** The log of the learner, as the browser keeps it. */
+export const logOf = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((ready) => {
+        indexedDB.open("progress").onsuccess = (opened) => {
+          opened.target.result.transaction("events").objectStore("events").getAll().onsuccess = (got) =>
+            ready(got.target.result);
+        };
+      }),
+  );
 
 /**
- * Go through the unit to its end, or to the first `stop`: a kind of screen, "rest" or "wait". At the first visit, a third
+ * Go through the last unit to its end, or to the first `stop`: a kind of screen, "rest" or "wait". The learner goes there
+ * from the screen that `from` names, "today" or "path". A page that already shows the unit stays there. With `from:
+ * "review"`, it is the review of the day, and not a unit. At the first visit, a third
  * of the exercises is wrong and then right, a third is right, and a third is "show the answer". `seen` is called with the
  * page and a name for each new state. `leave` can close the page after a wrong try and give a new one. `off` is what the
  * learner cannot do from the first exercise that needs it until the end. `microphone` says if the browser has one. Return
@@ -221,10 +232,12 @@ const placeOf = (page) =>
 export async function walk(
   start,
   { course, words },
-  { hands, seen = async () => {}, leave, off, stop, microphone = true },
+  { hands, seen = async () => {}, leave, off, stop, microphone = true, from = "today" },
 ) {
   let page = start;
   const unit = course.units.at(-1);
+  const review = from === "review";
+  const place = `place/${course.pair}/${unit.unit}`;
   const button = (name, values = {}) => {
     const text = words[name].replace(/\{(\w+)\}/g, (_, key) => values[key]);
     return page.getByRole("button", { name: text, exact: true });
@@ -244,15 +257,54 @@ export async function walk(
   let stopped = false;
   let last = "";
 
+  /** All exercises that a review can have now. The app chooses some of them, and the choice changes with the time. */
+  const possible = async () => {
+    const zone = await page.evaluate(() => 0 - new Date().getTimezoneOffset());
+    const day = dayOf(Date.now(), zone);
+    const answers = fold(await logOf(page)).days.get(day)?.answers ?? 0;
+    return course.units.flatMap((u) => make(course, u.unit, `${day}/${answers}`, { all: true }).exercises);
+  };
+  /** Go from the screen Today or Path to the exercises. Return false when they are open. */
+  const enter = async () => {
+    await page.locator("h1").waitFor();
+    // The exercises with sound go to another list when the app has no clip, so wait until it knows them.
+    await page.getByText(words.saved).waitFor();
+    if (await step(page).count()) return false;
+    await page.locator("h1").getByText(words.today, { exact: true }).waitFor();
+    if (from === "path") {
+      await press(page.getByRole("navigation").getByRole("link", { name: words.path, exact: true }));
+      await page.locator("h1").getByText(words.path, { exact: true }).waitFor();
+      must(await isFocused(page.locator("h1")), "the heading of Path does not have the focus");
+      await seen(page, "path");
+    } else await seen(page, review ? "today with a review" : "today");
+    await press(page.locator(from === "path" ? `a[href="#lesson/${unit.unit}"]` : "a.main"));
+    await step(page).waitFor();
+    must(page.url().endsWith(review ? "#review" : `#lesson/${unit.unit}`), `the link opens ${page.url()}`);
+    return true;
+  };
   const seed = async () => {
-    const { exercises } = make(course, unit.unit, (await placeOf(page)).seed);
+    const exercises = review ? await possible() : make(course, unit.unit, (await placeOf(page, place)).seed).exercises;
     made = new Map(exercises.map((e) => [e.id, e]));
   };
   /** Wait until the screen shows another place, and return the kind of this place. */
   const moved = async () => {
+    if (review) {
+      // The app keeps no place for a review. After each exercise the number is another one.
+      const at = await page.waitForFunction(
+        ([words, last]) => {
+          const text = (selector) => document.querySelector(selector)?.textContent;
+          if (text("h1") === words.reviewEnd) return { stage: "end", now: "end" };
+          const now = text("#count");
+          return now && now !== last && !document.querySelector('[data-next="true"]') && { stage: "go", now };
+        },
+        [words, last],
+      );
+      const { stage, now } = await at.jsonValue();
+      last = now;
+      return stage;
+    }
     const at = await page.waitForFunction(
-      ([words, last]) => {
-        const name = Object.keys(localStorage).find((key) => key.startsWith("place/"));
+      ([words, last, name]) => {
         const { stage, part, parts, done, waiting } = JSON.parse(localStorage.getItem(name));
         const queue = parts[part];
         const now = JSON.stringify([stage, part, done, queue]);
@@ -262,12 +314,12 @@ export async function walk(
         const text = (selector) => document.querySelector(selector)?.textContent;
         const drawn = head
           ? text("h1") === say(head)
-          : text("#count") === say(words.place) &&
+          : text("#count") === say(parts.length > 1 ? words.place : words.exercise) &&
             document.querySelector("[data-exercise]").dataset.exercise === queue[0] &&
             !document.querySelector('[data-next="true"]');
         return now !== last && drawn && { stage, now };
       },
-      [words, last],
+      [words, last, place],
     );
     const { stage, now } = await at.jsonValue();
     last = now;
@@ -280,8 +332,10 @@ export async function walk(
     for (const [i, item] of items.entries()) events.push([item, e.event, grade(of(i)), e.type]);
   };
   const opened = async (e, first) => {
-    const target = step(page).locator("form:not([hidden]) input").or(page.locator("h1")).last();
-    if (!first) must(await isFocused(target), `${e.id}: the focus is not at the exercise`);
+    const heading = page.locator("h1");
+    // A new screen has the focus at its heading. In a lesson, the learner can write at once.
+    const target = first ? heading : step(page).locator("form:not([hidden]) input").or(heading).last();
+    if (!first || entered) must(await isFocused(target), `${e.id}: the focus is not at the exercise`);
     must((await page.locator("h1").count()) === 1, `${e.id}: the page has more than one main heading`);
   };
   /** After a wrong try there is a hint, with no answer, and the learner can go on. */
@@ -296,7 +350,7 @@ export async function walk(
     const texts = () => page.locator(".count, .result").allTextContents();
     const before = [await step(page).getAttribute("data-exercise"), ...(await texts())];
     page = await leave(page);
-    await step(page).waitFor();
+    await enter();
     const after = [await step(page).getAttribute("data-exercise"), ...(await texts())];
     must(JSON.stringify(before) === JSON.stringify(after), `the learner comes back to another place: ${after}`);
   };
@@ -461,9 +515,8 @@ export async function walk(
     return end(e, words.right);
   };
 
-  await page.locator("h1").waitFor();
-  // The exercises with sound go to another list when the app has no clip, so wait until it knows them.
-  await page.getByText(words.saved).waitFor();
+  const entered = await enter();
+  const old = (await logOf(page)).length;
   await seed();
   for (let n = 0; ; n++) {
     must(n < 500, "the unit has no end");
@@ -512,15 +565,17 @@ export async function walk(
     }
     counts[e.type] = count(e.type) + 1;
   }
-  if (!stop) events.push([`${course.target}-${unit.unit}`]);
-  const log = await page.evaluate(
-    () =>
-      new Promise((ready) => {
-        indexedDB.open("progress").onsuccess = (opened) => {
-          opened.target.result.transaction("events").objectStore("events").getAll().onsuccess = (got) =>
-            ready(got.target.result);
-        };
-      }),
+  if (!stop && !review) events.push([`${course.target}-${unit.unit}`]);
+  // The app shows the next screen before the browser says that the last event is on the disk.
+  let log = [];
+  for (let i = 0; i < 100 && log.length < events.length; i++) {
+    if (i) await page.waitForTimeout(50);
+    log = (await logOf(page)).slice(old);
+  }
+  const part = review ? "review" : "lesson";
+  must(
+    log.every((e) => e.kind === "unit" || e.part === part),
+    `an answer is not of the part ${part}`,
   );
   const short = log.map((e) => (e.kind === "unit" ? [e.unit] : [e.item, e.skill, e.grade, e.exercise]));
   for (const [i, want] of events.entries()) {
