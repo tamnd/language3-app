@@ -4,11 +4,13 @@ import { check, exerciseOf, prepare } from "../check.ts";
 import type { Course, Result } from "../types.ts";
 import type { FullCourse } from "./course.ts";
 import { makers } from "./makers.ts";
+import { checkScript } from "./script.ts";
 import type { Made, NotMade } from "./types.ts";
 import { TYPES } from "./types.ts";
 import { Source } from "./unit.ts";
 
 export type { FullCourse } from "./course.ts";
+export { languageOf } from "./script.ts";
 export * from "./types.ts";
 
 /**
@@ -36,6 +38,7 @@ type With<K extends string> = Extract<Made, Record<K, unknown>>;
 
 /** Check a text that the learner wrote. */
 export function checkText(course: Course, exercise: With<"lines">, attempt: string): Result {
+  if (exercise.type === "script-type") return checkScript(course, exercise, attempt);
   return check(exerciseOf(course, exercise.unit, exercise.lines), attempt);
 }
 

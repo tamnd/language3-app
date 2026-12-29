@@ -80,6 +80,8 @@ A learner of Chinese can write pinyin, and a learner of Japanese can write kana,
 
 A tone can be a mark or a number: `chá` and `cha2` are equal. The neutral tone needs no number. An answer with no tones is `wrong`, and each word gets the kind `tone`.
 
+[The exercises about the script](exercises.md#the-script) use the same rules with one change. When the exercise asks for a reading, only this reading is an answer, in all units. When it asks for the script, no reading is an answer, and a right reading gets the kind `script`.
+
 ## Limits
 
 - The engine does not find the reading of a word that the course does not have.

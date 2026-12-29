@@ -8,7 +8,7 @@ import { silence } from "./sound.ts";
 import { StageContext, useStage } from "./stage.ts";
 import { Step } from "./step.tsx";
 import { Own } from "./text.tsx";
-import { type Name, t } from "./words.ts";
+import { type Name, t, WAYS } from "./words.ts";
 
 /** Another text for each place where the focus must move. */
 const placeOf = (view: View) =>
@@ -78,9 +78,9 @@ function Waits({ cannot }: { cannot: readonly Need[] }) {
     <div role="status">
       {cannot.map((need) => (
         <div key={need} class="ways">
-          <p class="note">{need === "listen" ? t("waitListen") : t("waitSpeak")}</p>
+          <p class="note">{t(WAYS[need].waits)}</p>
           <button type="button" class="small" onClick={() => act(player.can(need))}>
-            {need === "listen" ? t("canListen") : t("canSpeak")}
+            {t(WAYS[need].can, { language: player.course.name })}
           </button>
         </div>
       ))}

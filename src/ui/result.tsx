@@ -8,6 +8,7 @@ export function ResultBox({ view }: { view: StepView }) {
   const { exercise: e, got, want, phase, result } = view;
   // The right option also has a sign. This line is for a learner who does not see it.
   const option = phase === "done" && result?.verdict !== "right" && "options" in e ? e.options[e.answer] : undefined;
+  const reading = e.type === "script-type" && e.ask === "reading";
   return (
     <div class="result" role="status">
       {said && (
@@ -20,13 +21,13 @@ export function ResultBox({ view }: { view: StepView }) {
           {got.length > 0 && (
             <>
               <p class="label">{t("wrote")}</p>
-              <Pieces of={got} />
+              <Pieces of={got} reading={reading} />
             </>
           )}
           {want.length > 0 && (
             <>
               <p class="label">{t("rightAnswer")}</p>
-              <Pieces of={want} />
+              <Pieces of={want} reading={reading} />
             </>
           )}
           {option && (
@@ -43,6 +44,7 @@ export function ResultBox({ view }: { view: StepView }) {
 /** The text of an option, in its own language. The name of a tone or of a person has no sure language. */
 export function Option({ type, ask, text }: { type: string; ask: string | undefined; text: string }) {
   if (type === "pair") return <New>{text}</New>;
+  if (type === "script-pick") return <New reading={ask === "reading"}>{text}</New>;
   if (type === "tone") return <bdi>{text}</bdi>;
   if (ask === "who") return <bdi>{text.charAt(0).toUpperCase() + text.slice(1)}</bdi>;
   return <Own>{text}</Own>;

@@ -10,7 +10,7 @@ Work in progress. The first goal is one unit on a phone with no network.
 
 The answer check works. It says if an answer is right, and it names each difference: a wrong tone, a missing mark, another ending, a typing error, a missing word, or another order. The tests use small examples in six languages, and no learner has used it yet. [docs/answer-check.md](docs/answer-check.md) describes it.
 
-The engine makes the exercises of a unit from the data of a course, in 14 types. [docs/exercises.md](docs/exercises.md) describes them.
+The engine makes the exercises of a unit from the data of a course, in 16 types. A learner of a new script, as Chinese or Japanese, reads the new words, picks them and types them. [docs/exercises.md](docs/exercises.md) describes the types.
 
 The engine makes a row of keys for the letters that a keyboard does not have, as `ĉ`, `ā` or the tones of Vietnamese. The letters come from the course. [docs/letters.md](docs/letters.md) describes it.
 

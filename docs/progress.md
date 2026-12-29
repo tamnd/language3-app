@@ -44,7 +44,7 @@ An `answer` is one answer of the learner:
 
 A `unit` says that the learner finished a unit. Its field is `unit`, the id of the unit with the language in front, as `vi-a1-u03`.
 
-A `setting` says that the learner changed a setting. Its fields are `name` and `value`. The value is a text, a number or a boolean.
+A `setting` says that the learner changed a setting. Its fields are `name` and `value`. The value is a text, a number or a boolean. The player writes `reading/<language>/<reading>`, as `reading/zh/pinyin`, with the value `false` when the learner hides this reading.
 
 An event has no lists and no objects inside. The function `fault` says which field of a value is wrong. It accepts a kind that it does not know, because a newer version of the app can write one. The log keeps such an event, and the state does not use it.
 

@@ -4,7 +4,7 @@ import type { Trains } from "../exercises/index.ts";
 import type { Verdict } from "../types.ts";
 
 /** What an exercise can need from the learner. */
-export type Need = "listen" | "speak";
+export type Need = "listen" | "speak" | "type";
 
 /** `done` exercises, and how many of them were right at the first try. */
 export type Report = Partial<Record<Trains, { done: number; right: number }>>;

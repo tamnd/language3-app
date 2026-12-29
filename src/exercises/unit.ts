@@ -18,6 +18,12 @@ export const near = (a: string, b: string) => core(a).includes(core(b)) || core(
 /** A meaning without its explanation in brackets. */
 export const short = (meaning: string) => meaning.replace(/\s*[(\uff08][^)\uff09]*[)\uff09]/gu, "").trim();
 
+/** Say if a learner of this unit sees a reading. */
+export function isShown({ rules }: FullCourse, unit: string, reading: string): boolean {
+  const until = rules.readings?.[reading]?.show_until;
+  return until === undefined || unit <= until;
+}
+
 export class Source {
   readonly course: FullCourse;
   readonly unit: FullUnit;
@@ -87,13 +93,16 @@ export class Source {
     return { id, who: who ?? null, text, meaning, words, gloss, readings: this.#readings(readings), clip };
   }
 
+  /** The first reading that the learner sees and that is another text than the word. With it, the learner learns the script. */
+  readingOf({ text, readings }: FullWord): string | undefined {
+    const own = this.language.normal(text);
+    return Object.entries(this.#readings(readings)).find(([, reading]) => this.language.normal(reading) !== own)?.[0];
+  }
+
   /** The learner stops seeing a reading after the unit that its rules name. */
   #readings<T>(readings: Record<string, T> | undefined): Record<string, T> {
-    const shown = ([name]: [string, T]) => {
-      const until = this.course.rules.readings?.[name]?.show_until;
-      return until === undefined || this.unit.unit <= until;
-    };
-    return Object.fromEntries(Object.entries(readings ?? {}).filter(shown));
+    const shown = Object.entries(readings ?? {}).filter(([name]) => isShown(this.course, this.unit.unit, name));
+    return Object.fromEntries(shown);
   }
 
   /** The text before and after one word of a sentence. */

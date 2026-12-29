@@ -140,6 +140,13 @@ export async function writePacks(course, folder) {
   await writeFile(join(folder, `${course.pair}.index.json`), JSON.stringify(index));
 }
 
+/** The words of the buttons for each thing that a learner cannot do now. */
+const WAYS = {
+  listen: ["noListen", "waitListen"],
+  speak: ["noSpeak", "waitSpeak"],
+  type: ["noType", "waitType"],
+};
+
 const must = (right, what) => {
   if (!right) throw new Error(what);
 };
@@ -249,7 +256,7 @@ export async function walk(
   const events = [];
   const visits = new Map();
   const counts = {};
-  const done = { letters: false, record: false, typed: false, enter: false };
+  const done = { readings: false, letters: false, record: false, typed: false, enter: false };
   let made;
   let left = !leave;
   let isOff = false;
@@ -338,21 +345,39 @@ export async function walk(
     if (!first || entered) must(await isFocused(target), `${e.id}: the focus is not at the exercise`);
     must((await page.locator("h1").count()) === 1, `${e.id}: the page has more than one main heading`);
   };
+  const switches = () => page.getByRole("group", { name: words.readings, exact: true }).getByRole("button");
+  const pressed = () => switches().evaluateAll((all) => all.map((e) => e.getAttribute("aria-pressed")));
+  /** Show or hide each reading. The log keeps the choice. */
+  const turn = async (on) => {
+    const names = Object.keys(course.rules.readings);
+    must((await switches().count()) === names.length, "a reading has no switch");
+    for (const [i, name] of names.entries()) {
+      await press(switches().nth(i));
+      events.push([`reading/${course.target}/${name}`, on]);
+    }
+    must(
+      (await pressed()).every((state) => state === String(on)),
+      "a switch of a reading does not change",
+    );
+  };
   /** After a wrong try there is a hint, with no answer, and the learner can go on. */
   const hint = async (e, answer) => {
     await page.getByText(words.again).waitFor();
-    if (answer) must(!(await said()).includes(answer), `${e.id}: the hint says the answer`);
+    // A short reading is a part of other words, so only whole words count.
+    const whole = answer && new RegExp(`(?<![a-z])${answer.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`);
+    if (whole) must(!whole.test(await said()), `${e.id}: the hint says the answer`);
     must((await button("next").count()) === 0, `${e.id}: the exercise ends after one wrong try`);
     must(await page.evaluate(() => document.activeElement !== document.body), `${e.id}: the focus is lost`);
     await seen(page, `${e.type} again`);
     if (left) return;
     left = true;
-    const texts = () => page.locator(".count, .result").allTextContents();
+    const texts = async () => [...(await page.locator(".count, .result").allTextContents()), ...(await pressed())];
     const before = [await step(page).getAttribute("data-exercise"), ...(await texts())];
     page = await leave(page);
     await enter();
     const after = [await step(page).getAttribute("data-exercise"), ...(await texts())];
     must(JSON.stringify(before) === JSON.stringify(after), `the learner comes back to another place: ${after}`);
+    if (done.readings) await turn(true);
   };
   const end = async (e, head) => {
     await button("next").waitFor();
@@ -545,14 +570,28 @@ export async function walk(
     if (off && !wasOff && e.needs.includes(off)) {
       isOff = true;
       wasOff = true;
-      await press(button(off === "listen" ? "noListen" : "noSpeak"));
-      await page.getByText(words[off === "listen" ? "waitListen" : "waitSpeak"]).waitFor();
+      const [cannot, waits] = WAYS[off];
+      await press(button(cannot, { language: course.name }));
+      await page.getByText(words[waits]).waitFor();
       continue;
     }
     must(!isOff || !e.needs.includes(off), `${e.id} comes, but the learner said no`);
     const visit = visits.get(e.id) ?? 0;
     visits.set(e.id, visit + 1);
-    await seen(page, `${e.type} ask`);
+    await seen(page, "ask" in e ? `${e.type} ask ${e.ask}` : `${e.type} ask`);
+    if (e.type === "show" && !done.readings && Object.keys(e.word.readings).length) {
+      done.readings = true;
+      const count = () => page.locator(".word .reading").count();
+      must((await count()) > 0, `${e.id}: the word has no reading`);
+      await turn(false);
+      must((await count()) === 0, `${e.id}: a reading is there, but the learner hides it`);
+      await seen(page, "readings off");
+    }
+    if (e.type === "script-pick" || e.type === "script-type") {
+      const given = await page.locator(".given .big").textContent();
+      const want = e.ask === "reading" ? e.word.text : e.word.readings[e.reading];
+      must(given === want, `${e.id}: the question is ${given}, and not ${want}`);
+    }
     if (e.needs.includes("listen") || e.type === "show") {
       const listen = page.locator(".listen button").first();
       if (await listen.count()) await press(listen);
@@ -574,10 +613,13 @@ export async function walk(
   }
   const part = review ? "review" : "lesson";
   must(
-    log.every((e) => e.kind === "unit" || e.part === part),
+    log.every((e) => e.kind !== "answer" || e.part === part),
     `an answer is not of the part ${part}`,
   );
-  const short = log.map((e) => (e.kind === "unit" ? [e.unit] : [e.item, e.skill, e.grade, e.exercise]));
+  const short = log.map((e) => {
+    if (e.kind === "unit") return [e.unit];
+    return e.kind === "setting" ? [e.name, e.value] : [e.item, e.skill, e.grade, e.exercise];
+  });
   for (const [i, want] of events.entries()) {
     must(String(short[i]) === String(want), `event ${i + 1} of the log is ${short[i]}, and not ${want}`);
   }

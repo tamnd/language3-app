@@ -1,7 +1,7 @@
 // The words of the screen. They are in the folder texts/, one file for each language of a learner, and each file has
 // the same names. So a new language of learners is a new file, and no code changes.
 
-import type { StepView } from "../player/index.ts";
+import type { Need, StepView } from "../player/index.ts";
 import type { Kind } from "../types.ts";
 
 export const NAMES = [
@@ -57,6 +57,7 @@ export const NAMES = [
   "letters",
   "keyboard",
   "reading",
+  "readings",
   "listen",
   "listenTo",
   "computer",
@@ -66,6 +67,10 @@ export const NAMES = [
   "task-show",
   "task-match-meaning",
   "task-match-sound",
+  "task-script-pick-reading",
+  "task-script-pick-text",
+  "task-script-type-reading",
+  "task-script-type-text",
   "task-pair",
   "task-tone",
   "task-hear-pick",
@@ -123,10 +128,13 @@ export const NAMES = [
   // not now
   "noListen",
   "noSpeak",
+  "noType",
   "waitListen",
   "waitSpeak",
+  "waitType",
   "canListen",
   "canSpeak",
+  "canType",
   // after an answer
   "again",
   "right",
@@ -185,6 +193,13 @@ export const NAMES = [
   "closeHand",
 ] as const;
 export type Name = (typeof NAMES)[number];
+
+/** The words for each thing that a learner cannot do now. */
+export const WAYS: Record<Need, { cannot: Name; waits: Name; can: Name }> = {
+  listen: { cannot: "noListen", waits: "waitListen", can: "canListen" },
+  speak: { cannot: "noSpeak", waits: "waitSpeak", can: "canSpeak" },
+  type: { cannot: "noType", waits: "waitType", can: "canType" },
+};
 
 let texts = {} as Record<Name, string>;
 
