@@ -420,6 +420,30 @@ test("a place with an answer that does not fit its exercise starts the unit agai
   assert.deepEqual([step(player).part, step(player).number, step(player).exercise.type], [1, 1, "show"]);
 });
 
+test("each part gives its new words, and the end gives all of them, also after the page opens again", async () => {
+  const { player, again } = await open();
+  const { exercises } = make(full, UNIT, "seed");
+  const news = exercises.flatMap((e) => (e.type === "show" ? [e.word.id] : []));
+  const ids = (p: Player) => p.met.map((w) => w.id);
+  const found: string[] = [];
+  let shown: string[] = [];
+  while (player.view.kind !== "end") {
+    if (player.view.kind === "rest") {
+      assert.deepEqual(ids(player), shown);
+      assert.deepEqual(ids(again()), shown);
+      found.push(...shown);
+      shown = [];
+      await player.next();
+    } else {
+      const { exercise: e } = step(player);
+      if (e.type === "show") shown.push(e.word.id);
+      await right(player);
+    }
+  }
+  assert.deepEqual([...found, ...shown].sort(), [...news].sort());
+  assert.deepEqual(ids(player).sort(), [...news].sort());
+});
+
 test("the unit can start again from its end", async () => {
   const { player } = await open({ only: isType("say-in") });
   await until(player, "end");

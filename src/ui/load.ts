@@ -44,7 +44,7 @@ export interface Loaded {
    * Load the strokes and the field to write characters by hand. It is not there when the course has no strokes. Call it
    * when the learner wants to write, because it can download much.
    */
-  writing?: () => Promise<CharacterWriting | undefined>;
+  writing: (() => Promise<CharacterWriting | undefined>) | undefined;
   /** Keep the units on this device. */
   save(): Promise<boolean>;
 }

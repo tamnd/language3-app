@@ -21,6 +21,12 @@ await player.next();
 | `wait` | Some exercises wait, because the learner could not listen or speak | `resume` or `finish` |
 | `end` | The report of the unit | `restart` |
 
+## Writing by hand
+
+When the course has strokes, the end of a part and the end of the unit have the button "Write the new characters by hand". It opens the field of [writing.md](writing.md) with the characters of the new words of the part, or of the whole unit. Each character comes one time, with a word that has it, its reading and its meaning.
+
+This is extra. It makes no event in the log, it is not in the report, and the learner can stop at each character. A course with no strokes has no button, and its page loads nothing for it. `player.met` gives the new words.
+
 ## A mistake
 
 1. The learner gives a wrong answer. The phase goes from `ask` to `again`. The screen says "Not yet. Try once more." and names the kind of the difference, for example another tone or a missing word. It does not say the right answer. When the course has a note about this mistake, the learner sees it, but not when the note has a word of the answer.

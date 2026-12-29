@@ -469,8 +469,8 @@ export async function walk(
     must(n < 500, "the unit has no end");
     const stage = await moved();
     if (stage !== "go") {
-      await seen(page, stage);
       if (n) must(await isFocused(page.locator("h1")), `the heading of ${stage} does not have the focus`);
+      await seen(page, stage);
       if (stage === "end" || stage === stop) break;
       if (stage === "rest") {
         const [more, no] = [await button("more").boundingBox(), await button("stop").boundingBox()];

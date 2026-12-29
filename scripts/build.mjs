@@ -51,7 +51,11 @@ await writeFile(`${out}/index.html`, page.replace("  </head>", `${links.join("")
 // The service worker keeps the page without these links, because the packs on the device can be newer than the page.
 const hash = (data, form) => createHash("sha256").update(data).digest(form);
 const integrity = async (name) => [name, `sha256-${hash(await readFile(`${out}/${name}`), "base64")}`];
-const names = [...[...outputs.keys()].sort(), "screen.css", ...(await readdir(`${out}/texts`)).sort().map((f) => `texts/${f}`)];
+const names = [
+  ...[...outputs.keys()].sort(),
+  "screen.css",
+  ...(await readdir(`${out}/texts`)).sort().map((f) => `texts/${f}`),
+];
 const files = await Promise.all(names.map(integrity));
 const version = hash(JSON.stringify([page, files]), "hex").slice(0, 16);
 await build({

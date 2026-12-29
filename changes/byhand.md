@@ -1,0 +1,3 @@
+- Added: At the end of a part and of the unit, a learner of Japanese or Chinese can write the new characters by hand. This works with no network too, and it does not change the report.
+- Changed: The code to write by hand is in a file of its own. The page loads it only when the learner asks for it.
+- Removed: `scripts/strokes.py`. The command `lhb pack --strokes` of language3-agent makes the same files.

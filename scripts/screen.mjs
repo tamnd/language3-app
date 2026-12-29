@@ -74,7 +74,10 @@ async function firstLoad() {
   const code = [...page.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(([, name]) => `/${name}`);
   const size = (path) => files.get(path).data.length;
   const texts = [...files.keys()].filter((path) => path.startsWith("/texts/")).map(size);
-  return ["/index.html", "/main.js", "/screen.css", ...code].reduce((sum, path) => sum + size(path), Math.max(...texts));
+  return ["/index.html", "/main.js", "/screen.css", ...code].reduce(
+    (sum, path) => sum + size(path),
+    Math.max(...texts),
+  );
 }
 const size = await firstLoad();
 if (size > BUDGET) faults.push(`the first load has ${size} bytes, and ${BUDGET} is the most`);
