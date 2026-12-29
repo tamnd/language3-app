@@ -28,6 +28,8 @@ export interface View {
   number: number;
   total: number;
   situation: string;
+  /** The id of the sentence that the question is about. */
+  of: string;
   /** The result of the last attempt. It is not there when the learner asked for the answer with no attempt. */
   result?: Result;
   /** The attempt in pieces, with a mark on each piece that is different. */
@@ -44,7 +46,7 @@ export class Lesson {
   view: View;
   readonly #journal: Journal;
   readonly #now: () => number;
-  readonly #questions: { unit: string; question: Question & { situation?: string } }[];
+  readonly #questions: { unit: string; question: Question & { situation?: string; of?: string } }[];
   #exercise!: Exercise;
   #verdicts: Verdict[] = [];
   #want: Piece[] = [];
@@ -62,11 +64,11 @@ export class Lesson {
     const total = this.#questions.length;
     const question = this.#questions[number - 1]?.question;
     const view = { number, total, first, got: [], want: [] };
-    if (!question) return { ...view, phase: "end", situation: "" };
+    if (!question) return { ...view, phase: "end", situation: "", of: "" };
     this.#exercise = exercise(this.course, question.id);
     this.#verdicts = [];
     this.#start = this.#now();
-    return { ...view, phase: "ask", situation: question.situation ?? "" };
+    return { ...view, phase: "ask", situation: question.situation ?? "", of: question.of ?? "" };
   }
 
   /** Check an attempt. An empty attempt and an attempt after the end of the question change nothing. */

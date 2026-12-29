@@ -52,7 +52,8 @@ export class PackError extends Error {
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const isTextOrNull = (x: unknown): x is string | null => x === null || typeof x === "string";
 
-function parse(bytes: Uint8Array, what: string): Record<string, unknown> {
+/** Read a JSON file that has a schema that this app knows. `what` is its name in an error. */
+export function parse(bytes: Uint8Array, what: string): Record<string, unknown> {
   let found: unknown;
   try {
     found = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));

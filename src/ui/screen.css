@@ -29,6 +29,8 @@ h1 {
   line-height: 1.4;
 }
 .preview,
+.saved,
+.listen p,
 .count {
   margin: 0 0 0.5rem;
   color: var(--soft);

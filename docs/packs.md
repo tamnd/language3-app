@@ -35,7 +35,7 @@ for (const file of index.files) if (file.kind === "audio") await verify(file, aw
 ## Limits
 
 - The hash finds a damaged file. It does not stop a person who can change both the index and the pack on the server, because the index has no signature.
-- The module does not download or store files, and it does not open the ZIP file with the audio.
+- The module `packs` does not download or store files. [offline.md](offline.md) says how the app does it.
 
 ## The test files
 

@@ -1,0 +1,4 @@
+- Added: After the first visit, the app opens with no network. It keeps the course and the audio of the unit on the device, and it says when all files are there.
+- Added: After an answer, a button plays the clip of the sentence when the course has one. The screen says when the voice is from a computer.
+- Added: A new version of the app or of a course never changes a lesson that is open.
+- Changed: The first question comes sooner, because the browser asks for the course together with the code.
