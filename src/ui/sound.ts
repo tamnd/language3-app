@@ -4,9 +4,13 @@ let playing: { audio: HTMLAudioElement; address: string } | undefined;
 
 export function silence(): void {
   if (!playing) return;
-  playing.audio.pause();
-  URL.revokeObjectURL(playing.address);
+  const { audio, address } = playing;
   playing = undefined;
+  audio.pause();
+  // Stop the load too. If not, the browser can look for the sound after its address is gone.
+  audio.removeAttribute("src");
+  audio.load();
+  URL.revokeObjectURL(address);
 }
 
 /** Play a sound one time. The promise ends when the sound starts, and it fails when the device cannot play it. */
