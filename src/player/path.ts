@@ -62,16 +62,35 @@ function textsOf(e: Made): string[] {
   }
 }
 
+/** The new words that the learner meets in these exercises, with all forms of each one. */
+function formsOf(course: PlayedCourse, unit: string, made: readonly Made[]): { id: string; all: string[] }[] {
+  const { language } = prepare(course);
+  const { words } = course.units.find((u) => u.unit === unit) as FullUnit;
+  const news = new Set(made.flatMap((e) => (e.type === "show" ? [e.word.id] : [])));
+  return words
+    .filter(({ id }) => news.has(id))
+    .map(({ id, text, forms }) => ({ id, all: [text, ...(forms ?? [])].map((f) => whole(language, f)) }));
+}
+
+/** The new words of the unit that each exercise uses. The learner must meet them before the exercise. */
+export function wordsOf(course: PlayedCourse, unit: string, made: readonly Made[]): Map<Made, Set<string>> {
+  const { language } = prepare(course);
+  const forms = formsOf(course, unit, made);
+  return new Map(
+    made.map((e) => {
+      const texts = textsOf(e).map((text) => whole(language, text));
+      const inText = forms.filter(({ all }) => all.some((form) => form && texts.some((text) => text.includes(form))));
+      return [e, new Set([...inText.map((w) => w.id), ...(e.type === "match" ? e.items : [])])];
+    }),
+  );
+}
+
 /** Put the exercises of a unit into parts. Each exercise is there one time. */
 export function path(course: PlayedCourse, unit: string, made: readonly Made[]): string[][] {
   const { language } = prepare(course);
-  const { words, sentences } = course.units.find((u) => u.unit === unit) as FullUnit;
+  const { sentences } = course.units.find((u) => u.unit === unit) as FullUnit;
   const news = made.flatMap((e) => (e.type === "show" ? [e] : []));
-  const fresh = words.filter((word) => news.some((e) => e.word.id === word.id));
-  const forms = fresh.map(({ id, text, forms }) => ({
-    id,
-    all: [text, ...(forms ?? [])].map((f) => whole(language, f)),
-  }));
+  const forms = formsOf(course, unit, made);
   // The new words come in the order of the sentences, so that the learner soon has all words of a sentence.
   const texts = sentences.map(({ text }) => whole(language, text));
   const first = new Map(
@@ -81,14 +100,7 @@ export function path(course: PlayedCourse, unit: string, made: readonly Made[]):
     }),
   );
   const shows = news.sort((a, b) => (first.get(a.word.id) as number) - (first.get(b.word.id) as number));
-  /** The new words that each exercise uses. */
-  const needs = new Map(
-    made.map((e) => {
-      const texts = textsOf(e).map((text) => whole(language, text));
-      const inText = forms.filter(({ all }) => all.some((form) => form && texts.some((text) => text.includes(form))));
-      return [e, new Set([...inText.map((w) => w.id), ...(e.type === "match" ? e.items : [])])];
-    }),
-  );
+  const needs = wordsOf(course, unit, made);
   const last = made.filter((e) => STAGE[e.type] > 3).sort((a, b) => STAGE[a.type] - STAGE[b.type]);
   let rest = made.filter((e) => e.type !== "show" && !last.includes(e));
   const all = new Map<Type, number>();

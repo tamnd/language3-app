@@ -84,6 +84,12 @@ test("each skill of an item has its own memory, and the skills open one after th
   const three = [...twice, answer("w", "say", 1)];
   assert.deepEqual(skills(three, 2), [], "writing is only for a learner who wants it");
   assert.deepEqual(skills([...three, setting("write", true)], 2), ["write"]);
+  // A pattern has only exercises to write, so it comes back without the setting, also after one wrong answer.
+  const pattern = fold([answer("p", "write", 0, "again")]);
+  assert.deepEqual(
+    plan(pattern, at(1)).reviews.map((r) => r.skill),
+    ["write"],
+  );
   // The learner reads the item well and does not hear it well.
   const apart = [answer("w", "read", 0, "easy"), answer("w", "hear", 0, "again")];
   const { reviews } = plan(fold(apart), at(1));

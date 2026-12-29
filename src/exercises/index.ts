@@ -11,13 +11,17 @@ import { Source } from "./unit.ts";
 export type { FullCourse } from "./course.ts";
 export * from "./types.ts";
 
-/** Make all exercises of a unit, in the order of `TYPES`. The same course, unit and seed give the same exercises. */
+/**
+ * Make the exercises of a unit, in the order of `TYPES`. The same course, unit and seed give the same exercises. A
+ * lesson has a few of each type. With `all` there is no such limit, so that a review finds one for each item.
+ */
 export function make(
   course: FullCourse,
   unit: string,
   seed: string | number,
+  { all = false } = {},
 ): { exercises: Made[]; missing: NotMade[] } {
-  const source = new Source(course, unit, seed);
+  const source = new Source(course, unit, seed, all);
   const exercises: Made[] = [];
   const missing: NotMade[] = [];
   for (const type of TYPES) {

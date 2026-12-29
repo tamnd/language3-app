@@ -10,7 +10,9 @@ const { exercises, missing } = make(course, "a1-u03", "2026-12-29");
 
 `course` is the output of `lhb join`, the same as for [the answer check](answer-check.md). The third value is the seed. The same course, unit and seed give the same exercises in the same order. Another seed gives other sentences and another order of the options.
 
-The result is all exercises that the unit can give, and not a lesson. [The player](player.md) decides which ones the learner gets, and when.
+A type has at most 3 to 6 exercises in one unit, so that a lesson is not too long. With the option `{ all: true }` as the fourth value there is no such limit. [A review](today.md) uses it, because each item needs an exercise. Then `match` has all new words with their sounds, and `echo` has all short sentences.
+
+The result has no order for a learner. [The player](player.md) decides which exercises the learner gets, and when.
 
 ## The types
 

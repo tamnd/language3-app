@@ -26,8 +26,11 @@ function help(course: PlayedCourse, unit: string): Help {
 }
 
 export function useLetters(): Help {
-  const { course, unit } = useStage().player;
-  return useMemo(() => help(course, unit.unit), [course, unit]);
+  const { player } = useStage();
+  const { course, view } = player;
+  // The exercises of a review come from many units, and each unit has its own readings.
+  const unit = view.kind === "step" ? view.exercise.unit : (player.unit?.unit ?? "");
+  return useMemo(() => help(course, unit), [course, unit]);
 }
 
 /** The row of keys. It is one stop of the Tab key, and the arrows go from key to key. */

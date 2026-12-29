@@ -24,15 +24,18 @@ export class Source {
   readonly language: Language;
   /** The words that this unit teaches. A name has no meaning, so it is not here. */
   readonly fresh: FullWord[];
+  /** True for a review. It needs an exercise for each item, so the limits of a lesson are not there. */
+  readonly all: boolean;
   readonly #seed: string;
   readonly #sentences: Map<string, FullSentence>;
   readonly #words = new Map<string, FullWord[]>();
 
-  constructor(course: FullCourse, id: string, seed: string | number) {
+  constructor(course: FullCourse, id: string, seed: string | number, all = false) {
     const unit = course.units.find((u) => u.unit === id);
     if (!unit) throw new Error(`the course has no unit ${id}`);
     this.course = course;
     this.unit = unit;
+    this.all = all;
     this.language = prepare(course).language;
     this.fresh = unit.words.filter((word) => !word.unit && word.meanings.length);
     this.#seed = `${seed}/${id}`;

@@ -49,6 +49,7 @@ export class Language {
   readonly #marks: Set<string>;
   readonly #endings: string[];
   readonly #kinds = new Map<string, Map<string, Kind>>();
+  readonly #normals = new Map<string, string>();
 
   constructor(rules: Rules) {
     this.rules = rules;
@@ -66,6 +67,16 @@ export class Language {
 
   /** The form of a text in which two equal answers are the same string. It is equal to `Rules.normal` in `lhb`. */
   normal(text: string): string {
+    // The engine compares the texts of a course many times, and this form needs some work.
+    let normal = this.#normals.get(text);
+    if (normal === undefined) {
+      normal = this.#normalize(text);
+      this.#normals.set(text, normal);
+    }
+    return normal;
+  }
+
+  #normalize(text: string): string {
     const keep = this.rules.joined_by ?? "";
     const plain = this.fold(text).replace(EACH_PUNCTUATION, (c) => (keep.includes(c) ? c : this.gap));
     const words = sameLetters(plain, this.rules.same).split(SPACE).filter(Boolean);

@@ -20,6 +20,8 @@ The engine saves the progress of a learner as a log of events on the device. The
 
 The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
 
+The engine makes the plan of a day: how many minutes of review, how many minutes of a lesson, and which unit is next. It finds exercises for the reviews that use only words that the learner has met. The app has no screen for this plan yet. [docs/today.md](docs/today.md) describes it.
+
 The lesson player leads a learner through one unit from start to end, with a finger or with a keyboard. After a mistake it gives a hint first and the answer second. It shows a preview course that no reader has read, no learner has used it, and we did not test it with a real screen reader. [docs/player.md](docs/player.md) describes it, and [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 
 A field for writing by hand checks the order and the direction of the strokes of a character. Its code and its strokes load only for a course that has strokes. The lesson player offers it at the end of each part. [docs/writing.md](docs/writing.md) describes it.
