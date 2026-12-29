@@ -1,0 +1,1 @@
+- Added: The module `packs` reads the index of a course and refuses a file with a wrong size or a wrong hash.

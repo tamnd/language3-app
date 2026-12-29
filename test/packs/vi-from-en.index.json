@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "pair": "vi-from-en",
+ "preview": true,
+ "files": [
+  {
+   "name": "vi-from-en.c0e055c14e54cb27.json",
+   "kind": "course",
+   "licence": null,
+   "size": 3159,
+   "sha256": "c0e055c14e54cb2717ccd46841a4858b65169812319419389feb94b7746cb604"
+  },
+  {
+   "name": "vi-a1-u03.476e8836b40cce6b.zip",
+   "kind": "audio",
+   "unit": "a1-u03",
+   "licence": "CC0-1.0",
+   "size": 1440,
+   "sha256": "476e8836b40cce6b7adfb74ec12ef8879ffa57c8f822874a31ae931fdc3989c3"
+  }
+ ]
+}
