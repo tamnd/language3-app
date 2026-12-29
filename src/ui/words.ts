@@ -46,6 +46,17 @@ export const NAMES = [
   "unitNew",
   "unitBegun",
   "unitDone",
+  // the screen Words
+  "search",
+  "noWords",
+  "found",
+  "notFound",
+  "moreWords",
+  "level-new",
+  "level-met",
+  "level-practised",
+  "level-known",
+  "level-solid",
   // the frame of an exercise
   "exercise",
   "place",

@@ -16,6 +16,7 @@
     "./player": "./src/player/index.ts",
     "./progress": "./src/progress/index.ts",
     "./review": "./src/review/index.ts",
+    "./words": "./src/words/index.ts",
     "./writing": "./src/writing/index.ts"
   },
   "scripts": {

@@ -106,6 +106,13 @@ try {
   await cut(true);
   page = await open();
   await saved(page);
+  await page.getByRole("link", { name: words.words, exact: true }).press("Enter");
+  await page.getByRole("status").getByText(words.noWords, { exact: true }).waitFor();
+  await page.getByRole("searchbox", { name: words.search, exact: true }).fill("cam on");
+  await page.locator(".words .new").getByText("cảm ơn", { exact: true }).first().waitFor();
+  expect("with no network, a search with no marks finds a word", true);
+  await page.goBack();
+  await page.locator("[data-exercise]").waitFor();
   let played;
   const seen = async (page, name) => {
     if (played || !name.endsWith("done") || !(await page.locator(".listen button").count())) return;

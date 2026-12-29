@@ -5,7 +5,7 @@ import type { EndView, Need, Player, RestView, View, WaitView } from "../player/
 import { ByHand } from "./hand.tsx";
 import type { Loaded } from "./load.ts";
 import { silence } from "./sound.ts";
-import { StageContext, useStage } from "./stage.ts";
+import { StageContext, TextsContext, useStage } from "./stage.ts";
 import { Step } from "./step.tsx";
 import { Own } from "./text.tsx";
 import { type Name, t, WAYS } from "./words.ts";
@@ -60,13 +60,15 @@ export function Lesson({ player, clips, writing, keep }: LessonProps) {
 
   return (
     <StageContext.Provider value={{ player, clips, act }}>
-      <div ref={box}>
-        {view.kind === "step" && <Step key={view.key} view={view} />}
-        {view.kind === "rest" && <Rest view={view} writing={writing} />}
-        {view.kind === "wait" && <Wait view={view} />}
-        {view.kind === "end" && <End view={view} writing={writing} />}
-        {(view.kind === "step" || view.kind === "rest") && <Waits cannot={view.cannot} />}
-      </div>
+      <TextsContext.Provider value={{ course: player.course, clips, shows: (name) => player.shows(name) }}>
+        <div ref={box}>
+          {view.kind === "step" && <Step key={view.key} view={view} />}
+          {view.kind === "rest" && <Rest view={view} writing={writing} />}
+          {view.kind === "wait" && <Wait view={view} />}
+          {view.kind === "end" && <End view={view} writing={writing} />}
+          {(view.kind === "step" || view.kind === "rest") && <Waits cannot={view.cannot} />}
+        </div>
+      </TextsContext.Provider>
     </StageContext.Provider>
   );
 }

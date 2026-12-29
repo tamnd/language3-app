@@ -2,7 +2,7 @@
 
 The app of Language 3.0 and its engine: one TypeScript library that checks answers, makes exercises and plans reviews, on the device and with no server.
 
-Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese, Japanese, Esperanto and Latin, for people who speak English, Vietnamese or Chinese.
+Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese, Japanese, Esperanto, Latin and Sindarin, for people who speak English, Vietnamese or Chinese.
 
 ## State
 
@@ -21,6 +21,8 @@ The engine saves the progress of a learner as a log of events on the device. The
 The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
 
 The engine makes the plan of a day: how many minutes of review, how many minutes of a lesson, and which unit is next. It finds exercises for the reviews that use only words that the learner has met. The screen Today shows this plan, and the screen Path has all units. [docs/today.md](docs/today.md) describes it.
+
+The screen Words shows each word that the learner met, with its state, a sentence and its sound. Its search finds a word by its text, its reading or its meaning, with marks and with no marks. [docs/words.md](docs/words.md) describes it.
 
 The lesson player leads a learner through one unit from start to end, with a finger or with a keyboard. After a mistake it gives a hint first and the answer second. It shows a preview course that no reader has read, no learner has used it, and we did not test it with a real screen reader. [docs/player.md](docs/player.md) describes it, and [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 

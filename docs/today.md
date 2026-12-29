@@ -8,6 +8,7 @@ The app opens with the screen Today. It shows the plan of the day in minutes, an
 | --- | --- | --- |
 | `#today` | Today | Starts the review or the lesson of the day, sees the last seven days, and sets the minutes for each day |
 | `#path` | Path | Sees all units of the course with their states, and opens one |
+| `#words` | Words | Sees [the words](words.md) that the learner met, and searches in all words of the course |
 | `#review` | A review | Does the exercises that the plan chose |
 | `#lesson/a1-u03` | A unit | Goes through the unit with [the lesson player](player.md) |
 

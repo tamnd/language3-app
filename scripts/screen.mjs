@@ -9,7 +9,8 @@ import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { make } from "../src/exercises/index.ts";
-import { writeLog } from "../src/progress/index.ts";
+import { fold, writeLog } from "../src/progress/index.ts";
+import { WordList } from "../src/words/index.ts";
 import { courseOf, finger, keyboard, logOf, serve, walk, writeByHand, writePacks } from "./browser.mjs";
 
 const PHONE = { width: 320, height: 640 };
@@ -100,7 +101,42 @@ const { origin, server } = await serve(app);
 const microphone = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];
 const browser = await chromium.launch({ channel: "chrome", args: microphone });
 
-/** What the learner does after a whole unit: the review, the list of the units, other minutes, and another device. */
+/** The words that the learner met, and the search with marks, with no marks, and for a word that is not there. */
+async function wordList(page, { course, words, seen, must, hands }) {
+  const list = new WordList(course);
+  const met = list.met(fold(await logOf(page)));
+  const shown = page.locator(".words .big .new");
+  const texts = met.map(({ word }) => word.text);
+  must(texts.length > 0, "the learner met no word");
+  await page.waitForFunction((text) => document.querySelector(".words .big .new")?.textContent === text, texts[0]);
+  must(
+    (await shown.allTextContents()).join() === texts.slice(0, 50).join(),
+    "Words does not show the words of the log",
+  );
+  must(!(await page.locator(".words").textContent()).includes(words["level-new"]), "a word that is new is in the list");
+  await seen(page, "words at the end");
+  await hands.press(page, page.locator(".words .listen button").first());
+  const field = page.getByRole("searchbox", { name: words.search, exact: true });
+  const find = async (query, text) => {
+    await field.fill(query);
+    await shown.getByText(text, { exact: true }).first().waitFor();
+    const found = list.find(query).map(({ word }) => word.text);
+    must((await shown.allTextContents()).join() === found.slice(0, 50).join(), `the search for ${query} is different`);
+  };
+  const noMarks = (text) => text.normalize("NFD").replace(/\p{M}/gu, "");
+  const latin = ({ word }) => Object.values(word.readings ?? {}).at(-1) ?? word.text;
+  const marked = met.find((entry) => noMarks(latin(entry)) !== latin(entry).normalize("NFD"));
+  must(marked, "no word has a mark");
+  await find(marked.word.text, marked.word.text);
+  await find(noMarks(latin(marked)), marked.word.text);
+  await find(marked.word.meanings[0], marked.word.text);
+  await seen(page, "words of a search");
+  await field.fill("qqqq");
+  await page.getByRole("status").getByText(words.notFound, { exact: true }).waitFor();
+  await seen(page, "words with no result");
+}
+
+/** What the learner does after a whole unit: the review, the lists of the units and the words, other minutes, and another device. */
 async function day(page, { pair, hands, seen, name, laptop }) {
   const { course, words } = await courseOf(app, pair);
   const must = (right, what) => {
@@ -126,6 +162,11 @@ async function day(page, { pair, hands, seen, name, laptop }) {
   must((await page.locator(".path li").count()) === course.units.length, "Path does not show each unit");
   must((await page.locator(".path li").last().textContent()).includes(words.unitDone), "the unit is not done");
   await seen(page, "path at the end");
+  await page.goBack();
+  await title("today");
+  await hands.press(page, link("words"));
+  await title("words");
+  await wordList(page, { course, words, seen, must, hands });
   await page.goBack();
   await title("today");
   const minutes = page.getByRole("combobox", { name: words.minutesEach });

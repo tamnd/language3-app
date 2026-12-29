@@ -298,7 +298,8 @@ h1.note {
   font-weight: 400;
 }
 .plan,
-.path {
+.path,
+.words {
   margin: 0 0 1rem;
   padding: 0;
   list-style: none;
@@ -317,6 +318,15 @@ h1.note {
 }
 .path li {
   margin: 0 0 1.25rem;
+}
+.words li {
+  margin: 0 0 2rem;
+}
+.words p {
+  margin: 0 0 0.25rem;
+}
+.words .listen {
+  margin-top: 0.5rem;
 }
 .path a {
   display: flex;
