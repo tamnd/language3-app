@@ -1,6 +1,6 @@
 # Use with no network
 
-After the first visit, the app opens with no network. The learner can do the unit, hear the clips, and the log saves each answer. When all files are on the device, the screen says "This unit is on this device."
+After the first visit, the app opens with no network. The learner can do each unit, hear the clips, and the log saves each answer. When all files are on the device, the screen says "This course is on this device."
 
 ## What the device keeps
 
@@ -35,7 +35,7 @@ So a lesson that is open always has the files that it started with. Each file of
 
 `npm run offline` does these steps in Chrome:
 
-1. It opens the app and waits until the unit is on the device.
+1. It opens the app and waits until the course is on the device.
 2. It cuts the network, opens the app again, does a whole unit and plays a clip to its end.
 3. It puts a new version of the app and of the course on the server while a lesson is open, and it checks that the lesson goes on.
 4. It closes all pages, cuts the network, and checks that the new version opens and that the old files are gone.

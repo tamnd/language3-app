@@ -21,7 +21,7 @@ await player.next();
 | `step` | One exercise | `write`, `build`, `pick`, `join` or `speak`, and then `next` |
 | `rest` | The end of a part | `next`, or the learner closes the page |
 | `wait` | Some exercises wait, because the learner could not listen or speak | `resume` or `finish` |
-| `end` | The report of the unit | `restart` |
+| `end` | The report of the unit or of the review | `restart`, or the link to [Today](today.md) |
 
 ## Writing by hand
 

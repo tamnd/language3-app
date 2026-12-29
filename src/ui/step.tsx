@@ -25,7 +25,7 @@ export function Step({ view }: { view: StepView }) {
   return (
     <div data-exercise={e.id} data-type={e.type}>
       <p class="count" id="count">
-        {t("place", { part, parts, number, total })}
+        {parts > 1 ? t("place", { part, parts, number, total }) : t("exercise", { number, total })}
       </p>
       <progress aria-labelledby="count" max={view.total} value={view.number - 1 + Number(done)} />
       <h1 id="task" tabIndex={-1}>

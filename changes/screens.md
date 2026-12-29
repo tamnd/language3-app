@@ -1,0 +1,4 @@
+- Added: The screen Today shows the plan of the day in minutes. It starts the review or the lesson, shows the last seven days, and lets the learner set the minutes for each day.
+- Added: The screen Path shows all units of the course and their states. The learner can open each unit at any time.
+- Added: The learner can do the review of the day.
+- Changed: The address `?unit=` is gone. A unit has the address `#lesson/a1-u03`.

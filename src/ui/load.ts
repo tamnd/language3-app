@@ -2,7 +2,7 @@ import { CacheShelf } from "../packs/cache.ts";
 import { type Clip, readClips } from "../packs/clips.ts";
 import { PackError, type PackIndex } from "../packs/index.ts";
 import { clean, type Get, isKept, keep, readPair } from "../packs/keep.ts";
-import { type Keeper, type PlayedCourse, Player, readPlace } from "../player/index.ts";
+import type { Keeper, PlayedCourse } from "../player/index.ts";
 import { IndexedDbStore, Journal } from "../progress/index.ts";
 import { type CharacterWriting, openWriting } from "../writing/index.ts";
 import { use } from "./words.ts";
@@ -36,8 +36,12 @@ async function enter(): Promise<void> {
 }
 
 export interface Loaded {
-  player: Player;
+  course: PlayedCourse;
+  journal: Journal;
+  /** The course has parts that no reader has read. */
   preview: boolean;
+  /** The place in a unit, on this device. */
+  keeperOf(unit: string): Keeper;
   /** The clips of the course. Call it after the first draw, because it can download much. */
   sounds(): Promise<ReadonlyMap<string, Clip>>;
   /**
@@ -81,13 +85,9 @@ function keeperOf(pair: string, unit: string): Keeper {
   };
 }
 
-/**
- * Load a course and open the log of this device. The address can name another pair and a unit, as
- * `?pair=aa-from-bb&unit=a1-u01`. With no unit, it is the first one that the learner did not end.
- */
+/** Load a course and open the log of this device. The address can name another pair, as `?pair=aa-from-bb`. */
 export async function load(usual: string, search: string): Promise<Loaded> {
-  const query = new URLSearchParams(search);
-  const asked = query.get("pair") ?? "";
+  const asked = new URLSearchParams(search).get("pair") ?? "";
   const pair = /^[a-z]+(-[a-z]+)*$/.test(asked) ? asked : usual;
   const read = async () => {
     await enter();
@@ -100,12 +100,11 @@ export async function load(usual: string, search: string): Promise<Loaded> {
   const [{ index, pack }, journal] = await Promise.all([read(), Journal.open(new IndexedDbStore()), speak(pair)]);
   const course = pack.course as PlayedCourse;
   const units = course.units.map((u) => u.unit);
-  const open = (unit: string) => readPlace(keeperOf(pair, unit).get())?.stage !== "end";
-  const unit = units.find((u) => u === query.get("unit")) ?? units.find(open) ?? (units.at(-1) as string);
-  document.title = `${course.name} | Language 3.0`;
   return {
-    player: new Player({ course, unit, journal, keeper: keeperOf(pair, unit) }),
+    course,
+    journal,
     preview: pack.preview,
+    keeperOf: (unit) => keeperOf(pair, unit),
     sounds: () => sounds(index, units),
     writing: index.files.some((f) => f.kind === "strokes") ? () => openWriting(index, from("default")) : undefined,
     save: () => save(pair, units),

@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { TYPES } from "../src/exercises/index.ts";
-import { courseOf, finger, keyboard, serve, walk, writeByHand, writePacks } from "./browser.mjs";
+import { courseOf, finger, keyboard, logOf, serve, walk, writeByHand, writePacks } from "./browser.mjs";
 
 const PHONE = { width: 320, height: 640 };
 /** The most bytes of the first load with gzip, without the course. */
@@ -38,7 +38,8 @@ async function look(page) {
       ...boxes("body *")
         .filter(([, b]) => b.right > document.documentElement.clientWidth + 1)
         .map((x) => show("too wide", x)),
-      ...boxes("button, input")
+      // A link inside a sentence can be small, because the lines of the text have their own height.
+      ...boxes("button, input, select, a:not(p a)")
         .filter(([, b]) => b.width && (b.height < 44 || b.width < 44))
         .map((x) => show("smaller than 44 pixels", x)),
     ];
@@ -46,11 +47,14 @@ async function look(page) {
   return [...faults, ...wrong];
 }
 
-/** The first run goes to the end with keys only, and the second with taps only. The last one looks at other texts. */
+/**
+ * The first run goes to the end with keys only, and the second with taps only. The last one looks at other texts, and it
+ * opens the second unit of a course before the first one is done.
+ */
 const RUNS = [
   { pair: "vi-from-zh", hands: keyboard, off: "speak" },
   { pair: "zh-from-en", hands: finger, off: "listen", strokes: true },
-  { pair: "en-from-vi", hands: finger, stop: "rest" },
+  { pair: "en-from-vi", hands: finger, stop: "rest", from: "path" },
 ];
 
 const { values } = parseArgs({ options: { shots: { type: "string" } } });
@@ -61,8 +65,16 @@ const faults = [];
 // The courses of the tests have no audio, so each clip is silent here. The app is the same.
 const folder = await mkdtemp(join(tmpdir(), "language3-screen-"));
 const [packs, app] = [join(folder, "packs"), join(folder, "app")];
-for (const { pair } of RUNS) {
-  await writePacks(JSON.parse(await readFile(join(root, `test/courses/${pair}.json`), "utf8")), packs);
+for (const { pair, from } of RUNS) {
+  const course = JSON.parse(await readFile(join(root, `test/courses/${pair}.json`), "utf8"));
+  // The second unit is a copy, and its words and sentences have other ids.
+  const [unit] = course.units;
+  if (from === "path") {
+    const ids = [...unit.words, ...unit.sentences].map((x) => x.id);
+    const text = JSON.stringify(unit).replace(/"([^"]+)"/g, (all, id) => (ids.includes(id) ? `"${id}-2"` : all));
+    course.units.push({ ...JSON.parse(text), unit: "a1-u04" });
+  }
+  await writePacks(course, packs);
 }
 execFileSync("node", [join(root, "scripts/build.mjs"), "--packs", packs, "--out", app]);
 
@@ -86,7 +98,45 @@ const { origin, server } = await serve(app);
 const microphone = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];
 const browser = await chromium.launch({ channel: "chrome", args: microphone });
 
-async function run({ pair, hands, off, stop, strokes = false }) {
+/** What the learner does after a whole unit: the review, the list of the units, and other minutes for each day. */
+async function day(page, { pair, hands, seen, name }) {
+  const { course, words } = await courseOf(app, pair);
+  const must = (right, what) => {
+    if (!right) throw new Error(what);
+  };
+  const link = (name) => page.getByRole("link", { name: words[name], exact: true });
+  const title = async (name) => {
+    const h1 = page.locator("h1").getByText(words[name], { exact: true });
+    await h1.waitFor();
+    must(await h1.evaluate((e) => e === document.activeElement), `the heading of ${name} does not have the focus`);
+  };
+  await hands.press(page, link("toToday"));
+  await title("today");
+  must((await page.locator("a.main").getAttribute("href")) === "#review", "after the unit there is no review");
+  const review = await walk(page, { course, words }, { hands, seen, from: "review" });
+  console.log(`${name}: a review with ${review.exercises} exercises and ${review.events} events`);
+  await hands.press(page, link("toToday"));
+  await title("today");
+  must((await page.locator(".week li").last().textContent()).includes(words.practised), "the week does not show today");
+  await seen(page, "today at the end");
+  await hands.press(page, link("path"));
+  await title("path");
+  must((await page.locator(".path li").count()) === course.units.length, "Path does not show each unit");
+  must((await page.locator(".path li").last().textContent()).includes(words.unitDone), "the unit is not done");
+  await seen(page, "path at the end");
+  await page.goBack();
+  await title("today");
+  const minutes = page.getByRole("combobox", { name: words.minutesEach });
+  await minutes.selectOption("30");
+  await page.waitForFunction(() => /30/.test(document.querySelector("#app").textContent));
+  await page.getByText(words.saved).waitFor();
+  while (!(await logOf(page)).some((e) => e.kind === "setting")) await page.waitForTimeout(50);
+  await page.reload();
+  await minutes.waitFor();
+  must((await minutes.inputValue()) === "30", "the minutes of each day are not kept");
+}
+
+async function run({ pair, hands, off, stop, from, strokes = false }) {
   const touch = hands === finger;
   const name = `${pair}, ${touch ? "finger" : "keyboard"}`;
   const context = await browser.newContext({ viewport: PHONE, reducedMotion: "reduce", hasTouch: touch });
@@ -137,12 +187,14 @@ async function run({ pair, hands, off, stop, strokes = false }) {
       seen,
       off,
       stop,
+      from,
       leave: stop ? undefined : leave,
     });
     console.log(`${name}: ${done.exercises} exercises of ${done.types.length} types, ${done.events} events`);
     if (strokes) console.log(`${name}: ${characters} characters to write by hand`);
     const more = asked.filter((url) => /\/(field-|[a-z]+-strokes\.)/.test(url));
     if (!strokes && more.length) faults.push(`${name}: a course with no strokes loads ${more[0]}`);
+    if (!stop) await day(done.page, { pair, hands, seen, name });
     await context.close();
     return { types: done.types, states: states.size };
   } catch (error) {

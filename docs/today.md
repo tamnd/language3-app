@@ -1,5 +1,26 @@
 # The day of a learner
 
+The app opens with the screen Today. It shows the plan of the day in minutes, and one button to start.
+
+## The screens
+
+| Address | Screen | What the learner does there |
+| --- | --- | --- |
+| `#today` | Today | Starts the review or the lesson of the day, sees the last seven days, and sets the minutes for each day |
+| `#path` | Path | Sees all units of the course with their states, and opens one |
+| `#review` | A review | Does the exercises that the plan chose |
+| `#lesson/a1-u03` | A unit | Goes through the unit with [the lesson player](player.md) |
+
+- The address says which screen is open, so the button "back" of the browser works. An address that the course does not have opens Today.
+- The learner can open each unit on Path at all times. No unit is locked.
+- Today shows the minutes of the review and of the lesson. It never says how many reviews wait.
+- The setting for the minutes is an event of the log, so it goes with the progress. The learner can choose from 5 to 60 minutes.
+- After a review the learner goes back to Today, and Today makes the plan again.
+- The app keeps no place for a review. A learner who closes the page gets a new review from the log, and the answers so far count.
+- When a new screen opens, the page goes to its top and the focus goes to its heading.
+
+## The function `today`
+
 The function `today` says what a learner does today, in minutes, and what comes next. It reads the course, the [log of progress](progress.md), the places in the units and the time. It knows no screen.
 
 ```ts
@@ -23,7 +44,7 @@ const review = new Player({ course, unit: day.exercises, journal, keeper });
 | `units` | `new`, `begun` or `done` for each unit |
 | `exercises` | The exercises of the next review |
 
-## The rules
+## The rules of the plan
 
 - The review comes first, and then the lesson. [reviews.md](reviews.md) says how the engine chooses the reviews.
 - A learner who closed the page in a lesson today goes on with this lesson. The reviews come after it.
@@ -52,8 +73,11 @@ The player writes the events of a review with `part: "review"` and the name of t
 
 For a course with 100 units and a log with 16,300 events, one call of `today` needs 0.4 to 0.5 seconds of processor time on a small Linux server. That server did much other work at the same time, and we did not measure a phone.
 
+`npm run screen` goes through the screens in Chrome. After a whole unit, it opens the review of the day and does it. It compares the log with the answers, and it looks at the state of the unit on Path. It also changes the minutes and loads the page again. One run opens the second unit of a course from Path before the first unit is done.
+
 ## Limits
 
+- No native reader has read the Vietnamese and Chinese texts of these screens.
 - The learner in the tests is a program that knows all answers. So the tests say nothing about how well people learn.
 - The test courses have one unit. The tests with more units use copies of it with other ids.
 - A word can come back only with the sentences of its own unit.

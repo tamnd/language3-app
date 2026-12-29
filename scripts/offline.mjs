@@ -56,7 +56,7 @@ async function open() {
   // With no network, Chrome writes a message for the index that the app asks for in each visit.
   page.on("console", (m) => m.type() === "error" && network && faults.push(m.text()));
   page.on("console", (m) => warnings.push(`${m.type()}: ${m.text()}`));
-  await page.goto(`${origin}/?pair=${PAIR}`);
+  await page.goto(`${origin}/?pair=${PAIR}#lesson/${course.units.at(-1).unit}`);
   await page.locator("h1").waitFor();
   return page;
 }

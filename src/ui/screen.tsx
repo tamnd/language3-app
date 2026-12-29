@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Trains } from "../exercises/index.ts";
 import { type Clip, clipOf } from "../packs/clips.ts";
-import type { EndView, Need, RestView, View, WaitView } from "../player/index.ts";
+import type { EndView, Need, Player, RestView, View, WaitView } from "../player/index.ts";
 import { ByHand } from "./hand.tsx";
 import type { Loaded } from "./load.ts";
 import { silence } from "./sound.ts";
@@ -16,15 +16,21 @@ const placeOf = (view: View) =>
     ? `${view.key} ${view.phase} ${view.wrong.length}`
     : `${view.kind} ${"part" in view && view.part}`;
 
-export function Screen({ player, preview, sounds, writing, save }: Loaded) {
+interface LessonProps {
+  player: Player;
+  clips: ReadonlyMap<string, Clip> | undefined;
+  writing: Loaded["writing"];
+  /** Wait until the log is saved, and say it when this fails. */
+  keep: (saved: Promise<unknown>) => void;
+}
+
+/** One unit or one review. */
+export function Lesson({ player, clips, writing, keep }: LessonProps) {
   const [view, setView] = useState(player.view);
-  const [failed, setFailed] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [clips, setClips] = useState<ReadonlyMap<string, Clip>>();
   const box = useRef<HTMLDivElement>(null);
 
-  const act = (done: Promise<void> | void) => {
-    done?.catch(() => setFailed(true));
+  const act = (saved: Promise<void> | void) => {
+    if (saved) keep(saved);
     if (player.view !== view) silence();
     setView(player.view);
   };
@@ -44,28 +50,22 @@ export function Screen({ player, preview, sounds, writing, save }: Loaded) {
     target?.focus();
   }, [view]);
 
+  // A lesson can open before the app knows its clips.
+  const known = useRef(!!clips);
   useEffect(() => {
-    const start = async () => {
-      const found = await sounds();
-      setClips(found);
-      act(player.hear((clip) => clipOf(found, clip.of, clip.text) !== undefined));
-      setSaved(await save());
-    };
-    start();
-    return silence;
-  }, []);
+    if (known.current || !clips) return;
+    known.current = true;
+    act(player.hear((clip) => clipOf(clips, clip.of, clip.text) !== undefined));
+  }, [clips]);
 
   return (
     <StageContext.Provider value={{ player, clips, act }}>
       <div ref={box}>
-        {preview && <p class="preview">{t("preview")}</p>}
         {view.kind === "step" && <Step key={view.key} view={view} />}
         {view.kind === "rest" && <Rest view={view} writing={writing} />}
         {view.kind === "wait" && <Wait view={view} />}
         {view.kind === "end" && <End view={view} writing={writing} />}
         {(view.kind === "step" || view.kind === "rest") && <Waits cannot={view.cannot} />}
-        <p role="alert">{failed && t("notSaved")}</p>
-        {saved && <p class="saved">{t("saved")}</p>}
       </div>
     </StageContext.Provider>
   );
@@ -152,7 +152,7 @@ function End({ view, writing }: { view: EndView; writing: Loaded["writing"] }) {
   };
   return (
     <>
-      <Head>{t("end")}</Head>
+      <Head>{t(player.unit ? "end" : "reviewEnd")}</Head>
       {view.goal && (
         <p>
           {t("goal")} <Own>{view.goal}</Own>
@@ -168,9 +168,14 @@ function End({ view, writing }: { view: EndView; writing: Loaded["writing"] }) {
         ))}
       </dl>
       {view.silent > 0 && <p class="note">{t("silent", { count: view.silent })}</p>}
-      <button type="button" class="main" onClick={() => act(player.restart())}>
-        {t("restart")}
-      </button>
+      <a class="main" href="#today">
+        {t("toToday")}
+      </a>
+      {player.unit && (
+        <button type="button" onClick={() => act(player.restart())}>
+          {t("restart")}
+        </button>
+      )}
       <ByHand writing={writing} />
     </>
   );
