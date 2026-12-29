@@ -56,6 +56,22 @@ async function open() {
   await page.getByRole("textbox").waitFor();
   return page;
 }
+/** Wait until Chrome says that the version that waits is active. The watching page is not a page of the app. */
+const watcher = await context.newCDPSession(await context.newPage());
+await watcher.send("ServiceWorker.enable");
+const newWorker = () =>
+  new Promise((done, fail) => {
+    const timer = setTimeout(() => fail(new Error("the new version does not start in 60 seconds")), 60_000);
+    watcher.on("ServiceWorker.workerVersionUpdated", ({ versions }) => {
+      if (!versions.some((v) => v.status === "activated" && v.versionId !== oldVersion)) return;
+      clearTimeout(timer);
+      done();
+    });
+  });
+let oldVersion;
+watcher.on("ServiceWorker.workerVersionUpdated", ({ versions }) => {
+  oldVersion ??= versions.find((v) => v.status === "activated")?.versionId;
+});
 const saved = (page) => page.getByText(SAVED).waitFor();
 const situation = (page) => page.locator("#situation").textContent();
 const width = (page) => page.evaluate(() => getComputedStyle(document.querySelector("main")).maxWidth);
@@ -119,16 +135,13 @@ try {
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: "Next" }).waitFor();
   expect("the lesson that was open during the update goes on", true);
+  const started = newWorker();
   await page.close();
+  // Chrome starts the new version when the old one has no page and no work. This can take some seconds.
+  await started;
 
   await cut(true);
   page = await open();
-  // Chrome needs a moment to see that the last page is closed. A visit in this moment gets the whole old app.
-  for (let visit = 1; visit < 20 && (await width(page)) === "576px"; visit++) {
-    await page.close();
-    await new Promise((later) => setTimeout(later, 500));
-    page = await open();
-  }
   expect("the next visit has the new app, also with no network", (await width(page)) === "592px");
   expect("the next visit has the new course", (await situation(page)) === TITLE);
   await saved(page);
