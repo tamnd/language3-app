@@ -28,9 +28,17 @@ h1 {
   font-size: 1.25rem;
   line-height: 1.4;
 }
+h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.125rem;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
 .preview,
 .saved,
-.listen p,
+.note,
 .count {
   margin: 0 0 0.5rem;
   color: var(--soft);
@@ -73,6 +81,150 @@ button.main {
 :focus-visible {
   outline: 3px solid var(--main);
   outline-offset: 2px;
+}
+button.small {
+  padding: 0.5rem 0.75rem;
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 1rem;
+}
+[aria-disabled="true"] {
+  opacity: 1;
+  border-style: dashed;
+}
+button.main[aria-disabled="true"] {
+  background: var(--box);
+  color: var(--soft);
+}
+[aria-pressed="true"] {
+  outline: 3px solid var(--main);
+}
+.big {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.new {
+  overflow-wrap: anywhere;
+}
+.reading {
+  display: block;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.label,
+.who {
+  margin-bottom: 0;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.given,
+.sentence,
+.word {
+  margin: 0 0 1rem;
+}
+.given p,
+.sentence p,
+.word p {
+  margin: 0 0 0.5rem;
+}
+.given .label {
+  display: block;
+}
+.options button {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+.right {
+  border-width: 3px;
+}
+.wrong {
+  color: var(--text);
+  text-decoration: line-through;
+}
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.match button {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.badge {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: var(--main);
+  color: var(--on-main);
+  font-size: 1rem;
+}
+.pairs,
+.story {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.pairs li,
+.story li {
+  margin: 0 0 0.75rem;
+}
+.pairs .reading {
+  display: inline;
+  margin-inline-start: 0.5rem;
+}
+.built {
+  min-height: 3.75rem;
+  margin: 0 0 0.75rem;
+  border-bottom: 2px solid var(--line);
+}
+.built button,
+.bank button,
+.letters button {
+  min-width: 3rem;
+  padding: 0.5rem 0.75rem;
+}
+.used {
+  visibility: hidden;
+}
+.letters {
+  margin: 0 0 0.75rem;
+}
+.letters button {
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0.25rem 0.5rem;
+  border-color: var(--line);
+  color: var(--text);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1rem 0;
+}
+.ways {
+  margin-top: 1rem;
+}
+dl div {
+  margin: 0 0 0.5rem;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .result:not(:empty) {
   margin: 0 0 1rem;

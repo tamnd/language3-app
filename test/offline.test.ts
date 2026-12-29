@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clipOf, readClips } from "../src/packs/clips.ts";
+import { type Clip, clipOf, readClips } from "../src/packs/clips.ts";
 import { type PackFile, readIndex } from "../src/packs/index.ts";
 import { clean, type Get, isKept, keep, readPair, type Shelf } from "../src/packs/keep.ts";
 
@@ -149,6 +149,22 @@ test("the clips of a pack have their text and their sound", async () => {
   assert.equal(clip?.type, "audio/wav");
   assert.equal(new TextDecoder().decode(clip?.data.subarray(0, 4)), "RIFF");
   assert.equal(clipOf(clips, "vi-a1-u03-s02"), undefined);
+});
+
+test("a sound has one clip for each of its examples", () => {
+  const clip = (item: string, text: string, voice = "s-f1") => {
+    const id = `${item}-${voice}`;
+    return [
+      id,
+      { id, text, voice, lang: "vi", kind: "synthetic", licence: "CC0-1.0", type: "", data: new Uint8Array() },
+    ];
+  };
+  const list = [clip("vi.s.a-e1", "ba"), clip("vi.s.a-e2", "b\u00e0"), clip("vi.s.ab-e1", "ca"), clip("vi.w.ba", "ba")];
+  const clips = new Map(list as [string, Clip][]);
+  assert.equal(clipOf(clips, "vi.s.a", "b\u00e0")?.id, "vi.s.a-e2-s-f1");
+  assert.equal(clipOf(clips, "vi.s.a", "ca"), undefined);
+  assert.equal(clipOf(clips, "vi.w.ba", "ba")?.id, "vi.w.ba-s-f1");
+  assert.equal(clipOf(clips, "vi.w.ba", "another text"), undefined);
 });
 
 /** The entry of the index for a pack with audio that has other bytes. */

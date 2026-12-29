@@ -1,7 +1,6 @@
 import { render } from "preact";
 import { load } from "./load.ts";
 import { Screen } from "./screen.tsx";
-import { words } from "./words.ts";
 
 const app = document.getElementById("app") as HTMLElement;
 try {
@@ -11,5 +10,6 @@ try {
 } catch (error) {
   console.error(error);
   app.replaceChildren();
-  render(<p role="alert">{words.noCourse}</p>, app);
+  // The words of the screen can be a part of what did not load, so this text is in the page.
+  render(<p role="alert">{app.dataset.fault}</p>, app);
 }

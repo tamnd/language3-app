@@ -26,18 +26,23 @@ const styles = [resolve(root, "src/ui/screen.css"), ...(values.css ? [values.css
 const css = await Promise.all(styles.map((file) => readFile(file, "utf8")));
 await writeFile(`${out}/screen.css`, css.join(""));
 await cp(resolve(values.packs), `${out}/packs`, { recursive: true });
+await cp(resolve(root, "src/ui/texts"), `${out}/texts`, { recursive: true });
 
-// The browser can ask for the index and the course of the usual pair at the same time as the code.
+// The browser can ask for the course of the usual pair and for its words at the same time as the code.
 const page = await readFile(resolve(root, "src/ui/index.html"), "utf8");
 const pair = page.match(/data-pair="([a-z-]+)"/)[1];
 const early = (await readdir(`${out}/packs`)).filter((f) => f.startsWith(`${pair}.`) && f.endsWith(".json"));
-const links = early.map((f) => `    <link rel="preload" href="packs/${f}" as="fetch" crossorigin>\n`).join("");
+const words = `texts/${pair.split("-from-")[1]}.json`;
+const links = [words, ...early.map((f) => `packs/${f}`)]
+  .map((f) => `    <link rel="preload" href="${f}" as="fetch" crossorigin>\n`)
+  .join("");
 await writeFile(`${out}/index.html`, page.replace("  </head>", `${links}  </head>`));
 
 // The service worker keeps the page without these links, because the packs on the device can be newer than the page.
 const hash = (data, form) => createHash("sha256").update(data).digest(form);
 const integrity = async (name) => [name, `sha256-${hash(await readFile(`${out}/${name}`), "base64")}`];
-const files = await Promise.all(["main.js", "screen.css"].map(integrity));
+const names = ["main.js", "screen.css", ...(await readdir(`${out}/texts`)).sort().map((f) => `texts/${f}`)];
+const files = await Promise.all(names.map(integrity));
 const version = hash(JSON.stringify([page, files]), "hex").slice(0, 16);
 await build({
   ...options,

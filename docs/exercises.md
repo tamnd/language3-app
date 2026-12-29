@@ -10,7 +10,7 @@ const { exercises, missing } = make(course, "a1-u03", "2026-12-29");
 
 `course` is the output of `lhb join`, the same as for [the answer check](answer-check.md). The third value is the seed. The same course, unit and seed give the same exercises in the same order. Another seed gives other sentences and another order of the options.
 
-The result is all exercises that the unit can give, and not a lesson. The app decides which ones the learner gets, and when.
+The result is all exercises that the unit can give, and not a lesson. [The player](player.md) decides which ones the learner gets, and when.
 
 ## The types
 
@@ -51,7 +51,7 @@ An exercise can have more than the learner may see. For example, a word in `matc
 
 ## The audio
 
-The module does not look for audio. A clip is `{ of, text }`: the id of a word, of a sentence or of a contrast, and the text that the voice says. The app looks in its pack for the record `<of>-<voice>`. When there is no such record, the app does not show an exercise that has `listen` in `needs`.
+The module does not look for audio. A clip is `{ of, text }`: the id of a word, of a sentence or of a contrast, and the text that the voice says. The app looks in its pack for the record `<of>-<voice>`. A contrast has many examples, so its records have the name of the example too, as `<of>-<example>-<voice>`, and the app takes the one with the same text. When there is no such record, the app does not show an exercise that has `listen` in `needs`.
 
 No tool makes clips for the examples of a contrast yet. So `pair` and `tone` have no audio now.
 

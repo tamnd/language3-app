@@ -1,82 +1,174 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import type { Trains } from "../exercises/index.ts";
 import { type Clip, clipOf } from "../packs/clips.ts";
-import { AnswerForm } from "./form.tsx";
-import { Listen } from "./listen.tsx";
+import type { EndView, Need, RestView, View, WaitView } from "../player/index.ts";
 import type { Loaded } from "./load.ts";
-import { ResultBox } from "./result.tsx";
-import { words } from "./words.ts";
+import { silence } from "./sound.ts";
+import { StageContext, useStage } from "./stage.ts";
+import { Step } from "./step.tsx";
+import { Own } from "./text.tsx";
+import { type Name, t } from "./words.ts";
 
-export function Screen({ lesson, preview, save }: Loaded) {
-  const [view, setView] = useState(lesson.view);
+/** Another text for each place where the focus must move. */
+const placeOf = (view: View) =>
+  view.kind === "step"
+    ? `${view.key} ${view.phase} ${view.wrong.length}`
+    : `${view.kind} ${"part" in view && view.part}`;
+
+export function Screen({ player, preview, sounds, save }: Loaded) {
+  const [view, setView] = useState(player.view);
   const [failed, setFailed] = useState(false);
-  const [device, setDevice] = useState({ saved: false, clips: new Map() as ReadonlyMap<string, Clip> });
-  const input = useRef<HTMLInputElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const { course } = lesson;
+  const [saved, setSaved] = useState(false);
+  const [clips, setClips] = useState<ReadonlyMap<string, Clip>>();
+  const box = useRef<HTMLDivElement>(null);
 
-  const act = (saved: Promise<void> | void) => {
-    saved?.catch(() => setFailed(true));
-    setView(lesson.view);
+  const act = (done: Promise<void> | void) => {
+    done?.catch(() => setFailed(true));
+    if (player.view !== view) silence();
+    setView(player.view);
   };
-  const next = () => act(lesson.next());
 
-  const opened = useRef(view);
+  // After each change the focus is at the place where the learner goes on. The first draw does not move it.
+  const last = useRef(view);
   useLayoutEffect(() => {
-    if (view !== opened.current) (button.current ?? input.current)?.focus();
+    const before = last.current;
+    last.current = view;
+    if (before === view) return;
+    const find = (selector: string) => box.current?.querySelector<HTMLElement>(selector);
+    const lost = document.activeElement === document.body;
+    if (placeOf(before) === placeOf(view) && !lost) return;
+    const again = view.kind === "step" && view.phase === "again";
+    const target =
+      find('[data-next="true"]') ?? find("form:not([hidden]) input") ?? (again && !lost ? null : find("h1"));
+    target?.focus();
   }, [view]);
 
   useEffect(() => {
-    save().then(setDevice);
-  }, [save]);
+    const start = async () => {
+      const found = await sounds();
+      setClips(found);
+      act(player.hear((clip) => clipOf(found, clip.of, clip.text) !== undefined));
+      setSaved(await save());
+    };
+    start();
+    return silence;
+  }, []);
 
-  const top = preview && <p class="preview">{words.preview}</p>;
-  const bottom = (
-    <>
-      <p role="alert">{failed && words.notSaved}</p>
-      {device.saved && <p class="saved">{words.saved}</p>}
-    </>
+  return (
+    <StageContext.Provider value={{ player, clips, act }}>
+      <div ref={box}>
+        {preview && <p class="preview">{t("preview")}</p>}
+        {view.kind === "step" && <Step key={view.key} view={view} />}
+        {view.kind === "rest" && <Rest view={view} />}
+        {view.kind === "wait" && <Wait view={view} />}
+        {view.kind === "end" && <End view={view} />}
+        {(view.kind === "step" || view.kind === "rest") && <Waits cannot={view.cannot} />}
+        <p role="alert">{failed && t("notSaved")}</p>
+        {saved && <p class="saved">{t("saved")}</p>}
+      </div>
+    </StageContext.Provider>
   );
-  if (view.phase === "end") {
-    return (
-      <>
-        {top}
-        <h1>{words.end}</h1>
-        <p>{words.score(view.first, view.total)}</p>
-        <button type="button" class="main" ref={button} onClick={next}>
-          {words.restart}
-        </button>
-        {bottom}
-      </>
-    );
-  }
-  const done = view.phase === "done";
-  const clip = done && clipOf(device.clips, view.of);
+}
+
+/** What the learner cannot do now, and the way back. */
+function Waits({ cannot }: { cannot: readonly Need[] }) {
+  const { player, act } = useStage();
+  return (
+    <div role="status">
+      {cannot.map((need) => (
+        <div key={need} class="ways">
+          <p class="note">{need === "listen" ? t("waitListen") : t("waitSpeak")}</p>
+          <button type="button" class="small" onClick={() => act(player.can(need))}>
+            {need === "listen" ? t("canListen") : t("canSpeak")}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const Head = ({ children }: { children: string }) => (
+  <h1 id="task" tabIndex={-1}>
+    {children}
+  </h1>
+);
+
+/** The end of a part. To stop is as easy as to go on. */
+function Rest({ view }: { view: RestView }) {
+  const { player, act } = useStage();
+  const [stopped, setStopped] = useState(false);
   return (
     <>
-      {top}
-      <p class="count" id="count">
-        {words.question(view.number, view.total)}
-      </p>
-      <progress aria-labelledby="count" max={view.total} value={view.number - 1 + Number(done)} />
-      <h1 id="situation" lang={course.source}>
-        {view.situation}
-      </h1>
-      <AnswerForm
-        key={view.number}
-        course={course}
-        hidden={done}
-        input={input}
-        onCheck={(text) => act(lesson.check(text))}
-        onShow={() => act(lesson.show())}
-      />
-      <ResultBox view={view} course={course} />
-      {clip && <Listen key={view.number} clip={clip} />}
-      {done && (
-        <button type="button" class="main" ref={button} onClick={next}>
-          {words.next}
+      <Head>{t("partEnd", { part: view.part, parts: view.parts })}</Head>
+      <progress aria-labelledby="task" max={view.parts} value={view.part} />
+      <div class="two">
+        <button type="button" class="main" onClick={() => act(player.next())}>
+          {t("more")}
         </button>
+        <button type="button" class="main" onClick={() => setStopped(true)}>
+          {t("stop")}
+        </button>
+      </div>
+      <p role="status">{stopped && t("stopped")}</p>
+    </>
+  );
+}
+
+function Wait({ view }: { view: WaitView }) {
+  const { player, act } = useStage();
+  return (
+    <>
+      <Head>{t("wait", { count: view.count })}</Head>
+      <p>{t("waitWhy")}</p>
+      <div class="two">
+        <button type="button" class="main" onClick={() => act(player.resume())}>
+          {t("waitDo")}
+        </button>
+        <button type="button" class="main" onClick={() => act(player.finish())}>
+          {t("finish")}
+        </button>
+      </div>
+    </>
+  );
+}
+
+const SKILLS: [Trains, Name][] = [
+  ["listening", "listening"],
+  ["reading", "reading-skill"],
+  ["speaking", "speaking"],
+  ["writing", "writing"],
+  ["sound", "sound-skill"],
+];
+
+function End({ view }: { view: EndView }) {
+  const { player, act } = useStage();
+  const say = (skill: Trains) => {
+    const found = view.report[skill];
+    if (!found) return t("notCounted");
+    // Nobody but the learner judged the speaking, so it has no score.
+    return t(skill === "speaking" ? "aloud" : "score", { ...found });
+  };
+  return (
+    <>
+      <Head>{t("end")}</Head>
+      {view.goal && (
+        <p>
+          {t("goal")} <Own>{view.goal}</Own>
+        </p>
       )}
-      {bottom}
+      <h2>{t("report")}</h2>
+      <dl>
+        {SKILLS.map(([skill, name]) => (
+          <div key={skill}>
+            <dt>{t(name)}</dt>
+            <dd>{say(skill)}</dd>
+          </div>
+        ))}
+      </dl>
+      {view.silent > 0 && <p class="note">{t("silent", { count: view.silent })}</p>}
+      <button type="button" class="main" onClick={() => act(player.restart())}>
+        {t("restart")}
+      </button>
     </>
   );
 }

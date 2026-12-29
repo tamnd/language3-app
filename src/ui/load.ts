@@ -2,8 +2,9 @@ import { CacheShelf } from "../packs/cache.ts";
 import { type Clip, readClips } from "../packs/clips.ts";
 import { PackError, type PackIndex } from "../packs/index.ts";
 import { clean, type Get, isKept, keep, readPair } from "../packs/keep.ts";
+import { type Keeper, type PlayedCourse, Player, readPlace } from "../player/index.ts";
 import { IndexedDbStore, Journal } from "../progress/index.ts";
-import { Lesson, type ShownCourse } from "./lesson.ts";
+import { use } from "./words.ts";
 
 const FOLDER = new URL("packs/", document.baseURI).href;
 const shelf = new CacheShelf(FOLDER);
@@ -34,15 +35,53 @@ async function enter(): Promise<void> {
 }
 
 export interface Loaded {
-  lesson: Lesson;
+  player: Player;
   preview: boolean;
-  /** Keep the unit on this device. Call it after the first draw, because it can download much. */
-  save(): Promise<{ saved: boolean; clips: ReadonlyMap<string, Clip> }>;
+  /** The clips of the course. Call it after the first draw, because it can download much. */
+  sounds(): Promise<ReadonlyMap<string, Clip>>;
+  /** Keep the units on this device. */
+  save(): Promise<boolean>;
 }
 
-/** Load a course and open the log of this device. The address can name another pair, as `?pair=aa-from-bb`. */
+/**
+ * Get the words of the screen in the language of the learner. The name of a pair ends with this language. When there is
+ * no file for it, the words are in the language of the page.
+ */
+async function speak(pair: string): Promise<void> {
+  const page = document.documentElement;
+  const get = async (language: string) => {
+    const response = await fetch(new URL(`texts/${language}.json`, document.baseURI));
+    if (!response.ok) throw new Error(`texts/${language}.json: ${response.status}`);
+    use(await response.json());
+    page.lang = language;
+  };
+  await get(pair.split("-from-")[1] ?? page.lang).catch(() => get(page.lang));
+}
+
+/** The place in a unit, on this device. A browser can refuse to keep it, and then the unit starts again next time. */
+function keeperOf(pair: string, unit: string): Keeper {
+  const name = `place/${pair}/${unit}`;
+  const attempt = <T>(what: () => T): T | null => {
+    try {
+      return what();
+    } catch (error) {
+      console.warn(error);
+      return null;
+    }
+  };
+  return {
+    get: () => attempt(() => localStorage.getItem(name)),
+    set: (text) => attempt(() => localStorage.setItem(name, text)),
+  };
+}
+
+/**
+ * Load a course and open the log of this device. The address can name another pair and a unit, as
+ * `?pair=aa-from-bb&unit=a1-u01`. With no unit, it is the first one that the learner did not end.
+ */
 export async function load(usual: string, search: string): Promise<Loaded> {
-  const asked = new URLSearchParams(search).get("pair") ?? "";
+  const query = new URLSearchParams(search);
+  const asked = query.get("pair") ?? "";
   const pair = /^[a-z]+(-[a-z]+)*$/.test(asked) ? asked : usual;
   const read = async () => {
     await enter();
@@ -52,12 +91,17 @@ export async function load(usual: string, search: string): Promise<Loaded> {
       throw error;
     });
   };
-  const [{ index, pack }, journal] = await Promise.all([read(), Journal.open(new IndexedDbStore())]);
-  const units = pack.course.units.map((u) => u.unit);
+  const [{ index, pack }, journal] = await Promise.all([read(), Journal.open(new IndexedDbStore()), speak(pair)]);
+  const course = pack.course as PlayedCourse;
+  const units = course.units.map((u) => u.unit);
+  const open = (unit: string) => readPlace(keeperOf(pair, unit).get())?.stage !== "end";
+  const unit = units.find((u) => u === query.get("unit")) ?? units.find(open) ?? (units.at(-1) as string);
+  document.title = `${course.name} | Language 3.0`;
   return {
-    lesson: new Lesson(pack.course as ShownCourse, journal),
+    player: new Player({ course, unit, journal, keeper: keeperOf(pair, unit) }),
     preview: pack.preview,
-    save: async () => ({ saved: await save(pair, units), clips: await sounds(index, units) }),
+    sounds: () => sounds(index, units),
+    save: () => save(pair, units),
   };
 }
 
