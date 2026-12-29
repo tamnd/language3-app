@@ -110,7 +110,7 @@ for (const [name, course] of courses) {
         const inside = forms.get(id)?.some((form) => form && text.includes(form));
         if (inside) assert.ok(met.has(id), `${e.id} has ${id} too early`);
       }
-      const known = player.unit.words.filter((w) => met.has(w.id) || !news.some(({ id }) => id === w.id));
+      const known = (player.unit?.words ?? []).filter((w) => met.has(w.id) || !news.some(({ id }) => id === w.id));
       for (const option of e.type === "script-pick" ? e.options : []) {
         const taught = known.some((w) => [w.text, ...Object.values(w.readings ?? {})].includes(option));
         assert.ok(taught, `${e.id} has the option ${option} too early`);
