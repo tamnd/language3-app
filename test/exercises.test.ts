@@ -21,7 +21,7 @@ const files = readdirSync(folder).filter((name) => name.endsWith(".json"));
 const read = (file: string) => JSON.parse(readFileSync(join(folder, file), "utf8")) as FullCourse;
 
 const SEEDS = [1, 2, 3, "2026-12-29"];
-const SPEAKING = new Set<Type>(["gap", "change", "say-in", "echo", "answer-aloud", "role"]);
+const SPEAKING = new Set<Type>(["script-type", "gap", "change", "say-in", "echo", "answer-aloud", "role"]);
 
 type One<T extends Type> = Extract<Made, { type: T }>;
 const only = <T extends Type>(made: Made[], type: T) => made.filter((e): e is One<T> => e.type === type);
@@ -63,11 +63,12 @@ for (const file of files) {
           TYPES.filter((type) => !made.has(type)),
           missing.map(({ type }) => type),
         );
-        // Only a language with no tones and no pitch accent may miss a type.
+        // Only a language with no readings, or with no tones and no pitch accent, may miss a type.
+        const read = Object.keys(course.rules.readings ?? {}).length > 0;
         const tones = course.sounds?.some((s) => (s.kind === "tone" || s.kind === "pitch") && s.items.length > 1);
         assert.deepEqual(
           missing.map(({ type }) => type),
-          tones ? [] : ["tone"],
+          [...(read ? [] : ["script-pick", "script-type"]), ...(tones ? [] : ["tone"])],
         );
       }
     });
@@ -128,6 +129,34 @@ for (const file of files) {
         }
         for (const e of only(made, "pair")) assert.equal(e.options[e.answer], e.clip.text);
         for (const e of only(made, "hear-pick")) assert.equal(e.options[e.answer], e.sentence.meaning);
+      });
+    });
+
+    test(`${name}: an exercise about the script asks for one thing, and no other word is a right option`, () => {
+      each((made) => {
+        const all = [...only(made, "script-pick"), ...only(made, "script-type")];
+        const count = (ask: string) => all.filter((e) => e.ask === ask).length;
+        assert.ok(count("reading") >= count("text"));
+        assert.equal(count("text") > 0, all.length > 0);
+        for (const e of all) {
+          const read = e.word.readings[e.reading] as string;
+          const [given, want] = e.ask === "reading" ? [e.word.text, read] : [read, e.word.text];
+          assert.ok(want && !same(given, want), e.id);
+          if (e.type === "script-type") {
+            assert.equal(e.lines[0]?.answers[0], want, e.id);
+            continue;
+          }
+          assert.equal(e.options[e.answer], want, e.id);
+          assert.ok(e.uses.includes(e.word.id), e.id);
+          for (const word of unit.words.filter((w) => w.id !== e.word.id)) {
+            const other: string | undefined = word.readings?.[e.reading];
+            if (!other || (!same(word.text, e.word.text) && !same(other, read))) continue;
+            assert.ok(
+              !e.options.some((o): boolean => o !== want && [word.text, other].includes(o)),
+              `${e.id}: ${word.id}`,
+            );
+          }
+        }
       });
     });
 
@@ -245,6 +274,80 @@ for (const file of files) {
     });
   }
 }
+
+const HELLO = "\u4f60\u597d";
+const HELLO_READ = "n\u01d0 h\u01ceo";
+const COFFEE = "\u30b3\u30fc\u30d2\u30fc";
+
+/** A course with one new word. */
+function withWord(file: string, text: string, readings: Record<string, string>) {
+  const course = read(file);
+  const [unit] = course.units as [FullCourse["units"][number]];
+  const [sentence] = unit.sentences as [FullCourse["units"][number]["sentences"][number]];
+  const word = { id: "new", text, meanings: ["new"], readings };
+  const units = [{ ...unit, words: [word], sentences: [{ ...sentence, text, words: [text], readings: {} }] }];
+  const changed = { ...course, units } as unknown as FullCourse;
+  const verdict = (ask: "reading" | "text", reading: string, attempt: string) => {
+    const [e] = only(make(changed, unit.unit, 1).exercises, "script-type");
+    assert.ok(e, "no exercise");
+    const answers = [ask === "reading" ? e.word.readings[reading] : e.word.text] as string[];
+    return checkText(changed, { ...e, ask, reading, lines: [{ kind: "right", answers, note: null }] }, attempt);
+  };
+  return { changed, unit: unit.unit, verdict };
+}
+
+test("a typed reading can have marks or digits, and a wrong mark is not right", () => {
+  const { verdict } = withWord("zh-from-en.json", HELLO, { pinyin: HELLO_READ });
+  for (const text of [HELLO_READ, "ni3 hao3", "ni3hao3", "NI3 HAO3"]) {
+    assert.equal(verdict("reading", "pinyin", text).verdict, "right", text);
+  }
+  for (const text of ["ni2 hao3", "wo3 hao3", HELLO, ""]) {
+    assert.notEqual(verdict("reading", "pinyin", text).verdict, "right", text);
+  }
+  const green = withWord("zh-from-en.json", "\u7eff", { pinyin: "l\u01dc" });
+  for (const text of ["l\u01dc", "lv4", "l\u00fc4", "lu:4"]) {
+    assert.equal(green.verdict("reading", "pinyin", text).verdict, "right", text);
+  }
+  assert.notEqual(green.verdict("reading", "pinyin", "lu4").verdict, "right");
+});
+
+test("a learner who writes the reading for the word learns that the script is missing", () => {
+  const { verdict } = withWord("zh-from-en.json", HELLO, { pinyin: HELLO_READ });
+  assert.equal(verdict("text", "pinyin", HELLO).verdict, "right");
+  const result = verdict("text", "pinyin", "ni3 hao3");
+  assert.equal(result.verdict, "wrong");
+  assert.deepEqual(
+    result.difference.map(({ kind }) => kind),
+    ["script"],
+  );
+});
+
+test("only an exercise for letters that a usual keyboard does not have needs another keyboard", () => {
+  for (const file of ["zh-from-en.json", "ja-from-en.json"]) {
+    const course = read(file);
+    for (const { ask, reading, needs } of only(make(course, "a1-u03", 1).exercises, "script-type")) {
+      assert.deepEqual(needs, ask === "text" || reading === "kana" ? ["type"] : [], file);
+    }
+  }
+});
+
+test("the first reading that is another text than the word shows how to read it", () => {
+  const { changed, unit } = withWord("ja-from-en.json", COFFEE, { kana: COFFEE, romaji: "k\u014dh\u012b" });
+  const [e] = only(make(changed, unit, 1).exercises, "script-type");
+  assert.equal(e?.reading, "romaji");
+  const alone = withWord("ja-from-en.json", COFFEE, { kana: COFFEE });
+  const { missing } = make(alone.changed, unit, 1);
+  assert.ok(missing.some(({ type }) => type === "script-type"));
+});
+
+test("a unit after the last one that shows a reading has no exercises about it", () => {
+  const { changed } = withWord("zh-from-en.json", HELLO, { pinyin: HELLO_READ });
+  const [unit] = changed.units as [FullCourse["units"][number]];
+  const late = { ...changed, units: [{ ...unit, unit: "b2-u01" }] };
+  const { missing } = make(late, "b2-u01", 1);
+  assert.ok(missing.some(({ type }) => type === "script-pick"));
+  assert.ok(missing.some(({ type }) => type === "script-type"));
+});
 
 test("a unit with no data makes nothing, and each type says why", () => {
   const course = read(files[0] as string);

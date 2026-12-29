@@ -62,7 +62,7 @@ function* textsOf(course: Course, reading: string | undefined): Generator<string
 }
 
 /** The rules for a text in a reading: its own marks and its own equal letters. */
-function rulesOf(rules: Rules, name: string | undefined): Rules {
+export function rulesOf(rules: Rules, name: string | undefined): Rules {
   if (name === undefined) return rules;
   const own = rules.readings?.[name];
   if (!own) throw new Error(`the course has no reading ${name}`);

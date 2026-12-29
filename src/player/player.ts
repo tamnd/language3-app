@@ -1,10 +1,10 @@
 // Lead a learner through one unit or one review, one exercise after the other. This file knows no screen.
 // docs/player.md describes it.
 
-import { prepare } from "../check.ts";
-import { checkChoice, checkMatch, checkText, checkTiles, type Made, make } from "../exercises/index.ts";
+import { checkChoice, checkMatch, checkText, checkTiles, languageOf, type Made, make } from "../exercises/index.ts";
 import type { Clip, ShownWord } from "../exercises/types.ts";
-import type { Grade, Journal } from "../progress/index.ts";
+import { isShown } from "../exercises/unit.ts";
+import { fold, type Grade, type Journal } from "../progress/index.ts";
 import { fsrs7, grade } from "../review/index.ts";
 import type { Result, Verdict } from "../types.ts";
 import { clipsBefore, type PlayedCourse, type PlayedUnit } from "./course.ts";
@@ -64,7 +64,7 @@ export interface RestView extends Base {
   parts: number;
 }
 
-/** The unit is done, and some exercises wait because the learner could not listen or speak. */
+/** The unit is done, and some exercises wait because the learner could not listen, speak or type. */
 export interface WaitView extends Base {
   kind: "wait";
   count: number;
@@ -105,6 +105,9 @@ export class Player {
   /** What the screen shows now. Each change makes a new object. */
   view!: View;
   readonly #review: readonly Made[] | undefined;
+  /** The names of the readings that a learner of this unit or this review can see. The learner can hide each one. */
+  readonly readings: readonly string[];
+  readonly #hidden: Set<string>;
   readonly #journal: Journal;
   readonly #keeper: Keeper;
   readonly #now: () => number;
@@ -122,6 +125,12 @@ export class Player {
     this.unit = course.units.find((u) => u.unit === unit);
     if (!this.unit && !this.#review) throw new Error(`the course has no unit ${unit}`);
     this.#journal = journal;
+    const units = typeof unit === "string" ? [unit] : unit.map((e) => e.unit);
+    this.readings = Object.keys(course.rules.readings ?? {}).filter((name) =>
+      units.some((id) => isShown(course, id, name)),
+    );
+    const { settings } = fold(journal.events);
+    this.#hidden = new Set(this.readings.filter((name) => settings.get(this.#setting(name)) === false));
     this.#keeper = keeper;
     this.#now = now;
     this.#seed = seed;
@@ -141,6 +150,25 @@ export class Player {
     if (!this.unit) return { exercises: this.#review ?? [], parts: [(this.#review ?? []).map((e) => e.id)] };
     const { exercises } = make(this.course, this.unit.unit, seed);
     return { exercises, parts: path(this.course, this.unit.unit, exercises) };
+  }
+
+  /** The learner has the same choice in each unit of the language. */
+  #setting(reading: string): string {
+    return `reading/${this.course.target}/${reading}`;
+  }
+
+  /** Say if the learner wants to see a reading with the words. */
+  shows(reading: string): boolean {
+    return !this.#hidden.has(reading);
+  }
+
+  /** Show a reading with the words, or hide it. The log keeps the choice. */
+  async showReading(reading: string, on: boolean): Promise<void> {
+    if (!this.readings.includes(reading) || this.shows(reading) === on) return;
+    if (on) this.#hidden.delete(reading);
+    else this.#hidden.add(reading);
+    this.view = { ...this.view };
+    await this.#journal.record({ kind: "setting", name: this.#setting(reading), value: on });
   }
 
   /** The new words of the part that is done, or of the whole unit at its end. Their order is the order of the unit. */
@@ -262,7 +290,7 @@ export class Player {
 
   /** Compare an attempt with the exercise. */
   #judge(e: Made, given: Tried["given"]): { verdict: Verdict; view: Partial<StepView> } {
-    const { language } = prepare(this.course);
+    const language = languageOf(this.course, e);
     if (typeof given !== "string" && "options" in e) {
       const result = checkChoice(e, given[0] as number);
       const wrong = isRight(result.verdict) ? [] : [given[0] as number];
@@ -339,7 +367,7 @@ export class Player {
     if ("lines" in e) {
       const answer = e.lines.find((line) => line.kind !== "mistake")?.answers[0] as string;
       const none: Result = { verdict: "wrong", difference: [], answer };
-      want = last ? (this.#judge(e, last.given).view.want ?? []) : pieces(prepare(this.course).language, "", none).want;
+      want = last ? (this.#judge(e, last.given).view.want ?? []) : pieces(languageOf(this.course, e), "", none).want;
     }
     this.view = { ...step, phase: "done", want };
     return this.#done(e);
@@ -369,7 +397,7 @@ export class Player {
     return this.#open();
   }
 
-  /** The learner cannot listen or cannot speak now. The exercises that need it wait, and nothing is lost. */
+  /** The learner cannot listen, speak or type now. The exercises that need it wait, and nothing is lost. */
   cannot(need: Need): Promise<void> {
     const place = this.#place;
     if (!place.cannot.includes(need)) place.cannot.push(need);
@@ -381,7 +409,7 @@ export class Player {
     return Promise.resolve();
   }
 
-  /** The learner can listen or speak again. The exercises that wait come at the end of the unit. */
+  /** The learner can do it again. The exercises that wait come at the end of the unit. */
   can(need: Need): void {
     this.#place.cannot = this.#place.cannot.filter((n) => n !== need);
     this.#refresh();

@@ -1,19 +1,29 @@
-import type { HearPick, Pair, StoryAsk, Tone } from "../exercises/index.ts";
+import type { HearPick, Pair, ScriptPick, StoryAsk, Tone } from "../exercises/index.ts";
 import type { StepView } from "../player/index.ts";
 import { Listen, VoiceNote } from "./listen.tsx";
 import { Option } from "./result.tsx";
 import { useStage } from "./stage.ts";
-import { New, nameOf, Own, Readings } from "./text.tsx";
+import { New, nameOf, Own, Readings, Sign } from "./text.tsx";
 import { t } from "./words.ts";
 
 /** The learner presses one of some options, and the press is the answer. */
-export function Choice({ view, exercise: e }: { view: StepView; exercise: Pair | Tone | HearPick | StoryAsk }) {
+export function Choice({
+  view,
+  exercise: e,
+}: {
+  view: StepView;
+  exercise: ScriptPick | Pair | Tone | HearPick | StoryAsk;
+}) {
   const { player, act } = useStage();
   const done = view.phase === "done";
   return (
     <>
       {e.type === "story-ask" ? (
         <Story exercise={e} done={done} />
+      ) : e.type === "script-pick" ? (
+        <div class="given">
+          <Sign of={e} />
+        </div>
       ) : (
         <Listen main clip={e.type === "hear-pick" ? e.sentence.clip : e.clip} />
       )}
@@ -32,7 +42,7 @@ export function Choice({ view, exercise: e }: { view: StepView; exercise: Pair |
             >
               {right && <span aria-hidden="true">{"\u2713 "}</span>}
               {wrong && <span aria-hidden="true">{"\u2717 "}</span>}
-              <Option type={e.type} ask={e.type === "story-ask" ? e.ask : undefined} text={text} />
+              <Option type={e.type} ask={"ask" in e ? e.ask : undefined} text={text} />
               {wrong && <span class="hidden"> ({t("yourChoice")})</span>}
             </button>
           );

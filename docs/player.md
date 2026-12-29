@@ -20,8 +20,16 @@ await player.next();
 | --- | --- | --- |
 | `step` | One exercise | `write`, `build`, `pick`, `join` or `speak`, and then `next` |
 | `rest` | The end of a part | `next`, or the learner closes the page |
-| `wait` | Some exercises wait, because the learner could not listen or speak | `resume` or `finish` |
+| `wait` | Some exercises wait, because the learner could not listen, speak or type | `resume` or `finish` |
 | `end` | The report of the unit or of the review | `restart`, or the link to [Today](today.md) |
+
+## The readings
+
+A word in a script that is new for the learner has readings, as pinyin, or kana and Latin letters. Under each exercise there is one button for each reading that the learner of this unit can see. The learner can show or hide each reading alone, at any time. A course with no readings has no such buttons.
+
+- The choice is an event of the kind `setting` in [the log](progress.md), with the name `reading/<language>/<reading>` and the value `true` or `false`. So the device keeps it, and it counts for all units of the language.
+- An exercise about the script shows only the question before the answer: the word with no reading and no sound, or one reading. The buttons do not change this. After the answer, the learner sees the word with the readings that are on.
+- `player.readings` gives the names, `player.shows(name)` says if a reading is on, and `player.showReading(name, on)` changes it.
 
 ## Writing by hand
 
@@ -48,11 +56,12 @@ An exercise that the learner did not know comes back after four others, two time
 - Two exercises of the same type do not follow each other, when there is another choice.
 - The scene and the questions about the story come last.
 
-## When the learner cannot listen or speak
+## When the learner cannot listen, speak or type
 
-Each exercise that needs the ears or the voice has a button: "I cannot listen now" or "I cannot speak now". Then all exercises with this need wait until the end of the unit. This is not a mistake, and it makes no event. At the end the learner can do them, or finish without them.
+Each exercise that needs the ears, the voice or a keyboard for another script has a button: "I cannot listen now", "I cannot speak now" or, for example, "I cannot type Chinese now". Then all exercises with this need wait until the end of the unit. This is not a mistake, and it makes no event. At the end the learner can do them, or finish without them.
 
 - When the device has no clip for an exercise, the exercise is not there. The end of the unit says how many are missing.
+- Only the exercises that ask for the script itself need the other keyboard. The learner can write a reading and most other answers with a usual keyboard, until the unit in `accept_until`.
 - When there is no microphone, the learner says the sentence aloud and compares it with no recording.
 - No program judges the speaking. The learner says "I said it" or "Not yet". The report says this too.
 - A recording stays in the memory of the page, and it is gone at the next exercise.
@@ -83,8 +92,8 @@ The texts are in `src/ui/texts/`, one file for each language of learners. The ap
 
 ## How we test it
 
-- `test/player.test.ts` goes through the unit of all six test courses. It checks the order, the hint before the answer, the log, the lists that wait and the place.
-- `npm run screen` goes through two whole units in Chrome. The first run uses keys only, on the course of Vietnamese for Chinese speakers. The second run uses taps only, on the course of Chinese for English speakers. A shorter run looks at the Vietnamese texts.
+- `test/player.test.ts` goes through the unit of all six test courses. It checks the order, the hint before the answer, the log, the lists that wait, the switch of the readings and the place.
+- `npm run screen` goes through three whole units in Chrome. The first run uses keys only, on the course of Vietnamese for Chinese speakers. The other two use taps only, on the courses of Chinese and of Japanese for English speakers. In these two, the script also hides all readings, opens the page again and shows the readings again. A shorter run looks at the Vietnamese texts.
 - In these runs, some first answers are wrong. The script checks that the hint does not have the answer, that the focus is at the right place, and that the log has the right events. It also closes the page after a wrong answer and opens it again.
 - In each new state, axe looks for faults in names, roles and contrast. In dark colours it looks only at the contrast. The script also looks for parts that are too wide or too small.
 

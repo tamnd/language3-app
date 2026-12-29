@@ -16,10 +16,12 @@ const OLD = 2;
 const STAGE: Record<Type, number> = {
   show: 0,
   match: 1,
+  "script-pick": 1,
   pair: 1,
   tone: 1,
   "hear-pick": 1,
   dictation: 2,
+  "script-type": 2,
   tiles: 2,
   gap: 2,
   echo: 2,
@@ -44,6 +46,9 @@ function textsOf(e: Made): string[] {
     case "dictation":
     case "echo":
       return [e.sentence.text];
+    case "script-pick":
+    case "script-type":
+      return [e.word.text];
     case "tiles":
     case "gap":
       return [e.clip.text];
@@ -80,7 +85,7 @@ export function wordsOf(course: PlayedCourse, unit: string, made: readonly Made[
     made.map((e) => {
       const texts = textsOf(e).map((text) => whole(language, text));
       const inText = forms.filter(({ all }) => all.some((form) => form && texts.some((text) => text.includes(form))));
-      return [e, new Set([...inText.map((w) => w.id), ...(e.type === "match" ? e.items : [])])];
+      return [e, new Set([...inText.map((w) => w.id), ...(e.type === "match" ? e.items : "uses" in e ? e.uses : [])])];
     }),
   );
 }

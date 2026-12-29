@@ -5,6 +5,8 @@ import type { Line } from "../types.ts";
 export const TYPES = [
   "show",
   "match",
+  "script-pick",
+  "script-type",
   "pair",
   "tone",
   "hear-pick",
@@ -62,7 +64,7 @@ interface Base<T extends Type> {
   /** The ids that get an event: words, a pattern, a sound or a question. */
   items: string[];
   /** What the learner must do. If the learner cannot do it now, the app skips the exercise, and nothing is lost. */
-  needs: ("listen" | "speak")[];
+  needs: ("listen" | "speak" | "type")[];
   /** The number of tries. With 0 the learner judges alone, or there is nothing to judge. */
   tries: 0 | 1 | 2;
 }
@@ -94,6 +96,23 @@ export interface Match extends Base<"match"> {
   /** For each word on the left, its place in `right`. */
   answer: number[];
 }
+
+/** An exercise about the script. `reading` is the name of a reading, and `ask` says which of the two the learner gives. */
+interface Script {
+  ask: "reading" | "text";
+  reading: string;
+  /** The app shows all of it after the answer. Before, it must not show a reading when the reading is the question. */
+  word: ShownWord;
+}
+
+/** The learner sees a word and picks its reading, or sees the reading and picks the word. */
+export interface ScriptPick extends Base<"script-pick">, Choice, Script {
+  /** The ids of the new words in the options. */
+  uses: string[];
+}
+
+/** The learner sees a word and types its reading, or sees the reading and the meaning and types the word. */
+export interface ScriptType extends Base<"script-type">, Written, Script {}
 
 /** The learner hears one of two near words. */
 export interface Pair extends Base<"pair">, Choice {
@@ -182,6 +201,8 @@ export interface StoryAsk extends Base<"story-ask">, Choice {
 export type Made =
   | Show
   | Match
+  | ScriptPick
+  | ScriptType
   | Pair
   | Tone
   | HearPick

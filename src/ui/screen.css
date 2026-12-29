@@ -209,6 +209,10 @@ button.main[aria-disabled="true"] {
 .ways {
   margin-top: 1rem;
 }
+/* A switch has a sign. A line around it would look like the focus. */
+.ways [aria-pressed="true"]:not(:focus-visible) {
+  outline: none;
+}
 .hand {
   margin-top: 1.5rem;
 }

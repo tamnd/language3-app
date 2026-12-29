@@ -1,15 +1,15 @@
 import { useRef, useState } from "preact/hooks";
 import { prepare } from "../check.ts";
-import type { Change, Dictation, Gap, SayIn, Tiles } from "../exercises/index.ts";
+import type { Change, Dictation, Gap, SayIn, ScriptType, Tiles } from "../exercises/index.ts";
 import type { StepView } from "../player/index.ts";
 import { Letters, useLetters } from "./letters.tsx";
 import { Listen } from "./listen.tsx";
 import { useStage } from "./stage.ts";
-import { New, Own, Readings } from "./text.tsx";
+import { langOf, New, Own, Readings, Sign } from "./text.tsx";
 import { t } from "./words.ts";
 
 /** The learner types the answer. */
-export function Write({ view, exercise: e }: { view: StepView; exercise: Gap | Change | SayIn }) {
+export function Write({ view, exercise: e }: { view: StepView; exercise: Gap | Change | SayIn | ScriptType }) {
   return (
     <>
       <div id="given" class="given">
@@ -18,6 +18,7 @@ export function Write({ view, exercise: e }: { view: StepView; exercise: Gap | C
             <Own>{e.situation}</Own>
           </p>
         )}
+        {e.type === "script-type" && <Sign of={e} />}
         {e.type === "gap" && <GapText exercise={e} />}
         {e.type === "change" && <ChangeText exercise={e} />}
       </div>
@@ -94,6 +95,12 @@ function ChangeText({ exercise: e }: { exercise: Change }) {
 function Form({ view, given }: { view: StepView; given: boolean }) {
   const { player, act } = useStage();
   const { course } = player;
+  const { exercise: e } = view;
+  /** The reading that the exercise asks for. */
+  const reading = e.type === "script-type" && e.ask === "reading" ? e.reading : undefined;
+  const language = reading === undefined ? course.name : (course.readings?.[reading] ?? reading);
+  const lang =
+    e.type === "script-type" && reading ? langOf(course.target, e.word.readings[reading] ?? "") : course.target;
   const input = useRef<HTMLInputElement>(null);
   /** The key Enter that ends a word of an input method is not an answer. */
   const composing = useRef(false);
@@ -110,11 +117,11 @@ function Form({ view, given }: { view: StepView; given: boolean }) {
   };
   return (
     <form hidden={view.phase === "done"} onSubmit={submit}>
-      <label for="answer">{t("answer", { language: course.name })}</label>
+      <label for="answer">{t("answer", { language })}</label>
       <input
         id="answer"
         ref={input}
-        lang={course.target}
+        lang={lang}
         dir="auto"
         autocomplete="off"
         autocapitalize="off"
@@ -124,7 +131,7 @@ function Form({ view, given }: { view: StepView; given: boolean }) {
         aria-describedby={given ? "task given" : "task"}
         onKeyDown={key}
       />
-      <Letters input={input} />
+      <Letters input={input} exercise={e} />
       <button type="submit" class="main">
         {t("check")}
       </button>

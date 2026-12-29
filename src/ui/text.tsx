@@ -1,15 +1,19 @@
-import type { ShownSentence } from "../exercises/index.ts";
+import type { ScriptPick, ScriptType, ShownSentence, ShownWord } from "../exercises/index.ts";
 import type { Clip } from "../exercises/types.ts";
 import type { Piece } from "../player/index.ts";
 import { Listen } from "./listen.tsx";
 import { useStage } from "./stage.ts";
 import { t } from "./words.ts";
 
+/** The language of a reading. Its letters can be other letters than those of the language. */
+export const langOf = (target: string, reading: string) =>
+  /[a-z]/i.test(reading.normalize("NFD")) ? `${target}-Latn` : target;
+
 /** A text in the language that the learner learns. A screen reader takes the voice of this language. */
-export function New({ children }: { children: string }) {
-  const { course } = useStage().player;
+export function New({ children, reading = false }: { children: string; reading?: boolean }) {
+  const { target } = useStage().player.course;
   return (
-    <bdi class="new" lang={course.target}>
+    <bdi class="new" lang={reading ? langOf(target, children) : target}>
       {children}
     </bdi>
   );
@@ -21,18 +25,79 @@ export function Own({ children }: { children: string }) {
   return <bdi lang={course.source}>{children}</bdi>;
 }
 
-/** The readings of a word or of a sentence, for a learner who cannot read the characters yet. */
+/** The readings of a word or of a sentence, for a learner who cannot read the characters yet. The learner can hide them. */
 export function Readings({ of }: { of: Record<string, string | string[]> }) {
-  const { course } = useStage().player;
-  return Object.values(of).map((reading) => {
+  const { player } = useStage();
+  const shown = Object.entries(of).filter(([name]) => player.shows(name));
+  return shown.map(([name, reading]) => {
     const text = [reading].flat().join(" ");
-    const script = /[a-z]/i.test(text) ? `${course.target}-Latn` : course.target;
     return (
-      <span key={text} class="reading" lang={script}>
+      <span key={name} class="reading" lang={langOf(player.course.target, text)}>
         {text}
       </span>
     );
   });
+}
+
+/** The buttons that show or hide each reading. A language with no readings has none. */
+export function ReadingSwitch() {
+  const { player, act } = useStage();
+  if (!player.readings.length) return null;
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for the fields of a form, and these are buttons.
+    <div class="ways" role="group" aria-labelledby="readings">
+      <p class="note" id="readings">
+        {t("readings")}
+      </p>
+      {player.readings.map((name) => {
+        const on = player.shows(name);
+        return (
+          <button
+            key={name}
+            type="button"
+            class="small"
+            aria-pressed={on}
+            onClick={() => act(player.showReading(name, !on))}
+          >
+            {on && <span aria-hidden="true">{"\u2713 "}</span>}
+            {player.course.readings?.[name] ?? name}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A word with its readings, its meaning and its sound. */
+export const WordBox = ({ of }: { of: ShownWord }) => (
+  <div class="word">
+    <p class="big">
+      <New>{of.text}</New>
+      <Readings of={of.readings} />
+    </p>
+    <p>
+      <Own>{of.meanings.join("; ")}</Own>
+    </p>
+    <ListenTo clip={of.clip} />
+  </div>
+);
+
+/** The question of an exercise about the script: the word alone, or its reading. Another reading could say the answer. */
+export function Sign({ of: e }: { of: ScriptPick | ScriptType }) {
+  const reads = e.ask === "reading";
+  return (
+    <>
+      <p class="big">
+        <New reading={!reads}>{reads ? e.word.text : (e.word.readings[e.reading] ?? "")}</New>
+      </p>
+      {/* Two words can have the same reading, and the meaning says which one the learner must write. */}
+      {!reads && e.type === "script-type" && (
+        <p>
+          <Own>{e.word.meanings.join("; ")}</Own>
+        </p>
+      )}
+    </>
+  );
 }
 
 /** A sentence with its readings, its meaning and its sound. */
@@ -78,10 +143,11 @@ function Marked({ of, at }: { of: ShownSentence; at: number | undefined }) {
   );
 }
 
-export function Pieces({ of }: { of: Piece[] }) {
-  const { course } = useStage().player;
+export function Pieces({ of, reading }: { of: Piece[]; reading: boolean }) {
+  const { target } = useStage().player.course;
+  const text = of.map((piece) => piece.text).join("");
   return (
-    <p lang={course.target} dir="auto" class="new">
+    <p lang={reading ? langOf(target, text) : target} dir="auto" class="new">
       {of.map(({ text, marked }) => (marked ? <mark>{text}</mark> : text))}
     </p>
   );

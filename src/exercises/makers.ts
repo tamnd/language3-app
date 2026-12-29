@@ -2,13 +2,14 @@
 
 import { distance } from "../align.ts";
 import type { Line } from "../types.ts";
-import type { Contrast, FullQuestion, FullSentence } from "./course.ts";
+import type { Contrast, FullQuestion, FullSentence, FullWord } from "./course.ts";
 import type { Random } from "./random.ts";
+import { needsKeyboard } from "./script.ts";
 import type { Change, Made, Type } from "./types.ts";
 import { near, right, type Source, short } from "./unit.ts";
 
 /** The most exercises of a type in one unit. The types that are not here follow the number of words or questions. */
-const MOST = { sound: 3, "hear-pick": 6, dictation: 4, tiles: 3, change: 4, "answer-aloud": 4 };
+const MOST = { script: 8, sound: 3, "hear-pick": 6, dictation: 4, tiles: 3, change: 4, "answer-aloud": 4 };
 const most = (source: Source, type: keyof typeof MOST) => (source.all ? Number.POSITIVE_INFINITY : MOST[type]);
 const PAIRS = 5;
 const OPTIONS = 4;
@@ -98,6 +99,98 @@ const match: Maker<"match"> = (source, random) => {
   if (!good.length) return "the unit has fewer than two new words with different meanings";
   const heard = source.all ? good : good.slice(0, 1);
   return [...good.map((set, i) => make(set, "meaning", i + 1)), ...heard.map((set, i) => make(set, "sound", i + 1))];
+};
+
+interface Sign {
+  word: FullWord;
+  /** The name of the reading, and the reading itself. */
+  reading: string;
+  read: string;
+}
+
+const NO_READING = "the words have no reading that a learner of this unit sees";
+
+/** The words with a reading that shows how to read the script. */
+const signs = (source: Source, words: readonly FullWord[]): Sign[] =>
+  words.flatMap((word) => {
+    const reading = source.readingOf(word);
+    return reading === undefined ? [] : [{ word, reading, read: word.readings?.[reading] as string }];
+  });
+
+/** Ask for the reading of one word, and for the text of the next one. */
+const asks = (at: number) => (at % 2 ? ("text" as const) : ("reading" as const));
+
+const scriptPick: Maker<"script-pick"> = (source, random) => {
+  const { language, unit, fresh } = source;
+  if (!signs(source, fresh).length) return NO_READING;
+  // The learner meets the new words in the order of the sentences. An old word is there from the start.
+  const first = (word: FullWord) => unit.sentences.findIndex((s) => s.words.some((_, i) => source.word(s, i) === word));
+  const places = new Map(fresh.map((word) => [word, first(word)]));
+  const known = unit.words.filter((word) => word.unit || (places.get(word) ?? -1) >= 0);
+  const all = signs(source, known);
+  const made: Of<"script-pick">[] = [];
+  for (const { word, reading, read } of random.shuffle(signs(source, fresh))) {
+    if (made.length === most(source, "script")) break;
+    const ask = asks(made.length);
+    const give = (sign: Sign) => (ask === "reading" ? sign.read : sign.word.text);
+    const long = (text: string) => language.normal(text).length;
+    // One text can have two readings, and one reading can have two texts. Then both options are right.
+    const from = all.filter(
+      (other) =>
+        other.reading === reading &&
+        (places.get(other.word) ?? -1) <= (places.get(word) as number) &&
+        language.normal(other.word.text) !== language.normal(word.text) &&
+        language.normal(other.read) !== language.normal(read),
+    );
+    // An option that is much longer than the others is easy to leave out.
+    const far = (sign: Sign) => Math.abs(long(sign.read) - long(read));
+    const near = random.shuffle(from).sort((a, b) => far(a) - far(b));
+    const answer = ask === "reading" ? read : word.text;
+    const wrong = others(random, answer, near.slice(0, 2 * OPTIONS).map(give));
+    if (wrong.length < 2) continue;
+    const used = [word, ...from.filter((sign) => wrong.includes(give(sign))).map((sign) => sign.word)];
+    made.push({
+      id: id(source, "script-pick", ask, word.id),
+      type: "script-pick",
+      unit: unit.unit,
+      trains: ["reading"],
+      event: "read",
+      items: [word.id],
+      needs: [],
+      ask,
+      reading,
+      word: source.showWord(word),
+      uses: used.filter((w) => !w.unit).map((w) => w.id),
+      ...choice(random, answer, wrong),
+    });
+  }
+  return made.length ? made : "the unit has fewer than three words with different readings";
+};
+
+const scriptType: Maker<"script-type"> = (source, random) => {
+  const words = signs(source, source.fresh);
+  if (!words.length) return NO_READING;
+  return random
+    .shuffle(words)
+    .slice(0, most(source, "script"))
+    .map(({ word, reading, read }, at) => {
+      const ask = asks(at);
+      const reads = ask === "reading";
+      return {
+        id: id(source, "script-type", ask, word.id),
+        type: "script-type",
+        unit: source.unit.unit,
+        trains: [reads ? "reading" : "writing"],
+        event: reads ? "read" : "write",
+        items: [word.id],
+        needs: needsKeyboard(source.course, reads ? reading : undefined) ? ["type"] : [],
+        tries: 2,
+        ask,
+        reading,
+        word: source.showWord(word),
+        lines: [reads ? right(read) : right(word.text, ...Object.values(word.varieties ?? {}))],
+      };
+    });
 };
 
 const isTone = ({ kind }: Contrast) => kind === "tone" || kind === "pitch";
@@ -520,6 +613,8 @@ const storyAsk: Maker<"story-ask"> = (source, random) => {
 export const makers: { [T in Type]: Maker<T> } = {
   show,
   match,
+  "script-pick": scriptPick,
+  "script-type": scriptType,
   pair,
   tone,
   "hear-pick": hearPick,

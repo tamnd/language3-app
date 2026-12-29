@@ -110,6 +110,11 @@ for (const [name, course] of courses) {
         const inside = forms.get(id)?.some((form) => form && text.includes(form));
         if (inside) assert.ok(met.has(id), `${e.id} has ${id} too early`);
       }
+      const known = player.unit.words.filter((w) => met.has(w.id) || !news.some(({ id }) => id === w.id));
+      for (const option of e.type === "script-pick" ? e.options : []) {
+        const taught = known.some((w) => [w.text, ...Object.values(w.readings ?? {})].includes(option));
+        assert.ok(taught, `${e.id} has the option ${option} too early`);
+      }
       await right(p);
     });
     assert.deepEqual([...ids].sort(), exercises.map((e) => e.id).sort());
@@ -294,6 +299,44 @@ test("a learner who cannot listen makes no mistake, and does these exercises at 
   const more = await until(player, "end");
   assert.deepEqual([...more].sort(), waiting.map((e) => e.id).sort());
   assert.ok(journal.events.length > before);
+});
+
+test("a learner who has no keyboard for the script types it at the end, and still types the readings", async () => {
+  const course = read("zh-from-en.json");
+  const { player } = await open({ course, only: isType("script-type") });
+  await player.cannot("type");
+  const ids = await until(player, "wait");
+  assert.ok(ids.length > 0 && ids.every((id) => id.includes("/reading/")));
+  await player.resume();
+  const more = await until(player, "end");
+  assert.ok(more.length > 0 && more.every((id) => id.includes("/text/")));
+});
+
+test("the learner can hide each reading, and the log keeps the choice for all units of the language", async () => {
+  const course = read("ja-from-en.json");
+  const { player, journal, again } = await open({ course });
+  const [first, second] = player.readings as [string, string];
+  assert.equal(player.readings.length, Object.keys(course.rules.readings ?? {}).length);
+  assert.ok(player.shows(first) && player.shows(second));
+  const { view } = player;
+  await player.showReading(first, false);
+  // The screen draws the view again because it is another object.
+  assert.notEqual(player.view, view);
+  assert.deepEqual(player.view, view);
+  for (const p of [player, again()]) {
+    assert.ok(!p.shows(first) && p.shows(second));
+  }
+  // The same choice again is no event.
+  await player.showReading(first, false);
+  await player.showReading("no-reading", false);
+  await player.showReading(first, true);
+  assert.ok(again().shows(first));
+  assert.deepEqual(
+    journal.events.map((e) => e.kind === "setting" && [e.name, e.value]),
+    [false, true].map((on) => [`reading/${course.target}/${first}`, on]),
+  );
+  // A course with no readings has nothing to hide.
+  assert.deepEqual((await open()).player.readings, []);
 });
 
 test("the event of the unit comes after all events of the last exercise", async () => {

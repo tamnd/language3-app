@@ -1,5 +1,6 @@
 import type { RefObject } from "preact";
 import { useMemo, useRef, useState } from "preact/hooks";
+import type { Made } from "../exercises/index.ts";
 import { type Key, LetterRow } from "../letters/index.ts";
 import type { PlayedCourse } from "../player/index.ts";
 import { useStage } from "./stage.ts";
@@ -13,8 +14,15 @@ interface Help {
   reading: string | undefined;
 }
 
-/** The keys that help a learner with this course: for its letters, or for the first reading that has keys. */
-function help(course: PlayedCourse, unit: string): Help {
+/**
+ * The keys that help a learner with this course: for its letters, or for the first reading that has keys. An exercise
+ * about the script asks for one of the two, and it does not take the other.
+ */
+function help(course: PlayedCourse, unit: string, e: Made | undefined): Help {
+  if (e?.type === "script-type") {
+    const row = new LetterRow(course, e.ask === "reading" ? { reading: e.reading } : {});
+    return { row, needsKeyboard: row.needsKeyboard, reading: undefined };
+  }
   const row = new LetterRow(course);
   if (!row.needsKeyboard) return { row, needsKeyboard: false, reading: undefined };
   for (const [id, { accept_until = "" }] of Object.entries(course.rules.readings ?? {})) {
@@ -25,18 +33,18 @@ function help(course: PlayedCourse, unit: string): Help {
   return { row, needsKeyboard: true, reading: undefined };
 }
 
-export function useLetters(): Help {
+export function useLetters(exercise?: Made): Help {
   const { player } = useStage();
   const { course, view } = player;
   // The exercises of a review come from many units, and each unit has its own readings.
   const unit = view.kind === "step" ? view.exercise.unit : (player.unit?.unit ?? "");
-  return useMemo(() => help(course, unit), [course, unit]);
+  return useMemo(() => help(course, unit, exercise), [course, unit, exercise]);
 }
 
 /** The row of keys. It is one stop of the Tab key, and the arrows go from key to key. */
-export function Letters({ input }: { input: RefObject<HTMLInputElement | null> }) {
+export function Letters({ input, exercise }: { input: RefObject<HTMLInputElement | null>; exercise: Made }) {
   const { course } = useStage().player;
-  const { row, needsKeyboard, reading } = useLetters();
+  const { row, needsKeyboard, reading } = useLetters(exercise);
   const [at, setAt] = useState(0);
   const bar = useRef<HTMLDivElement>(null);
   const press = (key: Key, capital: boolean) => {

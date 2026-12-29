@@ -5,13 +5,14 @@ import { Match } from "./match.tsx";
 import { ResultBox } from "./result.tsx";
 import { AnswerBody, EchoBody, RoleBody } from "./speak.tsx";
 import { useStage } from "./stage.ts";
-import { ListenTo, New, Own, Readings, Sentence } from "./text.tsx";
-import { type Name, t } from "./words.ts";
+import { ListenTo, ReadingSwitch, Sentence, WordBox } from "./text.tsx";
+import { type Name, t, WAYS } from "./words.ts";
 import { Build, Write } from "./write.tsx";
 
 /** The words that say what the learner must do. */
 function task(e: Made): Name {
   if (e.type === "match") return `task-match-${e.by}`;
+  if (e.type === "script-pick" || e.type === "script-type") return `task-${e.type}-${e.ask}`;
   if (e.type === "story-ask") return `task-ask-${e.ask}`;
   return `task-${e.type}`;
 }
@@ -35,7 +36,7 @@ export function Step({ view }: { view: StepView }) {
       {waits && <p role="status">{t("soundLoads")}</p>}
       <Body view={view} />
       <ResultBox view={view} />
-      {done && ("sentence" in e ? <Sentence of={e.sentence} /> : <ListenTo clip={clipAfter(player.course, e)} />)}
+      {done && <After exercise={e} />}
       {(done || e.type === "show") && (
         <button type="button" class="main" data-next={done} onClick={() => act(player.next())}>
           {t("next")}
@@ -45,13 +46,22 @@ export function Step({ view }: { view: StepView }) {
         <div class="ways">
           {e.needs.map((need) => (
             <button key={need} type="button" class="small" onClick={() => act(player.cannot(need))}>
-              {need === "listen" ? t("noListen") : t("noSpeak")}
+              {t(WAYS[need].cannot, { language: player.course.name })}
             </button>
           ))}
         </div>
       )}
+      <ReadingSwitch />
     </div>
   );
+}
+
+/** What the learner sees and hears after the answer. */
+function After({ exercise: e }: { exercise: Made }) {
+  const { course } = useStage().player;
+  if ("sentence" in e) return <Sentence of={e.sentence} />;
+  if ("word" in e) return <WordBox of={e.word} />;
+  return <ListenTo clip={clipAfter(course, e)} />;
 }
 
 function Body({ view }: { view: StepView }) {
@@ -61,6 +71,7 @@ function Body({ view }: { view: StepView }) {
       return <NewWord exercise={e} />;
     case "match":
       return <Match view={view} exercise={e} />;
+    case "script-pick":
     case "pair":
     case "tone":
     case "hear-pick":
@@ -72,6 +83,7 @@ function Body({ view }: { view: StepView }) {
     case "gap":
     case "change":
     case "say-in":
+    case "script-type":
       return <Write view={view} exercise={e} />;
     case "echo":
       return <EchoBody exercise={e} />;
@@ -84,16 +96,7 @@ function Body({ view }: { view: StepView }) {
 
 const NewWord = ({ exercise: e }: { exercise: Show }) => (
   <>
-    <div class="word">
-      <p class="big">
-        <New>{e.word.text}</New>
-        <Readings of={e.word.readings} />
-      </p>
-      <p>
-        <Own>{e.word.meanings.join("; ")}</Own>
-      </p>
-      <ListenTo clip={e.word.clip} />
-    </div>
+    <WordBox of={e.word} />
     <Sentence of={e.sentence} at={e.at} />
   </>
 );

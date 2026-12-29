@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
-import { TYPES } from "../src/exercises/index.ts";
+import { make } from "../src/exercises/index.ts";
 import { writeLog } from "../src/progress/index.ts";
 import { courseOf, finger, keyboard, logOf, serve, walk, writeByHand, writePacks } from "./browser.mjs";
 
@@ -49,12 +49,13 @@ async function look(page) {
 }
 
 /**
- * The first run goes to the end with keys only, and the second with taps only. The last one looks at other texts, and it
- * opens the second unit of a course before the first one is done.
+ * Three runs go to the end, with keys only or with taps only. The last one looks at other texts, and it opens
+ * the second unit of a course before the first one is done.
  */
 const RUNS = [
   { pair: "vi-from-zh", hands: keyboard, off: "speak" },
   { pair: "zh-from-en", hands: finger, off: "listen", strokes: true },
+  { pair: "ja-from-en", hands: finger, off: "type", strokes: true },
   { pair: "en-from-vi", hands: finger, stop: "rest", from: "path" },
 ];
 
@@ -131,7 +132,7 @@ async function day(page, { pair, hands, seen, name, laptop }) {
   await minutes.selectOption("30");
   await page.waitForFunction(() => /30/.test(document.querySelector("#app").textContent));
   await page.getByText(words.saved).waitFor();
-  while (!(await logOf(page)).some((e) => e.kind === "setting")) await page.waitForTimeout(50);
+  while (!(await logOf(page)).some((e) => e.name === "minutes")) await page.waitForTimeout(50);
   await page.reload();
   await minutes.waitFor();
   must((await minutes.inputValue()) === "30", "the minutes of each day are not kept");
@@ -214,14 +215,19 @@ async function run({ pair, hands, off, stop, from, strokes = false }) {
   };
   try {
     const page = await open();
-    const done = await walk(page, await courseOf(app, pair), {
-      hands,
-      seen,
-      off,
-      stop,
-      from,
-      leave: stop ? undefined : leave,
-    });
+    const { course, words } = await courseOf(app, pair);
+    const done = await walk(
+      page,
+      { course, words },
+      {
+        hands,
+        seen,
+        off,
+        stop,
+        from,
+        leave: stop ? undefined : leave,
+      },
+    );
     console.log(`${name}: ${done.exercises} exercises of ${done.types.length} types, ${done.events} events`);
     if (strokes) console.log(`${name}: ${characters} characters to write by hand`);
     const more = asked.filter((url) => /\/(field-|[a-z]+-strokes\.)/.test(url));
@@ -233,21 +239,23 @@ async function run({ pair, hands, off, stop, from, strokes = false }) {
       await second.close();
     }
     await context.close();
-    return { types: done.types, states: states.size };
+    // The course says which types it can have. A whole unit has all of them.
+    const due = new Set(make(course, course.units.at(-1).unit, 1).exercises.map((e) => e.type));
+    const missing = stop ? [] : [...due].filter((type) => !done.types.includes(type));
+    if (missing.length) faults.push(`${name}: the unit has no exercise of the types ${missing.join(", ")}`);
+    return states.size;
   } catch (error) {
     faults.push(`${name}: after "${state}": ${error.message}`);
-    return { types: TYPES, states: states.size };
+    return states.size;
   }
 }
 const runs = await Promise.all(RUNS.map(run));
 await browser.close();
 server.close();
 await rm(folder, { recursive: true });
-const missing = TYPES.filter((type) => !runs.slice(0, 2).every(({ types }) => types.includes(type)));
-if (missing.length) faults.push(`a whole unit has no exercise of the types ${missing.join(", ")}`);
 if (faults.length) {
   console.log([...new Set(faults)].join("\n"));
   process.exit(1);
 }
-const states = runs.reduce((sum, run) => sum + run.states, 0);
+const states = runs.reduce((sum, count) => sum + count, 0);
 console.log(`screen: ${states} states are good, and the first load has ${size} bytes with gzip`);
