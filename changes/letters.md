@@ -1,1 +1,0 @@
-- Added: The class `LetterRow` makes a row of keys for the letters that the keyboard of the learner does not have. It gets the letters from the course, and each key names the other ways to type its letter.
