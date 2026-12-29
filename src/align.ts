@@ -24,7 +24,12 @@ function table<T>(got: readonly T[], want: readonly T[], cost: Cost<T>): number[
 }
 
 /** The cost of the cheapest way. It stops, and gives a number above `limit`, when the cost must be higher. */
-export function distance<T>(got: readonly T[], want: readonly T[], cost: Cost<T>, limit: number): number {
+export function distance<Got, Want>(
+  got: readonly Got[],
+  want: readonly Want[],
+  cost: (got: Got, want: Want) => number,
+  limit: number,
+): number {
   if (Math.abs(got.length - want.length) > limit) return Number.POSITIVE_INFINITY;
   const row = want.map((_, j) => j).concat(want.length);
   for (let i = 0; i < got.length; i++) {
@@ -34,7 +39,7 @@ export function distance<T>(got: readonly T[], want: readonly T[], cost: Cost<T>
     row[0] = left;
     for (let j = 0; j < want.length; j++) {
       const above = row[j + 1] as number;
-      left = Math.min(corner + cost(got[i] as T, want[j] as T), above + 1, left + 1);
+      left = Math.min(corner + cost(got[i] as Got, want[j] as Want), above + 1, left + 1);
       corner = above;
       row[j + 1] = left;
       if (left < low) low = left;

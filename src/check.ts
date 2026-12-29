@@ -158,8 +158,19 @@ function wrong({ language, accepted }: Exercise, parts: string[], mistake?: Answ
   const cost = costOf(language);
   const sorted = parts.toSorted().join("\n");
   const moved = accepted.filter((a) => a.parts.length === parts.length && a.parts.toSorted().join("\n") === sorted);
+  // The answers have few different words, so the costs of each word are found one time for all answers.
+  const rows = new Map<string, number[]>();
+  const row = (want: string) => {
+    let found = rows.get(want);
+    if (!found) {
+      found = parts.map((got) => cost(got, want));
+      rows.set(want, found);
+    }
+    return found;
+  };
+  const places = [...parts.keys()];
   const near = nearest(moved.length ? moved : accepted, (a, limit) =>
-    distance(parts, a.parts, cost, limit),
+    distance(places, a.parts.map(row), (at, costs) => costs[at] as number, limit),
   )[0] as Answer;
   if (moved.length) return finish("wrong", near, [otherOrder(language, parts, near.parts)]);
   const difference = compare(language, parts, near.parts);
