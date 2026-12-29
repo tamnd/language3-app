@@ -1,1 +1,0 @@
-- Changed: The check of a wrong answer is faster when a question has thousands of right answers. The slowest check of the Japanese sample unit takes about a quarter of the time.
