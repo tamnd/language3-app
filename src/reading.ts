@@ -11,12 +11,16 @@ interface Form {
   source: string[];
 }
 
-interface Part {
-  at: number;
+/** A word of an answer. All answers with the same word share it. */
+interface Word {
   /** The text itself and all its readings. */
   options: Form[];
   /** The reading that the learner sees in a correction. */
   best: Form;
+}
+
+interface Part extends Word {
+  at: number;
 }
 
 const same = (a: string, b: string) => (a === b ? 0 : 1);
@@ -29,7 +33,9 @@ export class Reading {
   readonly #letters = new Set<string>();
   readonly #characters = new Set<string>();
   readonly #parts = new Map<string, Part[]>();
-  #longest = 1;
+  readonly #cut = new Map<string, Word>();
+  /** For each first character, the length of the longest word that starts with it. */
+  readonly #longest = new Map<string, number>();
 
   constructor(language: Language, rules: ReadingRules, words: Iterable<[text: string, reading: string]>) {
     this.#language = language;
@@ -43,7 +49,8 @@ export class Reading {
         forms.push(form);
       }
       this.#words.set(word, forms);
-      this.#longest = Math.max(this.#longest, [...word].length);
+      const [first = "", ...rest] = word;
+      this.#longest.set(first, Math.max(this.#longest.get(first) ?? 1, rest.length + 1));
       for (const letter of form.letters) this.#letters.add(letter);
     }
     for (const word of this.#words.keys()) {
@@ -142,6 +149,17 @@ export class Reading {
     return this.#split(answer).flatMap((part) => part.best.letters);
   }
 
+  #word(text: string): Word {
+    let word = this.#cut.get(text);
+    if (!word) {
+      const own = this.form(text);
+      const readings = this.#words.get(text) ?? [];
+      word = { options: [own, ...readings], best: readings[0] ?? own };
+      this.#cut.set(text, word);
+    }
+    return word;
+  }
+
   /** Cut an answer into the longest words that the course knows. */
   #split(answer: string): Part[] {
     let parts = this.#parts.get(answer);
@@ -149,12 +167,10 @@ export class Reading {
     parts = [];
     const chars = [...answer];
     for (let at = 0; at < chars.length; ) {
-      let size = Math.min(this.#longest, chars.length - at);
-      while (size > 1 && !this.#words.has(chars.slice(at, at + size).join(""))) size--;
-      const text = chars.slice(at, at + size).join("");
-      const own = this.form(text);
-      const readings = this.#words.get(text) ?? [];
-      parts.push({ at, options: [own, ...readings], best: readings[0] ?? own });
+      let size = Math.min(this.#longest.get(chars[at] as string) ?? 1, chars.length - at);
+      let text = chars.slice(at, at + size).join("");
+      while (size > 1 && !this.#words.has(text)) text = chars.slice(at, at + --size).join("");
+      parts.push({ at, ...this.#word(text) });
       at += size;
     }
     this.#parts.set(answer, parts);
@@ -164,5 +180,6 @@ export class Reading {
 
 /** A mark stands on a vowel and a number stands after the last letter, so only the order of the tones counts. */
 function equalTones(attempt: Form, place: number, option: Form): boolean {
+  if (option.tones.every((tone, i) => tone === attempt.tones[place + i])) return true;
   return attempt.tones.slice(place, place + option.letters.length).join("") === option.tones.join("");
 }
