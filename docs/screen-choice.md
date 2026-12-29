@@ -59,4 +59,4 @@ We look at this choice again if Preact has no release for a year, or if the firs
 
 - We did not test on a real phone, in Safari or in Firefox, or with a real screen reader. An equal tree does not say that a person can use the screen well.
 - We did not test an input method for Chinese or Japanese. The script puts the finished text into the input.
-- Both ways need more than the 2 seconds that we want for the first exercise. Nearly all of this time is four requests, one after the other: the page, the code, the index and the course. The choice of the library does not change it. The app must ask for the index and the course sooner, or keep them on the device.
+- Both ways need more than the 2 seconds that we want for the first exercise. Nearly all of this time is four requests, one after the other: the page, the code, the index and the course. The choice of the library does not change it. The app must ask for the index and the course sooner, or keep them on the device. Version 0.0.3 does both, and [offline.md](offline.md) has the new times.

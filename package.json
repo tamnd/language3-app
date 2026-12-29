@@ -18,9 +18,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "biome check --error-on-warnings .",
-    "types": "tsc",
+    "types": "tsc && tsc -p src/worker",
     "test": "node --test 'test/*.test.ts'",
-    "screen": "node scripts/screen.mjs"
+    "screen": "node scripts/screen.mjs",
+    "offline": "node scripts/offline.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

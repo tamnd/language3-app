@@ -11,4 +11,5 @@ npm run --silent types
 npm test --silent
 npm run --silent build
 npm run --silent screen
+npm run --silent offline
 echo "ci: all checks passed"

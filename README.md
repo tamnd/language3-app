@@ -18,7 +18,7 @@ The engine saves the progress of a learner as a log of events on the device. The
 
 The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
 
-There is one screen in the browser: the learner reads a situation and writes the sentence. It uses the packs, the answer check and the log, and it shows a preview course that no reader has read. [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. The app cannot work with no network yet.
+There is one screen in the browser: the learner reads a situation and writes the sentence. It uses the packs, the answer check and the log, and it shows a preview course that no reader has read. [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 
 ## The repositories
 
@@ -41,7 +41,7 @@ You need Node 24 or later, Python 3 and Google Chrome.
 scripts/ci.sh
 ```
 
-The script installs the packages, and then it runs the style check, the type check and the tests. Last, it builds the app and uses the screen in Chrome.
+The script installs the packages, and then it runs the style check, the type check and the tests. Last, it builds the app and uses it in Chrome, with a network and with no network.
 
 ## Build the app
 

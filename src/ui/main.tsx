@@ -5,9 +5,9 @@ import { words } from "./words.ts";
 
 const app = document.getElementById("app") as HTMLElement;
 try {
-  const { lesson, preview } = await load(app.dataset.pair ?? "", location.search);
+  const loaded = await load(app.dataset.pair ?? "", location.search);
   app.replaceChildren();
-  render(<Screen lesson={lesson} preview={preview} />, app);
+  render(<Screen {...loaded} />, app);
 } catch (error) {
   console.error(error);
   app.replaceChildren();
