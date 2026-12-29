@@ -10,7 +10,7 @@ Work in progress. The first goal is one unit on a phone with no network.
 
 The answer check works. It says if an answer is right, and it names each difference: a wrong tone, a missing mark, another ending, a typing error, a missing word, or another order. The tests use small examples in six languages, and no learner has used it yet. [docs/answer-check.md](docs/answer-check.md) describes it.
 
-The engine makes the exercises of a unit from the data of a course, in 14 types. The screen does not use them yet. [docs/exercises.md](docs/exercises.md) describes them.
+The engine makes the exercises of a unit from the data of a course, in 14 types. [docs/exercises.md](docs/exercises.md) describes them.
 
 The engine makes a row of keys for the letters that a keyboard does not have, as `ĉ`, `ā` or the tones of Vietnamese. The letters come from the course. [docs/letters.md](docs/letters.md) describes it.
 
@@ -20,7 +20,7 @@ The engine saves the progress of a learner as a log of events on the device. The
 
 The engine plans the reviews of each day with FSRS-7. Each item has its own memory for hearing, reading, saying and writing, and the review takes at most 60 per cent of the day. [docs/reviews.md](docs/reviews.md) describes it.
 
-There is one screen in the browser: the learner reads a situation and writes the sentence. It uses the packs, the answer check and the log, and it shows a preview course that no reader has read. [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
+The lesson player leads a learner through one unit from start to end, with a finger or with a keyboard. After a mistake it gives a hint first and the answer second. It shows a preview course that no reader has read, no learner has used it, and we did not test it with a real screen reader. [docs/player.md](docs/player.md) describes it, and [docs/screen-choice.md](docs/screen-choice.md) says why the screens use Preact. After the first visit, the app also works with no network. [docs/offline.md](docs/offline.md) describes this and the updates.
 
 ## The repositories
 

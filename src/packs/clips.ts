@@ -70,8 +70,14 @@ export async function readClips(file: PackFile, bytes: Uint8Array<ArrayBuffer>):
   return out;
 }
 
-/** The first clip of a sentence or a word. The id of a clip is the id of its item and the name of the voice. */
-export function clipOf(clips: ReadonlyMap<string, Clip>, item: string): Clip | undefined {
-  for (const clip of clips.values()) if (clip.id === `${item}-${clip.voice}`) return clip;
+/**
+ * The first clip of a sentence, a word or a sound. The id of a clip is the id of its item and the name of the voice.
+ * A sound has many examples, so between the two there can be the name of the example, and then `text` says which one.
+ */
+export function clipOf(clips: ReadonlyMap<string, Clip>, item: string, text?: string): Clip | undefined {
+  for (const clip of clips.values()) {
+    if (clip.id === `${item}-${clip.voice}` && (text ?? clip.text) === clip.text) return clip;
+    if (clip.text === text && clip.id.startsWith(`${item}-`) && clip.id.endsWith(`-${clip.voice}`)) return clip;
+  }
   return undefined;
 }

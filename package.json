@@ -13,6 +13,7 @@
     "./exercises": "./src/exercises/index.ts",
     "./letters": "./src/letters/index.ts",
     "./packs": "./src/packs/index.ts",
+    "./player": "./src/player/index.ts",
     "./progress": "./src/progress/index.ts",
     "./review": "./src/review/index.ts"
   },

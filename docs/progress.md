@@ -41,7 +41,7 @@ An `answer` is one answer of the learner:
 | `exercise` | no | The type of the exercise |
 | `model` | no | The model that chose the date of this review, as `fsrs-7` |
 
-A `unit` says that the learner finished a unit. Its field is `unit`, the id of the unit.
+A `unit` says that the learner finished a unit. Its field is `unit`, the id of the unit with the language in front, as `vi-a1-u03`.
 
 A `setting` says that the learner changed a setting. Its fields are `name` and `value`. The value is a text, a number or a boolean.
 

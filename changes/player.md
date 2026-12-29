@@ -1,0 +1,5 @@
+- Added: The lesson player leads a learner through one unit from start to end, with all 14 types of exercises. A mistake gets a hint first and the answer second. [docs/player.md](docs/player.md) describes it.
+- Added: The buttons "I cannot listen now" and "I cannot speak now" move exercises to the end of the unit. They never count as mistakes.
+- Added: A learner who closes the page comes back to the same exercise on this device.
+- Added: The words of the screen are in English, Vietnamese and Chinese. The app takes the language that the learner knows.
+- Changed: The first screen had only the questions of a unit. Now it has the whole unit, and `npm run screen` goes through whole units with the keyboard and with taps.

@@ -1,51 +1,178 @@
-// The words of the screen. A learner who knows another language needs another file with the same names.
+// The words of the screen. They are in the folder texts/, one file for each language of a learner, and each file has
+// the same names. So a new language of learners is a new file, and no code changes.
 
+import type { StepView } from "../player/index.ts";
 import type { Kind } from "../types.ts";
-import type { View } from "./lesson.ts";
 
-export const words = {
-  title: "Write the sentence",
-  preview: "Preview: nobody who grew up with this language has read this course yet.",
-  loading: "The course is loading.",
-  noCourse: "The course did not load. Check the network, and then load the page again.",
-  notSaved: "This device did not save your answer.",
-  check: "Check",
-  show: "Show the answer",
-  next: "Next",
-  restart: "Start again",
-  you: "You wrote:",
-  right: "Right answer:",
-  listen: "Listen to:",
-  computer: "This is the voice of a computer.",
-  noSound: "This device did not play the sound.",
-  saved: "This unit is on this device. You can use it with no network.",
-  end: "The end of the unit",
-  question: (number: number, total: number) => `Question ${number} of ${total}`,
-  answer: (language: string) => `Your answer in ${language}`,
-  score: (first: number, total: number) => `Right at the first try: ${first} of ${total}`,
-};
+export const NAMES = [
+  // the page
+  "preview",
+  "notSaved",
+  "saved",
+  // the frame of an exercise
+  "place",
+  "back",
+  "check",
+  "show",
+  "next",
+  "answer",
+  "letters",
+  "keyboard",
+  "reading",
+  "listen",
+  "listenTo",
+  "computer",
+  "noSound",
+  "soundLoads",
+  // what to do
+  "task-show",
+  "task-match-meaning",
+  "task-match-sound",
+  "task-pair",
+  "task-tone",
+  "task-hear-pick",
+  "task-dictation",
+  "task-tiles",
+  "task-gap",
+  "task-change",
+  "task-say-in",
+  "task-echo",
+  "task-answer-aloud",
+  "task-role",
+  "task-ask-who",
+  "task-ask-next",
+  "task-ask-said",
+  // the parts of the exercises
+  "meaning",
+  "missing",
+  "blank",
+  "listed",
+  "sentence",
+  "out",
+  "into",
+  "newMeaning",
+  "words",
+  "meanings",
+  "sounds",
+  "sound",
+  "pair",
+  "options",
+  "yours",
+  "order",
+  "typed",
+  "tiled",
+  "story",
+  "line",
+  "asked",
+  "nothing",
+  // speaking
+  "record",
+  "recordAgain",
+  "stopRecord",
+  "own",
+  "records",
+  "noMicrophone",
+  "model",
+  "compare",
+  "how",
+  "well",
+  "notWell",
+  "person",
+  "you",
+  "say",
+  "showLine",
+  "nextLine",
+  // not now
+  "noListen",
+  "noSpeak",
+  "waitListen",
+  "waitSpeak",
+  "canListen",
+  "canSpeak",
+  // after an answer
+  "again",
+  "right",
+  "noted",
+  "almost",
+  "wrong",
+  "wrote",
+  "rightAnswer",
+  "yourChoice",
+  "difference",
+  "hintListen",
+  "hintRead",
+  "hintPairs",
+  "kind-typo",
+  "kind-tone",
+  "kind-mark",
+  "kind-missing",
+  "kind-extra",
+  "kind-ending",
+  "kind-order",
+  "kind-word",
+  "kind-script",
+  // between the parts and at the end
+  "partEnd",
+  "more",
+  "stop",
+  "stopped",
+  "wait",
+  "waitWhy",
+  "waitDo",
+  "finish",
+  "end",
+  "goal",
+  "report",
+  "listening",
+  "reading-skill",
+  "speaking",
+  "writing",
+  "sound-skill",
+  "score",
+  "aloud",
+  "notCounted",
+  "silent",
+  "restart",
+] as const;
+export type Name = (typeof NAMES)[number];
 
-const kinds: Record<Kind, string> = {
-  typo: "a typing error",
-  tone: "another tone",
-  mark: "another mark on a letter",
-  missing: "a word is missing",
-  extra: "a word too many",
-  ending: "another ending",
-  order: "another order of the words",
-  word: "another word",
-  script: "the answer is not in the script of the language",
-};
+let texts = {} as Record<Name, string>;
+
+/** Use the words of a file. It must have all names. */
+export function use(found: Record<string, unknown>): void {
+  const none = NAMES.filter((name) => typeof found[name] !== "string");
+  if (none.length) throw new Error(`the words have no ${none.join(", ")}`);
+  texts = found as Record<Name, string>;
+}
+
+/** One text of the screen. A name in braces gets its value. */
+export const t = (name: Name, values: Record<string, string | number> = {}): string =>
+  texts[name].replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+
+export interface Message {
+  sign: string;
+  head: string;
+  reason: string;
+}
 
 /** The sign, the word and the reason for the last result. A sign and a word go together, so no colour is needed. */
-export function message({ phase, result }: View): { sign: string; head: string; reason: string } | undefined {
-  if (phase === "ask" || phase === "end") return undefined;
-  const reasons = [...new Set(result?.difference.map((d) => kinds[d.kind]))].join(", ");
-  const found = reasons && `Difference: ${reasons}.`;
-  if (phase === "again") return { sign: "\u21bb", head: "Not yet. Try once more.", reason: found };
+export function message({ phase, result, hint, exercise, wrong, given }: StepView): Message | undefined {
+  if (phase === "ask") return undefined;
+  const kinds = [...new Set(result?.difference.map(({ kind }: { kind: Kind }) => t(`kind-${kind}`)))].join(", ");
+  const found = kinds && t("difference", { kinds });
   const note = result?.note?.text ?? "";
-  if (result?.verdict === "right") return { sign: "\u2713", head: "Right", reason: "" };
-  if (result?.verdict === "right-with-note") return { sign: "\u2713", head: "Right, with a note", reason: note };
-  if (result?.verdict === "almost") return { sign: "\u2248", head: "Almost right", reason: found };
-  return { sign: "\u2192", head: "Here is the answer", reason: note || found };
+  const { type, needs } = exercise;
+  if (phase === "again") {
+    const more = () => {
+      if (type === "match") return t("hintPairs", { count: wrong.length });
+      if (needs.includes("listen")) return t("hintListen");
+      return "options" in exercise ? t("hintRead") : "";
+    };
+    return { sign: "\u21bb", head: t("again"), reason: [hint || found, more()].filter(Boolean).join(" ") };
+  }
+  const right = type === "match" ? given.length > 0 && !wrong.length : result?.verdict === "right";
+  if (right) return { sign: "\u2713", head: t("right"), reason: "" };
+  if (result?.verdict === "right-with-note") return { sign: "\u2713", head: t("noted"), reason: note };
+  if (result?.verdict === "almost") return { sign: "\u2248", head: t("almost"), reason: found };
+  return { sign: "\u2192", head: t("wrong"), reason: note || found };
 }

@@ -4,11 +4,13 @@ The screens of the app use [Preact](https://preactjs.com/) 11, a small library w
 
 ## The screen
 
-The screen is the exercise `say-in`: the learner reads a situation and writes the sentence. After a wrong answer, the screen marks the place and gives one more try. Then it shows the right answer. The learner can also ask for the answer. Each finished question makes one event in the log.
+The screen was the exercise `say-in`: the learner reads a situation and writes the sentence. After a wrong answer, the screen marks the place and gives one more try. Then it shows the right answer. The learner can also ask for the answer. Each finished question makes one event in the log.
 
 Both ways used the same files for all that is not a screen: `lesson.ts` for the order of the steps, `pieces.ts` for the marks, `words.ts` for the text, `load.ts` for the pack, and one style sheet. So the numbers compare only the code that puts the state on the page.
 
 A script went through a lesson of three questions in both ways, with the keyboard only. It stopped in six states of the screen. In each state the tree for a screen reader was equal, and the picture was equal too. So the two screens are the same screen.
+
+This was the first screen of the app. [The lesson player](player.md) took its place, and `lesson.ts` is gone. The numbers below are for the first screen.
 
 ## The numbers
 
@@ -42,7 +44,7 @@ The numbers alone do not decide. Web components are smaller and faster today, an
 
 - A screen has no rules of teaching. They stay in files that know no page, so that `node --test` can test them, and so that we can change the library later.
 - We use `preact` and `preact/hooks`, and no other package for screens. A new package needs its own reason and its size.
-- `npm run screen` uses the screen in Chrome with the keyboard only. It stops when axe finds a fault, when a part is wider than 320 pixels, when a button is smaller than 44 pixels, or when the first load is larger than 150 KB with gzip.
+- `npm run screen` goes through whole units in Chrome, one time with the keyboard only and one time with taps only. It stops when axe finds a fault, when a part is wider than 320 pixels, when a button is smaller than 44 pixels, or when the first load is larger than 150 KB with gzip.
 
 We look at this choice again if Preact has no release for a year, or if the first load goes above 100 KB.
 

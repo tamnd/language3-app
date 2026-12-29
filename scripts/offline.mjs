@@ -2,31 +2,33 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
-import { questionsOf, serve, walk } from "./browser.mjs";
+import { courseOf, keyboard, serve, walk } from "./browser.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const build = join(root, "build");
-const SAVED = "This unit is on this device.";
-const TITLE = "Order cold tea.";
+const PAIR = "vi-from-en";
+const { course, words } = await courseOf(build, PAIR);
+/** The new course has this text in front of each meaning. */
+const NEW = "(new)";
 
-/** Write a new version of the app and of the course: a wider page, and another text for the first question. */
+/** Write a new version of the app and of the course: a wider page, and another text for each meaning. */
 async function newVersion(folder) {
   const packs = join(folder, "packs");
   await cp(join(build, "packs"), packs, { recursive: true });
-  const name = (await readdir(packs)).find((f) => f.endsWith(".index.json"));
+  const name = `${PAIR}.index.json`;
   const index = JSON.parse(await readFile(join(packs, name), "utf8"));
   const file = index.files.find((f) => f.kind === "course");
   const pack = JSON.parse(await readFile(join(packs, file.name), "utf8"));
-  pack.course.units[0].questions[0].situation = TITLE;
+  for (const word of pack.course.units[0].words) word.meanings = word.meanings.map((text) => `${NEW} ${text}`);
   const bytes = Buffer.from(JSON.stringify(pack));
   await rm(join(packs, file.name));
   file.sha256 = createHash("sha256").update(bytes).digest("hex");
   file.size = bytes.length;
-  file.name = `${index.pair}.${file.sha256.slice(0, 16)}.json`;
+  file.name = `${PAIR}.${file.sha256.slice(0, 16)}.json`;
   await writeFile(join(packs, file.name), bytes);
   await writeFile(join(packs, name), JSON.stringify(index));
   const out = join(folder, "build");
@@ -38,7 +40,6 @@ async function newVersion(folder) {
 
 const folder = await mkdtemp(join(tmpdir(), "language3-offline-"));
 const { origin, server, load } = await serve(build);
-const { pair, questions } = await questionsOf(join(build, "packs"));
 const next = await newVersion(folder);
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
 const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
@@ -52,8 +53,8 @@ async function open() {
   page.on("pageerror", (e) => faults.push(e.message));
   // With no network, Chrome writes a message for the index that the app asks for in each visit.
   page.on("console", (m) => m.type() === "error" && network && faults.push(m.text()));
-  await page.goto(`${origin}/?pair=${pair}`);
-  await page.getByRole("textbox").waitFor();
+  await page.goto(`${origin}/?pair=${PAIR}`);
+  await page.locator("h1").waitFor();
   return page;
 }
 /** Wait until Chrome says that the version that waits is active. The watching page is not a page of the app. */
@@ -72,8 +73,10 @@ let oldVersion;
 watcher.on("ServiceWorker.workerVersionUpdated", ({ versions }) => {
   oldVersion ??= versions.find((v) => v.status === "activated")?.versionId;
 });
-const saved = (page) => page.getByText(SAVED).waitFor();
-const situation = (page) => page.locator("#situation").textContent();
+const saved = (page) => page.getByText(words.saved).waitFor();
+const button = (page, name) => page.getByRole("button", { name: words[name], exact: true });
+/** The first exercise shows a new word with its meaning. */
+const isNew = async (page) => (await page.locator(".word").textContent()).includes(NEW);
 const width = (page) => page.evaluate(() => getComputedStyle(document.querySelector("main")).maxWidth);
 const kept = (page) =>
   page.evaluate(async () => {
@@ -93,7 +96,6 @@ const cut = async (on) => {
 try {
   let page = await open();
   await saved(page);
-  const old = await situation(page);
   const before = await kept(page);
   expect("the device has the app and three files of the course", before.packs === 3);
   await page.close();
@@ -101,9 +103,10 @@ try {
   await cut(true);
   page = await open();
   await saved(page);
-  await walk(page, questions, async (name) => {
-    if (!name.startsWith("right")) return;
-    const played = page.evaluate(
+  let played;
+  const seen = async (page, name) => {
+    if (played || !name.endsWith("done") || !(await page.locator(".listen button").count())) return;
+    played = page.evaluate(
       () =>
         new Promise((done) => {
           const play = HTMLMediaElement.prototype.play;
@@ -113,28 +116,32 @@ try {
           };
         }),
     );
-    const next = page.getByRole("button", { name: "Next" });
-    await page.getByRole("button", { name: "Listen to:" }).click();
+    await page.locator(".listen button").first().press("Enter");
     expect("with no network, a clip plays to its end", await played);
-    await next.focus();
-  });
-  expect("with no network, a whole lesson works", true);
+    await button(page, "next").focus();
+  };
+  const { exercises } = await walk(page, { course, words }, { hands: keyboard, seen, microphone: false });
+  expect("a clip was there, and no microphone", played);
+  expect(`with no network, a whole unit works, with ${exercises} exercises`, exercises > 0);
+  await button(page, "restart").press("Enter");
+  await page.locator(".word").waitFor();
 
   await load(next);
   await cut(false);
   await page.reload();
   await saved(page);
   await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration()).waiting);
-  expect("the page that is open still shows the old lesson", (await situation(page)) === old);
+  expect("the page that is open still shows the old course", !(await isNew(page)));
   expect("the old app keeps its files, and the new course waits", (await kept(page)).packs === 4);
   const second = await open();
-  expect("a second page of the old app shows the new course", (await situation(second)) === TITLE);
+  expect("a second page of the old app shows the new course", await isNew(second));
   expect("the second page has the old app", (await width(second)) === "576px");
   await second.close();
-  await page.getByRole("textbox").fill(questions[0].answer);
-  await page.keyboard.press("Enter");
-  await page.getByRole("button", { name: "Next" }).waitFor();
+  const first = await page.locator("[data-exercise]").getAttribute("data-exercise");
+  await button(page, "next").press("Enter");
+  await page.locator(`[data-exercise]:not([data-exercise="${first}"])`).waitFor();
   expect("the lesson that was open during the update goes on", true);
+  await page.evaluate(() => localStorage.clear());
   const started = newWorker();
   await page.close();
   // Chrome starts the new version when the old one has no page and no work. This can take some seconds.
@@ -143,7 +150,7 @@ try {
   await cut(true);
   page = await open();
   expect("the next visit has the new app, also with no network", (await width(page)) === "592px");
-  expect("the next visit has the new course", (await situation(page)) === TITLE);
+  expect("the next visit has the new course", await isNew(page));
   await saved(page);
   const after = await kept(page);
   expect("the old files are gone", after.packs === 3 && Object.keys(after).length === 2);
@@ -156,9 +163,8 @@ try {
   });
   await cut(false);
   await page.reload();
-  await page.getByRole("textbox").waitFor();
   await saved(page);
-  expect("damaged files on the device are replaced from the network", (await situation(page)) === TITLE);
+  expect("damaged files on the device are replaced from the network", await isNew(page));
 } catch (error) {
   faults.push(`after "${steps.at(-1)}": ${error.message}`);
 }
