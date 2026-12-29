@@ -1,0 +1,1 @@
+- Added: The engine saves the progress of a learner as a log of events. Two devices that exchange their logs have the same state. [docs/progress.md](docs/progress.md) describes the format.

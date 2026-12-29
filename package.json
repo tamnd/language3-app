@@ -10,7 +10,8 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./packs": "./src/packs/index.ts"
+    "./packs": "./src/packs/index.ts",
+    "./progress": "./src/progress/index.ts"
   },
   "scripts": {
     "check": "biome check --error-on-warnings .",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "26.6.12",
+    "fake-indexeddb": "6.2.9",
     "typescript": "7.1.2"
   }
 }
