@@ -95,7 +95,9 @@ export class Lesson {
     const { phase, result } = this.view;
     if (phase !== "ask" && phase !== "again") return Promise.resolve();
     this.#verdicts.push("wrong");
-    const want = result ? this.#want : [{ text: this.#exercise.accepted[0]?.text as string, marked: false }];
+    const answer = this.#exercise.accepted[0]?.text as string;
+    const none: Result = { verdict: "wrong", difference: [], answer };
+    const want = result ? this.#want : pieces(this.#exercise.language, "", none).want;
     this.view = { ...this.view, phase: "done", want };
     return this.#record();
   }

@@ -1,6 +1,6 @@
 import type { Ref } from "preact";
-import type { ShownCourse } from "../lesson.ts";
-import { words } from "../words.ts";
+import type { ShownCourse } from "./lesson.ts";
+import { words } from "./words.ts";
 
 interface Props {
   course: ShownCourse;

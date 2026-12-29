@@ -1,9 +1,12 @@
-// Use the built screen in Chrome as a learner does, and check it.
+// Use the screen of the folder build/ in Chrome as a learner does, and check it. usage: node scripts/screen.mjs
+//        node scripts/screen.mjs --shots FOLDER, for pictures of each state too
 
-import { readdir, readFile } from "node:fs/promises";
+import { mkdir, readdir, readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
+import { chromium } from "playwright-core";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -12,12 +15,14 @@ const TYPES = {
   ".json": "application/json",
   ".zip": "application/zip",
 };
-export const PHONE = { width: 320, height: 640 };
+const PHONE = { width: 320, height: 640 };
+/** The most bytes of the first load with gzip, without the course. */
+const BUDGET = 150_000;
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const axe = await readFile(resolve(import.meta.dirname, "../node_modules/axe-core/axe.min.js"), "utf8");
 
-/** Serve a folder with gzip, and return its address. */
-export async function serve(root) {
+/** Serve a folder with gzip. Return the address and the size of the first load. */
+async function serve(root) {
   const files = new Map();
   for (const name of await readdir(root, { recursive: true, withFileTypes: true })) {
     if (!name.isFile()) continue;
@@ -32,24 +37,27 @@ export async function serve(root) {
     response.writeHead(200, { "Content-Type": file.type ?? "text/plain", "Content-Encoding": "gzip" }).end(file.data);
   });
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
-  return { origin: `http://127.0.0.1:${server.address().port}`, server };
+  const size = [...files].reduce((sum, [path, { data }]) => sum + (/\.(html|css|js)$/.test(path) ? data.length : 0), 0);
+  return { origin: `http://127.0.0.1:${server.address().port}`, server, size };
 }
 
-/** The questions of a pair, with a right answer for each. */
-export async function questionsOf(packs, pair) {
+/** The questions of the first pair in the folder, with a right answer for each. */
+async function questionsOf(packs) {
+  const pair = (await readdir(packs)).find((f) => f.endsWith(".index.json")).replace(".index.json", "");
   const index = JSON.parse(await readFile(join(packs, `${pair}.index.json`), "utf8"));
   const name = index.files.find((f) => f.kind === "course").name;
   const { course } = JSON.parse(await readFile(join(packs, name), "utf8"));
-  return course.units.flatMap((u) =>
+  const questions = course.units.flatMap((u) =>
     u.questions.map(({ id, lines }) => ({ id, answer: lines.find((l) => l.kind === "right").answers[0] })),
   );
+  return { pair, questions };
 }
 
 /**
  * Answer each question with the keyboard in one of three ways: wrong and then right, right, and "show the answer".
  * `seen` is called with the name of each state of the screen. Return the events that the log must have.
  */
-export async function walk(page, questions, seen = async () => {}) {
+async function walk(page, questions, seen = async () => {}) {
   const events = [];
   const input = page.getByRole("textbox");
   const focus = async (what, target) => {
@@ -113,7 +121,7 @@ export async function walk(page, questions, seen = async () => {}) {
 }
 
 /** The faults of the page that axe finds, in light and in dark, and the parts that are wider than the page. */
-export async function look(page) {
+async function look(page) {
   const faults = [];
   await page.evaluate(axe);
   for (const colorScheme of ["light", "dark"]) {
@@ -136,3 +144,34 @@ export async function look(page) {
   });
   return [...faults, ...wrong];
 }
+
+const { values } = parseArgs({ options: { shots: { type: "string" } } });
+if (values.shots) await mkdir(values.shots, { recursive: true });
+const root = resolve(import.meta.dirname, "../build");
+const { origin, server, size } = await serve(root);
+const { pair, questions } = await questionsOf(join(root, "packs"));
+const faults = size > BUDGET ? [`the first load has ${size} bytes, and ${BUDGET} is the most`] : [];
+const browser = await chromium.launch({ channel: "chrome" });
+const page = await browser.newPage({ viewport: PHONE, reducedMotion: "reduce" });
+page.setDefaultTimeout(10_000);
+page.on("console", (m) => faults.push(m.text()));
+page.on("pageerror", (e) => faults.push(e.message));
+page.on("request", (r) => r.url().startsWith(origin) || faults.push(`the page loads ${r.url()}`));
+let states = 0;
+try {
+  await page.goto(`${origin}/?pair=${pair}`);
+  await walk(page, questions, async (name) => {
+    states += 1;
+    faults.push(...(await look(page)).map((fault) => `${name}: ${fault}`));
+    if (values.shots) await page.screenshot({ path: join(values.shots, `${name.replace(" ", "-")}.png`) });
+  });
+} catch (error) {
+  faults.push(error.message);
+}
+await browser.close();
+server.close();
+if (faults.length) {
+  console.log([...new Set(faults)].join("\n"));
+  process.exit(1);
+}
+console.log(`screen: ${states} states are good, and the first load has ${size} bytes with gzip`);

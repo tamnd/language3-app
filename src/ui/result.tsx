@@ -1,6 +1,6 @@
-import type { Lesson } from "../lesson.ts";
-import type { Piece } from "../pieces.ts";
-import { message, words } from "../words.ts";
+import type { Lesson } from "./lesson.ts";
+import type { Piece } from "./pieces.ts";
+import { message, words } from "./words.ts";
 
 const Sentence = ({ lang, pieces }: { lang: string; pieces: Piece[] }) => (
   <p lang={lang}>{pieces.map(({ text, marked }) => (marked ? <mark>{text}</mark> : text))}</p>

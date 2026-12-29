@@ -97,11 +97,6 @@ mark {
   text-decoration: underline 0.15em;
   text-underline-offset: 0.2em;
 }
-say-in-screen,
-answer-form,
-result-box {
-  display: block;
-}
 [hidden] {
   display: none;
 }

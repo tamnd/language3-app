@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import type { Lesson } from "../lesson.ts";
-import { words } from "../words.ts";
 import { AnswerForm } from "./form.tsx";
+import type { Lesson } from "./lesson.ts";
 import { ResultBox } from "./result.tsx";
+import { words } from "./words.ts";
 
 export function Screen({ lesson, preview }: { lesson: Lesson; preview: boolean }) {
   const [view, setView] = useState(lesson.view);

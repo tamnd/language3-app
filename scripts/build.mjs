@@ -1,38 +1,37 @@
-// Build the app into the folder build/. usage: node scripts/build.mjs [--packs FOLDER] [--ui plain|preact]
+// Build the app into the folder build/. usage: node scripts/build.mjs [--packs FOLDER]
 //
 // FOLDER has the packs that `lhb pack` made. Without it, the app gets the small test course.
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
 
-const at = (path) => resolve(import.meta.dirname, "..", path);
-const { values } = parseArgs({ options: { packs: { type: "string" }, ui: { type: "string", default: "plain" } } });
-const out = at(`build/${values.ui}`);
+const root = resolve(import.meta.dirname, "..");
+const out = resolve(root, "build");
+const { values } = parseArgs({ options: { packs: { type: "string", default: resolve(root, "test/packs") } } });
 
 await rm(out, { recursive: true, force: true });
-await mkdir(out, { recursive: true });
+await mkdir(out);
 const { metafile } = await build({
-  entryPoints: [at(`src/ui/${values.ui}/main.${values.ui === "plain" ? "ts" : "tsx"}`)],
-  outfile: `${out}/main.js`,
+  absWorkingDir: root,
+  entryPoints: ["src/ui/main.tsx"],
+  outfile: "build/main.js",
   bundle: true,
   format: "esm",
   target: ["es2022"],
   minify: true,
-  legalComments: "linked",
   metafile: true,
-  absWorkingDir: at("."),
 });
-await cp(at("src/ui/index.html"), `${out}/index.html`);
-await cp(at("src/ui/screen.css"), `${out}/screen.css`);
-await cp(resolve(values.packs ?? at("test/packs")), `${out}/packs`, { recursive: true });
+await cp(resolve(root, "src/ui/index.html"), `${out}/index.html`);
+await cp(resolve(root, "src/ui/screen.css"), `${out}/screen.css`);
+await cp(resolve(values.packs), `${out}/packs`, { recursive: true });
 
-// The bytes of the file main.js that come from each folder.
-const parts = {};
-for (const [path, { bytesInOutput }] of Object.entries(
-  Object.values(metafile.outputs).find((o) => o.entryPoint).inputs,
-)) {
-  const name = path.match(/^(node_modules\/[^/]+|src\/ui\/(plain|preact)|src)/)[0];
-  parts[name] = (parts[name] ?? 0) + bytesInOutput;
-}
-console.log(`build: ${values.ui}`, parts);
+// The licence of each package must go with its code.
+const { bytes, inputs } = metafile.outputs["build/main.js"];
+const used = Object.keys(inputs).filter((path) => inputs[path].bytesInOutput);
+const packages = new Set(used.map((path) => path.match(/^node_modules\/((@[^/]+\/)?[^/]+)/)?.[1]).filter(Boolean));
+const texts = [...packages]
+  .sort()
+  .map(async (name) => `${name}\n\n${await readFile(resolve(root, "node_modules", name, "LICENSE"), "utf8")}`);
+await writeFile(`${out}/licences.txt`, (await Promise.all(texts)).join("\n\n"));
+console.log(`build: ${bytes} bytes of code, with ${[...packages].join(", ")}`);
