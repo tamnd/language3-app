@@ -26,7 +26,9 @@
     "test": "node --test 'test/*.test.ts'",
     "screen": "node scripts/screen.mjs",
     "offline": "node scripts/offline.mjs",
-    "writing": "node scripts/writing.mjs"
+    "writing": "node scripts/writing.mjs",
+    "lessons": "node scripts/lessons.mjs",
+    "lessons-screen": "node scripts/lessons-screen.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
