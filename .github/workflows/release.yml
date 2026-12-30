@@ -22,6 +22,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tamnd/language3-handbook
+          path: handbook
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+          enable-cache: false
+      - name: Make the online lessons
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir sound
+          if gh release download --repo tamnd/language3-handbook --pattern audio.tar.gz --dir "${RUNNER_TEMP}"; then
+            tar -C sound --strip-components=1 -xzf "${RUNNER_TEMP}/audio.tar.gz"
+          else
+            echo "::warning::The newest release of language3-handbook has no audio.tar.gz, so the lessons have no sound."
+          fi
+          scripts/lessons-release.sh handbook sound
       - name: Take the notes from the changelog
         run: python3 scripts/changes.py notes "${GITHUB_REF_NAME#v}" >"${RUNNER_TEMP}/notes.md"
       - name: Make the release
