@@ -2,6 +2,7 @@
 
 import { createContext } from "preact";
 import { useContext } from "preact/hooks";
+import type { Course } from "../../types.ts";
 import type { Source } from "../cards.ts";
 import type { Gloss, Picture } from "../data.ts";
 import type { RecordBook } from "../record.ts";
@@ -13,6 +14,10 @@ export interface Stage {
   sounds: Sounds;
   record: RecordBook;
   t: Texts;
+  /** The words and the rules of the language, for the answer check and for the row of letters. */
+  course: Course;
+  /** The round that is on the screen. */
+  skill?: string;
   /** The language tag of the book, for the voice of a screen reader and for the fonts. */
   tag: string;
   learner: string;
@@ -21,6 +26,8 @@ export interface Stage {
   /** The address of a file of the unit. */
   media: (file: string) => string;
   picture: (name: string) => Picture | undefined;
+  /** The other languages in which the same unit has explanations. */
+  learners: readonly string[];
   strokes: (() => Promise<StrokeFile>) | undefined;
 }
 

@@ -19,6 +19,8 @@ export interface FieldProps {
   language: string;
   /** Called one time for each attempt: after the last stroke, or when the learner goes on. */
   onDone: (written: Written) => void;
+  /** `false` when the page has its own rules for the field. The policy of some pages permits no style in the code. */
+  styled?: boolean;
 }
 
 const join = (line: readonly Point[]) => line.map((p) => p.join(" ")).join(" ");
@@ -105,7 +107,7 @@ const Credit = ({ text }: { text: string }) => (
   </p>
 );
 
-export function Field({ pack, char, language, onDone }: FieldProps) {
+export function Field({ pack, char, language, onDone, styled = true }: FieldProps) {
   const start = () => new Writing(char, pack.characters.get(char) as readonly Stroke[], pack.side, onDone);
   const [writing, setWriting] = useState(start);
   const [view, setView] = useState(writing.view);
@@ -134,7 +136,7 @@ export function Field({ pack, char, language, onDone }: FieldProps) {
   const values = { char, count, total };
   return (
     <div class="writing" lang={spoken} ref={root}>
-      <style>{style}</style>
+      {styled && <style>{style}</style>}
       <svg viewBox={`0 0 ${side} ${side}`} role="img" aria-label={fill(texts.field, values)}>
         <g class="cross">
           <path d={`M${side / 2} 0V${side}M0 ${side / 2}H${side}`} vector-effect="non-scaling-stroke" />

@@ -1,0 +1,93 @@
+/* The colours and the fonts of Language 3.0. The site and the lessons use this one file: copy it with the three fonts.
+   The page is white. Colour stands in small places only: the mark of a language, a link, one button, the progress.
+   <html data-theme="light|dark"> sets the theme, and the browser keeps it in localStorage.theme. */
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url(source-sans.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Baloo 2";
+  src: url(baloo.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playpen Sans";
+  src: url(playpen.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #1d1d1f;
+  --quiet: #5c5e63;
+  --line: #d9dbde; /* the way of the units; never the edge of a box */
+  --link: #1769d2;
+  --button: #ffd02e; /* the one main button of a page */
+  --on-button: #2b1d00;
+  --draft: #b04a00;
+  --good: #0b7a41;
+  --bad: #c62828;
+  --orange: #e8590c; /* the ring of the focus; not for text */
+
+  /* The languages, as on the covers of the books. */
+  --vi: #0a6c63;
+  --en: #1455c0;
+  --zh: #c3272b;
+  --ja: #2f3e8f;
+  --eo: #23802a;
+  --la: #7a2250;
+  --sjn: #4c6272;
+
+  /* The steps of a unit, for a number, a small sign or a word. Each one has 4.5 to 1 on the page. */
+  --listen: #1769d2;
+  --words: #9a5b00;
+  --build: #6b3fb5;
+  --speak: #ce3518;
+  --read: #12855a;
+  --write: #c42169;
+  --culture: #b04a00;
+  --task: #0f7c78;
+
+  --han: "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei";
+  --hant: "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei";
+  --kana: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo;
+  --text: "Source Sans 3";
+  --title: "Baloo 2";
+  --hand: "Playpen Sans";
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17181b;
+  --ink: #f1f1f1;
+  --quiet: #a9abb1;
+  --line: #3d4046;
+  --link: #8ab8ff;
+  --button: #ffd02e;
+  --on-button: #2b1d00;
+  --draft: #f0a36b;
+  --good: #7fd6a0;
+  --bad: #ff9a90;
+  --orange: #ff7a33;
+  --vi: #5fc2b6;
+  --en: #8ab0ff;
+  --zh: #ff8f8a;
+  --ja: #a9b4ff;
+  --eo: #7bcb82;
+  --la: #e39bc4;
+  --sjn: #a9bfcc;
+  --listen: #7db4ff;
+  --words: #ffc94d;
+  --build: #c0a5f2;
+  --speak: #ff9781;
+  --read: #6cc99f;
+  --write: #f59ac0;
+  --culture: #f0a36b;
+  --task: #69c4bf;
+}

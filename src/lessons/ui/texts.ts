@@ -49,7 +49,7 @@ const en = {
   notYet: "Not yet",
   right: "Right.",
   almost: "Almost. Look at each letter.",
-  wrong: "Not yet. This is the answer:",
+  wrong: "Not yet. The answer:",
   comesBack: "You see this one again.",
   back: "One more time",
   newWord: "New",
@@ -57,6 +57,7 @@ const en = {
   hearText: "Listen: {text}",
   slow: "Listen slowly",
   hearBoth: "Say both aloud.",
+  sayTune: "Say it. Let your voice follow the line.",
   example: "For example",
   thinkFirst: "Think of the answer first",
   next: "Next line",
@@ -93,6 +94,7 @@ const en = {
   sound: "This device cannot play the sound now.",
   person: "Card {n}",
   words: "New words",
+  after: "Good to know",
 };
 
 export type Texts = typeof en;
@@ -136,7 +138,7 @@ const vi: Texts = {
   notYet: "Chưa nhớ",
   right: "Đúng rồi.",
   almost: "Gần đúng. Hãy nhìn kỹ từng chữ.",
-  wrong: "Chưa đúng. Câu trả lời là:",
+  wrong: "Chưa đúng. Đáp án là:",
   comesBack: "Lát nữa bạn gặp lại câu này.",
   back: "Thêm một lần nữa",
   newWord: "Mới",
@@ -144,6 +146,7 @@ const vi: Texts = {
   hearText: "Nghe: {text}",
   slow: "Nghe chậm",
   hearBoth: "Hãy nói to cả hai.",
+  sayTune: "Hãy nói to. Để giọng đi theo đường này.",
   example: "Ví dụ",
   thinkFirst: "Hãy nghĩ câu trả lời trước",
   next: "Câu tiếp theo",
@@ -180,6 +183,7 @@ const vi: Texts = {
   sound: "Máy này chưa phát được âm thanh.",
   person: "Thẻ {n}",
   words: "Từ mới",
+  after: "Nên biết",
 };
 
 const zh: Texts = {
@@ -229,6 +233,7 @@ const zh: Texts = {
   hearText: "听：{text}",
   slow: "慢速听",
   hearBoth: "把两个都大声说出来。",
+  sayTune: "大声说出来，声音跟着这条线走。",
   example: "例如",
   thinkFirst: "先想一想答案",
   next: "下一句",
@@ -265,6 +270,7 @@ const zh: Texts = {
   sound: "这台设备现在不能播放声音。",
   person: "卡片 {n}",
   words: "新词",
+  after: "小知识",
 };
 
 const all: Record<string, Texts> = { en, vi, zh };

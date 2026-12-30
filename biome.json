@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!build",
+      "!build-lessons",
       "!test/courses",
       "!test/lessons",
       "!test/vectors",
@@ -15,5 +16,8 @@
       "!**/*.yml"
     ]
   },
-  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 }
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "overrides": [
+    { "includes": ["src/lessons/ui/lessons.css"], "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } } }
+  ]
 }

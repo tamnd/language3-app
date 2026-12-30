@@ -69,8 +69,8 @@ export function linesOf(unit: Unit): Entry[] {
 
 const SMALL = new Set(
   `a an the of to in on at is are am be you i me my your it and or for with that this not no do does one somebody
-   của là có một cái con các và hay ở cho với không này đó thì được bạn tôi anh chị em
-   的 是 在 一 个 你 我`.split(/\s+/),
+   dạ ạ ơi vâng nhé của là có một cái con các và hay ở cho với không này đó thì được bạn tôi anh chị em
+   的 是 在 一 个 你 我 啊 吧 呢`.split(/\s+/),
 );
 
 /** The words of a meaning or of a sentence. A text with no spaces gives its signs. */
