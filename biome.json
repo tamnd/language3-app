@@ -5,6 +5,7 @@
       "**",
       "!build",
       "!test/courses",
+      "!test/lessons",
       "!test/vectors",
       "!test/packs",
       "!test/strokes",
