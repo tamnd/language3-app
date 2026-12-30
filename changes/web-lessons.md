@@ -1,0 +1,1 @@
+- Added: The online lessons: a web page for each unit of the books, with six short rounds. The release has them as `lessons.tar.gz`.
