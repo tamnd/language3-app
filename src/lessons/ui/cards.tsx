@@ -460,15 +460,18 @@ function MatchCard({ card, onAnswer, onNext }: CardProps<Match>) {
   const mood = useMood();
   const play = usePlay();
   const { pairs } = card;
-  const rights = useMemo(
-    () => new Random(pairs.map((p) => plain(p.left)).join()).shuffle(pairs.map((_, i) => i)),
-    [pairs],
-  );
+  const mixed = useMemo(() => {
+    const order = new Random(pairs.map((p) => plain(p.left)).join()).shuffle(pairs.map((_, i) => i));
+    // Pairs that already stand side by side are no exercise.
+    return order.every((x, i) => x === i) ? [...order.slice(1), 0] : order;
+  }, [pairs]);
   const [open, setOpen] = useState<{ side: "left" | "right"; at: number }>();
   const [found, setFound] = useState<readonly number[]>([]);
   const [bad, setBad] = useState<readonly number[]>([]);
   const missed = useRef(new Set<number>());
   const done = found.length === pairs.length;
+  // At the end each word stands next to its meaning, because this is the last thing that the learner sees.
+  const rights = done ? pairs.map((_, i) => i) : mixed;
   useEffect(() => {
     if (!bad.length) return;
     const wait = setTimeout(() => setBad([]), 700);

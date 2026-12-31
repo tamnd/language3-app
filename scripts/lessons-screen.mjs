@@ -144,6 +144,9 @@ async function answer(page, card, wrong, name) {
     };
     if (wrong) await tap(0, 1);
     for (const i of card.pairs.keys()) await tap(i, i);
+    // Now each word stands next to its meaning.
+    const beside = (await right("").allInnerTexts()).map((x) => x.trim());
+    if (beside.some((x, i) => x !== texts[i].trim())) faults.push(`${name}: a word stands next to a wrong meaning`);
   } else if (card.kind === "think") {
     await look(page, name);
     await main.click();

@@ -20,6 +20,9 @@
 :lang(ja) {
   --cjk: "Signs JP", var(--kana);
 }
+:lang(ko) {
+  word-break: keep-all;
+}
 .target:lang(zh),
 h1 :lang(zh) {
   --cjk: "Signs SC", var(--han);
@@ -226,6 +229,10 @@ rt {
   line-height: 1.2;
   user-select: none;
   -webkit-user-select: none;
+}
+/* The vowel signs of Hindi stand above the letters, so the reading needs more room. */
+:lang(hi) rt {
+  line-height: 2;
 }
 [data-readings="off"] rt {
   display: none;
@@ -856,6 +863,10 @@ textarea.answer {
   grid-template-columns: 1fr 1.2fr;
   gap: 0 1.6rem;
   margin-top: 0.6rem;
+}
+.match > div {
+  display: grid;
+  grid-auto-rows: 1fr;
 }
 .match button {
   display: block;
