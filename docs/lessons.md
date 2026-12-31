@@ -28,6 +28,7 @@ The page can also show the whole unit as one text, with a tap for the reading an
 - A word has its sound at the first contact, when the book has a sound for it.
 - A lesson starts with the block `recall` of the unit, or with up to four items that are due.
 - An item comes back after 1, 3, 7, 16, 35 and 90 days. A wrong answer starts this again.
+- A book can have no sound. Then a question for the ear shows its text and says so, or it does not come. No card has only a button to hear.
 - Nothing is lost by a wrong answer. There are no points and no clock.
 
 ## One right answer
@@ -57,7 +58,7 @@ A program makes most of the questions, so a question can have two right answers 
 
 The pages work with this policy: `default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`. A page sends no request to another host.
 
-`scripts/lessons-release.sh HANDBOOK` makes `dist/lessons.tar.gz` with the fonts, the pictures and the sound. The release of the app has this file, and the site takes it from there. The colours and the fonts are in `src/lessons/ui/tokens.css`, which is a copy of the file of the site. `src/lessons/ui/lessons.css` has the rest of the style.
+`scripts/lessons-release.sh HANDBOOK` makes `dist/lessons.tar.gz` with the fonts, the pictures and the sound. The file `audio.toml` of the handbook says which books have a sound, and a script of the handbook gets and checks it. The release of the app has this file, and the site takes it from there. The colours and the fonts are in `src/lessons/ui/tokens.css`, which is a copy of the file of the site. `src/lessons/ui/lessons.css` has the rest of the style.
 
 ## The storage
 
