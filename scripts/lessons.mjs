@@ -9,6 +9,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
+import { beforeOf } from "../src/lessons/data.ts";
 import { faultsOf } from "../src/lessons/faults.ts";
 import { roundsOf, secondsOf } from "../src/lessons/rounds.ts";
 import { plain } from "../src/lessons/text.ts";
@@ -26,8 +27,6 @@ const { values } = parseArgs({
 });
 const out = resolve(values.out);
 const ui = resolve(root, "src/lessons/ui");
-/** A review can ask for items of so many units before the unit of the page. More of them make the first visit slow. */
-const BEFORE = 10;
 
 await rm(out, { recursive: true, force: true });
 
@@ -112,7 +111,7 @@ async function strokesOf(target, signs) {
 
 const lessons = [];
 for (const book of (await readdir(values.units)).sort()) {
-  const before = [];
+  const units = [];
   for (const file of (await readdir(resolve(values.units, book))).filter((f) => f.endsWith(".json")).sort()) {
     const unit = JSON.parse(await readFile(resolve(values.units, book, file), "utf8"));
     const { target, learner, level } = unit.book;
@@ -145,7 +144,7 @@ for (const book of (await readdir(values.units)).sort()) {
     );
     const strokes = await strokesOf(target, signs);
     const known = new Set(strokes?.characters.map((c) => c.char));
-    const rounds = roundsOf({ unit, before, strokes: known });
+    const rounds = roundsOf({ unit, before: beforeOf(units, units.length), strokes: known });
     const faults = rounds.flatMap(faultsOf);
     if (faults.length) throw new Error(`${book} ${unit.unit}: ${faults.join("; ")}`);
     const name = `${target}-from-${learner}-${level}-${String(unit.unit).padStart(2, "0")}`;
@@ -166,13 +165,13 @@ for (const book of (await readdir(values.units)).sort()) {
         media: [...new Set([...files, ...(fonts[target] ?? []), ...(strokes ? later : [])])],
       },
     });
-    before.unshift(unit);
+    units.push(unit);
   }
 }
 for (const [i, lesson] of lessons.entries()) {
-  const isBefore = (x) => ["target", "learner", "level"].every((key) => x[key] === lesson[key]);
-  const old = lessons.slice(0, i).filter(isBefore).slice(-BEFORE).reverse();
-  lesson.files.units.push(...old.map((x) => x.files.units[0]));
+  const inBook = (x) => ["target", "learner", "level"].every((key) => x[key] === lesson[key]);
+  const old = lessons.slice(0, i).filter(inBook);
+  lesson.files.units.push(...beforeOf(old, old.length).map((x) => x.files.units[0]));
 }
 
 // One page for each unit. It has an entry for each language of the learners.

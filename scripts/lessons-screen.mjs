@@ -215,7 +215,13 @@ for (const unit of values.units.split(",")) {
   const context = await browser.newContext({ viewport: SIZES[390], reducedMotion: "reduce", hasTouch: true });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
-  page.on("console", (x) => ["error", "warning"].includes(x.type()) && !x.text().includes("ERR_INTERNET_DISCONNECTED") && faults.push(`${unit}: console: ${x.text()}`));
+  page.on(
+    "console",
+    (x) =>
+      ["error", "warning"].includes(x.type()) &&
+      !x.text().includes("ERR_INTERNET_DISCONNECTED") &&
+      faults.push(`${unit}: console: ${x.text()}`),
+  );
   page.on("pageerror", (x) => faults.push(`${unit}: ${x.stack}`));
   page.on("request", (x) => !x.url().startsWith(origin) && faults.push(`${unit}: a request to ${x.url()}`));
   const target = unit.split("/")[0];

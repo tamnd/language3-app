@@ -38,11 +38,13 @@ A program makes most of the questions, so a question can have two right answers 
 - Two options of a question never have the same meaning, the same form or the same reading. `mixed` in `src/lessons/pool.ts` decides. It says "too near" when it is not sure, and then the two never meet.
 - A question that the program makes has at least two wrong options. When the unit does not have them, there is no question.
 - A question with a gap shows the meaning of the missing word and of the sentence, so only one word is right.
-- The program asks for words in order only when the order of the language is fixed: not for Latin and Esperanto. It also accepts the second right order of a sentence with a name, such as `Em tên là Lan` and `Tên em là Lan`.
+- The program asks for words in order only when the order of the language is fixed: in English, Vietnamese and Chinese. It also accepts the second right order of a sentence with a name, such as `Em tên là Lan` and `Tên em là Lan`.
+- An answer with two parts, such as `accendit and everrit`, has no single right option. The learner compares it.
+- The learner types only in a language with Latin letters, or the sound of a sign in Chinese and Japanese. For Korean and Hindi, the learner compares.
 - A typed answer goes through the [answer check](answer-check.md) of the app.
 - For a pair of sounds, the learner speaks and compares. The page does not judge a voice, and it never uses the microphone.
 
-`src/lessons/faults.ts` looks for these faults in finished rounds. The build stops when it finds one, and the tests run it over all units in `test/lessons`. To read all cards of a unit as text, use `node scripts/exercises.mjs FOLDER [NAME]`.
+`src/lessons/faults.ts` looks for these faults in finished rounds. The build stops when it finds one, and the tests run it over all units in `test/lessons`. `LESSONS=FOLDER node --test test/lessons.test.ts` runs them over the units of all books. To read all cards of a unit as text, use `node scripts/exercises.mjs FOLDER [NAME]`.
 
 ## The files
 

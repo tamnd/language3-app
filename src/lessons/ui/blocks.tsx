@@ -120,6 +120,21 @@ function Part({ block }: { block: Block }): ComponentChildren {
           </div>
         </>
       );
+    case "song":
+      return (
+        <>
+          <Title of={block} />
+          <p class="quiet">
+            <Rich>{block.meaning}</Rich>
+          </p>
+          {block.verses.map((verse, i) => (
+            <Rows key={i} rows={verse} />
+          ))}
+          <p class="quiet small">
+            <Rich>{block.by}</Rich>
+          </p>
+        </>
+      );
     case "words":
       return (
         <>

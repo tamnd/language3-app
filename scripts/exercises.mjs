@@ -2,7 +2,7 @@
 //
 // FOLDER has a folder for each book with one JSON file for each unit. NAME is a part of the name of a book.
 import { readdir, readFile } from "node:fs/promises";
-import { SKILLS } from "../src/lessons/data.ts";
+import { beforeOf, SKILLS } from "../src/lessons/data.ts";
 import { roundOf, secondsOf } from "../src/lessons/rounds.ts";
 import { plain } from "../src/lessons/text.ts";
 
@@ -50,7 +50,7 @@ for (const book of (await readdir(folder)).filter((x) => x.includes(name)).sort(
   const units = await Promise.all(files.map(async (f) => JSON.parse(await readFile(`${folder}/${book}/${f}`, "utf8"))));
   for (const [i, unit] of units.entries()) {
     for (const skill of SKILLS) {
-      const round = roundOf({ unit, before: units.slice(0, i), strokes }, skill);
+      const round = roundOf({ unit, before: beforeOf(units, i), strokes }, skill);
       const time = round.cards.reduce((sum, card) => sum + secondsOf(card), 0);
       console.log(`\n=== ${book} ${unit.unit} ${skill}: ${round.cards.length} cards, ${time} seconds`);
       for (const card of round.cards) console.log(`  ${tell(card)}`);

@@ -1,10 +1,10 @@
 // The six rounds of a unit. Each one takes two to four minutes. docs/lessons.md describes the order of the cards.
 
-import type { Card, ItemId, Quiz, Round, Source } from "./cards.ts";
+import { type Card, type ItemId, isQuiz, type Quiz, type Round, type Source } from "./cards.ts";
 import { type Block, type BlockOf, type Gloss, of, SKILLS, type Skill, stepsOf, type Text, type Unit } from "./data.ts";
 import { isCard, Maker } from "./makers.ts";
 import { type Entry, linesOf, wordsOf } from "./pool.ts";
-import { hasTarget, plain } from "./text.ts";
+import { find, hasTarget, plain, simple } from "./text.ts";
 
 /** The seconds that a card takes. The numbers are our estimate, and no learner has tested them. */
 export function secondsOf(card: Card): number {
@@ -91,7 +91,7 @@ function listen(source: Source, make: Maker): Card[] {
   const talks = of(blocks, "talk");
   for (const block of talks) cards.push(chatOf(blocks, block));
   const lines = make.random.shuffle(
-    uniqueLines(make.lines.filter((e) => talks.some((t) => t.rows.some((r) => r.text === e.text)))),
+    unique(make.lines.filter((e) => talks.some((t) => t.rows.some((r) => r.text === e.text)))),
   );
   const heard = lines.map((e) => make.meaning(e, { ear: true })).filter(isCard);
   const after = tips(blocks.slice(blocks.lastIndexOf(talks.at(-1) as Block) + 1), ["big", "p", "ul"]);
@@ -105,7 +105,7 @@ function listen(source: Source, make: Maker): Card[] {
   return [...cards, ...fit(cards, mix<Card>(book, heard.slice(0, 5), back.slice(0, 5)))];
 }
 
-const uniqueLines = (lines: readonly Entry[]): Entry[] =>
+const unique = (lines: readonly Entry[]): Entry[] =>
   lines.filter((e, i) => lines.findIndex((x) => x.id === e.id) === i);
 
 function words(source: Source, make: Maker): Card[] {
@@ -173,7 +173,7 @@ function build(source: Source, make: Maker): Card[] {
   }
   const examples = new Set(of(blocks, "examples").flatMap((b) => b.rows.map((r) => `s:${plain(r.text)}`)));
   const lines = make.random
-    .shuffle(uniqueLines(make.lines))
+    .shuffle(unique(make.lines))
     .sort((a, b) => Number(examples.has(b.id)) - Number(examples.has(a.id)));
   const orders = lines.map((e) => make.order(e.text, { ask: "order", item: e.id, prompt: e.meaning })).filter(isCard);
   const gaps = [...lines]
@@ -194,7 +194,7 @@ function speak(source: Source, make: Maker): Card[] {
     if (next?.kind === "p") cards.push(tip([next]));
   }
   const mine = new Set(talks.flatMap((b) => b.rows.map((r) => r.text)));
-  const lines = make.random.shuffle(uniqueLines(make.lines.filter((e) => mine.has(e.text))));
+  const lines = make.random.shuffle(unique(make.lines.filter((e) => mine.has(e.text))));
   const asked = lines.map((e, i) => (i % 2 ? make.gap(e) : make.word(e))).filter(isCard);
   const tunes: Card[] = [...of(blocks, "tones"), ...of(blocks, "pitch")].flatMap((b) =>
     b.rows.map((row): Card => ({ kind: "tune", row })),
@@ -263,6 +263,17 @@ function read(source: Source, make: Maker): Card[] {
   const story = of(blocks, "story")[0];
   if (text.length && !story) cards.push(tip(text));
   const again: Card[] = story ? [{ kind: "read", blocks: [...text, story], title: story.title ?? [] }] : [];
+  // A story with no questions and no new words of its own asks for words of the unit.
+  if (story && !late.length && !cards.some(isQuiz)) {
+    const inStory = simple(story.rows.map((r) => plain(r.text)).join(" "));
+    const own = make.random.shuffle(make.words);
+    const here = own.filter((e) => find(inStory, plain(e.text)) >= 0);
+    late.push(
+      ...unique([...here, ...own])
+        .map((e) => make.meaning(e))
+        .filter(isCard),
+    );
+  }
   return [...cards, ...fit([...cards, ...again], late.slice(0, 4)), ...again];
 }
 
@@ -294,7 +305,15 @@ function glossCards(glosses: readonly Gloss[], make: Maker): Card[] {
 const canOf = (blocks: readonly Block[], make: Maker) =>
   of(blocks, "can")
     .flatMap((b) => b.rows)
-    .filter((r) => !/^(hear|nghe|听)/iu.test(plain(r.goal)) || plain(r.text).split(/[,，、]/u).some((x) => make.sounds.of(x)));
+    .filter(
+      (r) =>
+        !/^(hear|nghe|听)/iu.test(plain(r.goal)) ||
+        plain(r.text)
+          .split(/[,，、]/u)
+          .some((x) => make.sounds.of(x)),
+    );
+
+const MOST_CAN = 5;
 
 function write(source: Source, make: Maker): Card[] {
   const { step, after } = stepsOf(source.unit);
@@ -321,8 +340,10 @@ function write(source: Source, make: Maker): Card[] {
     if (block.kind === "real") cards.push({ kind: "show", blocks: [block], ...(title && { title }) });
     if (block.kind === "write") cards.push({ kind: "free", block });
   }
-  const can = canOf(after, make).map((r) => make.think("can", r.goal, r.text));
-  cards.push(...can);
+  // The last unit has a row for each unit of the book. A few of them are enough for one round.
+  const can = canOf(after, make);
+  const chosen = can.length > MOST_CAN ? make.random.shuffle(can).slice(0, MOST_CAN) : can;
+  cards.push(...chosen.map((r) => make.think("can", r.goal, r.text)));
   const end = after.filter((b) => b.kind === "culture" || b.kind === "task" || b.kind === "next");
   return [...cards, ...end.map((b): Card => ({ kind: "after", blocks: [b] }))];
 }
@@ -343,7 +364,7 @@ function nowOf(source: Source, make: Maker, skill: Skill): Gloss[] {
   const texts = new Set(
     blocks.flatMap((b) => (b.kind === "talk" || b.kind === "examples" ? b.rows.map((r) => r.text) : [])),
   );
-  const own = uniqueLines(make.lines.filter((e) => texts.has(e.text)));
+  const own = unique(make.lines.filter((e) => texts.has(e.text)));
   if (own.length > 2) {
     // The longer sentences say more. The first one of the dialogue stays first.
     const best = [...own].sort((a, b) => plain(b.meaning).length - plain(a.meaning).length).slice(0, 3);

@@ -73,8 +73,21 @@ const SMALL = new Set(
    的 是 在 一 个 你 我 啊 吧 呢`.split(/\s+/),
 );
 
+/** A round compares the same texts many times, so the answer for each text stays here. */
+function cached<T>(make: (text: string) => T): (text: string) => T {
+  const known = new Map<string, T>();
+  return (text) => {
+    let found = known.get(text);
+    if (found === undefined) {
+      found = make(text);
+      known.set(text, found);
+    }
+    return found;
+  };
+}
+
 /** The words of a meaning or of a sentence. A text with no spaces gives its signs. */
-export function tokensOf(text: string): Set<string> {
+export const tokensOf = cached((text: string): ReadonlySet<string> => {
   const flat = simple(text).replace(/'(?:s|re|m|ll|d)\b/gu, "");
   const parts = flat
     .split(" ")
@@ -86,9 +99,9 @@ export function tokensOf(text: string): Set<string> {
     );
   const words = parts.filter((x) => !SMALL.has(x));
   return new Set(words.length ? words : parts);
-}
+});
 
-const within = (a: Set<string>, b: Set<string>) => [...a].every((x) => b.has(x));
+const within = (a: ReadonlySet<string>, b: ReadonlySet<string>) => [...a].every((x) => b.has(x));
 
 /** Two texts say nearly the same: one has all words of the other, or more than half of all words are in both. */
 export function near(a: string, b: string): boolean {
@@ -100,16 +113,20 @@ export function near(a: string, b: string): boolean {
 }
 
 /** Each sense of a meaning: 'good; OK' has two. */
-export const sensesOf = (meaning: Text): string[] =>
-  plain(meaning)
+export const sensesOf = (meaning: Text): readonly string[] => senses(plain(meaning));
+
+const senses = cached((meaning: string): readonly string[] =>
+  meaning
+    .replace(/[(（][^)）]*[)）]/gu, "")
     .split(/[;,/；，、]|\s+or\s+|\s+hoặc\s+/u)
-    .map((x) => simple(x.replace(/\([^)]*\)/g, "")))
-    .filter(Boolean);
+    .map(simple)
+    .filter(Boolean),
+);
 
 /** The two words can stand for each other: they look or sound the same, or they share a sense. */
 export function sameWord(a: Entry, b: Entry): boolean {
   const [x, y] = [plain(a.text), plain(b.text)];
-  if (fold(x) === fold(y)) return true;
+  if (fold(x) === fold(y) || simple(plain(a.short)) === simple(plain(b.short))) return true;
   const mine = new Set(sensesOf(a.meaning));
   return sensesOf(b.meaning).some((s) => mine.has(s));
 }

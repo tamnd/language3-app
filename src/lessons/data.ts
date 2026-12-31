@@ -45,6 +45,7 @@ interface Kinds {
   story: { meaning: Text; picture: string; rows: { text: Text; glosses: Gloss[] }[] };
   words: { rows: WordRow[] };
   pattern: { parts: Text[]; meanings: Text[]; more: Text[][]; change: boolean[] };
+  song: { meaning: Text; verses: Gloss[][]; by: Text };
   mistake: { no: Text; yes: Text; why: Text };
   ladder: { rows: (Gloss & { note: Text })[] };
   examples: { rows: Gloss[] };
@@ -162,6 +163,13 @@ export function stepsOf(unit: Unit): Steps {
   }
   return out;
 }
+
+/** A round can ask for items of so many units before its own unit. More of them make the first visit slow. */
+const BEFORE = 10;
+
+/** The units before one unit of a book, the nearest one first. */
+export const beforeOf = (units: readonly Unit[], at: number): Unit[] =>
+  units.slice(Math.max(0, at - BEFORE), at).reverse();
 
 /** The blocks of one kind. */
 export const of = <K extends Kind>(blocks: readonly Block[], kind: K): BlockOf<K>[] =>

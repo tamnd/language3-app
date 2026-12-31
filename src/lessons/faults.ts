@@ -14,9 +14,12 @@ function faultOf(card: Card): string | undefined {
   switch (card.kind) {
     case "choose": {
       const options = card.options.map((x) => plain(x).trim());
+      // Two options can have the same letters and another sound or stress, and the screen shows both.
+      const shown = card.options.map((x) => JSON.stringify(x));
       if (options.length < 2) return "one option";
       if (options.some((x) => !x)) return "an empty option";
-      if (!flat(options)) return `the same option two times: ${options.join(" / ")}`;
+      if (!flat(shown) || (card.ask !== "better" && !flat(options)))
+        return `the same option two times: ${options.join(" / ")}`;
       if (card.right < 0 || card.right >= options.length) return "no right option";
       if (!card.prompt && !card.heard && !card.about?.length && card.ask !== "better") return "no question";
       return undefined;

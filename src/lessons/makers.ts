@@ -20,6 +20,10 @@ const SYLLABLES = "là không phải có một hai ba và hay ở của gì này
 const DEMONSTRATIVES = new Set(["đây", "đó", "kia", "this", "that", "it", "he", "she", "there", "这", "那"]);
 const LINKS = new Set(["là", "is", "是"]);
 const TAILS = new Set(["hả", "ạ", "吗", "呢", "chưa", "nhé"]);
+/** A text with the letters of a usual keyboard. */
+const LATIN = /^[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]+$/u;
+/** The answer check knows how these signs sound, so the learner can write the sound. */
+const SOUNDS = new Set(["zh", "ja"]);
 const OPTIONS = 4;
 
 type Exercise = BlockOf<"exercise"> | BlockOf<"try">;
@@ -37,7 +41,7 @@ export class Maker {
   readonly #known: Set<string>;
   readonly #target: string;
   readonly #strict: boolean;
-  /** The learner can write each word of the unit with letters. The signs of zh and ja need another keyboard. */
+  /** The learner can write each word of the unit with Latin letters. The other scripts need another keyboard. */
   readonly canType: boolean;
 
   constructor({ unit, before }: Source, seed: string) {
@@ -49,7 +53,7 @@ export class Maker {
     this.#twins = twins(this.all);
     this.#target = unit.book.target;
     this.#strict = FIXED.has(this.#target);
-    this.canType = this.#target !== "zh" && this.#target !== "ja";
+    this.canType = this.words.every((e) => LATIN.test(plain(e.text)));
     this.#names = new Set(Object.values(unit.people).flatMap((p) => fold(plain(p.name)).split(" ")));
     const known = [
       ...this.all.map((e) => plain(e.text)),
@@ -279,6 +283,16 @@ export class Maker {
     if (item.heard && !said && !blank) rest.help = [{ target: item.heard }];
     if (item.heard && !said) rest.mute = true;
 
+    const think = (block?: Block): Think => {
+      const { reason: _, ...bare } = omit(rest);
+      const card: Think = { kind: "think", ...bare, answer: answer.text };
+      if (item.heard && !said && blank) card.prompt = [{ target: item.heard }];
+      if (block) card.see = block;
+      return card;
+    };
+    // 'accendit and everrit' is an answer with two parts. The learner compares it.
+    if (right && isPair(answer.text)) return think(see);
+
     // `bank`: the answer is one of the words of the bank.
     if (block.bank.length > 2) {
       const flat = plain(answer.text);
@@ -288,7 +302,7 @@ export class Maker {
       const inside = hits.length ? hits : block.bank.filter((x) => right && plain(right).includes(plain(x)));
       const best = inside.sort((a, b) => plain(b).length - plain(a).length)[0];
       if (!best || (item.heard && !said && (same || find(plain(item.heard), plain(best)) >= 0))) return undefined;
-      const wrong = this.random.shuffle(block.bank.filter((x) => x !== best)).slice(0, 4);
+      const wrong = this.random.shuffle(distinct(block.bank).filter((x) => plain(x) !== plain(best))).slice(0, 4);
       return this.#choose([best, ...wrong], best, { ...rest, target: right !== undefined });
     }
     // `a or b`: the answer is one of the words of the item.
@@ -298,7 +312,7 @@ export class Maker {
     if (hit && list.length > 1) {
       if (item.heard && !said) return undefined;
       const { prompt: _, ...bare } = rest;
-      const lead = leadOf(item.text);
+      const lead = leadOf(item.text) ?? (asks(item.text) ? item.text : undefined);
       return this.#choose(list, hit, { ...bare, ...(lead && { prompt: lead }), target: true });
     }
     // Each item asks for one of a few answers, such as "A question" or "A name".
@@ -310,6 +324,8 @@ export class Maker {
     }
     if (same) {
       if (!said) return undefined;
+      if (!this.canType && !SOUNDS.has(this.#target))
+        return { kind: "think", ...omit(rest), ask: "dictation", answer: answer.text };
       return {
         kind: "type",
         ...omit(rest),
@@ -333,11 +349,7 @@ export class Maker {
       const order = this.order(right, omit(rest));
       if (order) return order;
     }
-    const think: Think = { kind: "think", ...omit(rest), answer: answer.text };
-    delete think.reason;
-    if (item.heard && !said && blank) think.prompt = [{ target: item.heard }];
-    if (see) think.see = see;
-    return think;
+    return think(see);
   }
 
   /** The label of each item, when all items are the same question with a few short answers. */
@@ -403,6 +415,19 @@ const unique = (texts: readonly Text[]): Text[] => {
     return key && !seen.has(key) && seen.add(key);
   });
 };
+
+/** The texts of a list, each one time. 'Sie' and 'sie' are two. */
+const distinct = (texts: readonly Text[]): Text[] =>
+  texts.filter((x, i) => texts.findIndex((y) => plain(y) === plain(x)) === i);
+
+const JOINS = /^\s*(?:and|và|和|与|then|rồi|再|然后|[,;/，、；])\s*$/u;
+/** An answer with two texts that belong together. */
+const isPair = ([, join, next]: Text): boolean =>
+  typeof join === "string" && JOINS.test(join) && typeof next === "object" && "target" in next;
+
+/** The item says more than the words of its list: 'Which word does Mai get, *Sie* or *du*?' */
+const asks = (text: Text): boolean =>
+  text.some((x) => typeof x === "string" && /\p{L}/u.test(x.replace(/\b(?:or|and)\b|hoặc|hay|và|还是|或|和/gu, "")));
 
 /** The other orders that are right: 'Tên em là Lan' for 'Em tên là Lan', and 'Ba em là anh Minh' for 'Anh Minh là ba em'. */
 function others(words: readonly string[], people: ReadonlySet<string>): string[] {
