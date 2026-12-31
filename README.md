@@ -28,6 +28,8 @@ The lesson player leads a learner through one unit from start to end, with a fin
 
 A field for writing by hand checks the order and the direction of the strokes of a character. Its code and its strokes load only for a course that has strokes. The lesson player offers it at the end of each part. [docs/writing.md](docs/writing.md) describes it.
 
+The online lessons are web pages, one for each unit of the books. A unit has six short rounds: listen, words, build, speak, read and write. The exercises come from the text of the book. A page works with no account, and after the first visit it works with no network. [docs/lessons.md](docs/lessons.md) describes them.
+
 ## The repositories
 
 | Repository | Content |
@@ -58,6 +60,14 @@ npm run build -- --packs FOLDER
 ```
 
 The folder `build` then has the app as static files. `FOLDER` has the packs that `lhb pack` made. Without `--packs`, the app has the small test course.
+
+## Build the online lessons
+
+```sh
+scripts/lessons-release.sh ../language3-handbook
+```
+
+The file `dist/lessons.tar.gz` then has the lessons as static files. `npm run lessons` makes the lessons of the tests in the folder `build-lessons`, with no pictures and no sound.
 
 ## Help
 

@@ -30,10 +30,10 @@ start style python3 scripts/style.py
 start packages npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
 finish
 
-for name in check types test build; do start $name npm run --silent $name; done
+for name in check types test build lessons; do start $name npm run --silent $name; done
 finish
 
-# These three open the built app in Chrome.
-for name in screen offline writing; do start $name npm run --silent $name; done
+# These four open the built app and the built lessons in Chrome.
+for name in screen offline writing lessons-screen; do start $name npm run --silent $name; done
 finish
 echo "ci: all checks passed"

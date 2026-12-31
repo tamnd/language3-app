@@ -1,0 +1,303 @@
+{
+  "en": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "words": {
+        "i'm": "i am",
+        "you're": "you are",
+        "he's": "he is",
+        "she's": "she is",
+        "it's": "it is",
+        "we're": "we are",
+        "they're": "they are",
+        "i'd": "i would",
+        "isn't": "is not",
+        "aren't": "are not",
+        "don't": "do not",
+        "doesn't": "does not",
+        "can't": "cannot",
+        "colour": "color",
+        "favourite": "favorite"
+      }
+    },
+    "joined_by": "'",
+    "endings": ["s", "es", "ed", "d", "ing"]
+  },
+  "eo": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "letters": {
+        "cx": "ĉ",
+        "gx": "ĝ",
+        "hx": "ĥ",
+        "jx": "ĵ",
+        "sx": "ŝ",
+        "ux": "ŭ",
+        "ch": "ĉ",
+        "gh": "ĝ",
+        "hh": "ĥ",
+        "jh": "ĵ",
+        "sh": "ŝ"
+      }
+    },
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0302", "U+0306"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "a1-u20"
+    },
+    "endings": ["n", "j", "jn", "as", "is", "os", "us", "u"]
+  },
+  "ja": {
+    "spaces": "none",
+    "fold": "NFKC",
+    "case": "ignore",
+    "typo_from": 0,
+    "readings": {
+      "kana": {
+        "accept_until": "a1-u20"
+      },
+      "romaji": {
+        "same": {
+          "letters": {
+            "ou": "ō",
+            "oo": "ō",
+            "uu": "ū",
+            "ee": "ē",
+            "aa": "ā",
+            "ii": "ī"
+          }
+        },
+        "show_until": "a1-u04",
+        "accept_until": "a1-u04"
+      }
+    }
+  },
+  "la": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "letters": {
+        "ā": "a",
+        "ē": "e",
+        "ī": "i",
+        "ō": "o",
+        "ū": "u",
+        "ȳ": "y",
+        "j": "i",
+        "v": "u"
+      }
+    },
+    "marks": {
+      "mark": ["U+0304"]
+    },
+    "endings": ["m", "s", "um", "am", "em", "us", "is", "ō", "a", "ae"]
+  },
+  "vi": {
+    "spaces": "syllables",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 0,
+    "same": {
+      "letters": {
+        "òa": "oà",
+        "óa": "oá",
+        "ỏa": "oả",
+        "õa": "oã",
+        "ọa": "oạ",
+        "òe": "oè",
+        "óe": "oé",
+        "ỏe": "oẻ",
+        "õe": "oẽ",
+        "ọe": "oẹ",
+        "ùy": "uỳ",
+        "úy": "uý",
+        "ủy": "uỷ",
+        "ũy": "uỹ",
+        "ụy": "uỵ"
+      },
+      "words": {
+        "kỷ": "kỉ",
+        "mỹ": "mĩ",
+        "lý": "lí",
+        "sỹ": "sĩ",
+        "bác sỹ": "bác sĩ"
+      }
+    },
+    "marks": {
+      "tone": ["U+0300", "U+0301", "U+0303", "U+0309", "U+0323"],
+      "mark": ["U+0302", "U+0306", "U+031B"]
+    },
+    "plain": {
+      "đ": "d"
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "a1-u02"
+    }
+  },
+  "zh": {
+    "spaces": "none",
+    "fold": "NFKC",
+    "case": "ignore",
+    "typo_from": 0,
+    "readings": {
+      "pinyin": {
+        "marks": {
+          "tone": ["U+0304", "U+0301", "U+030C", "U+0300"]
+        },
+        "digits": {
+          "1": "U+0304",
+          "2": "U+0301",
+          "3": "U+030C",
+          "4": "U+0300",
+          "5": ""
+        },
+        "same": {
+          "letters": {
+            "v": "ü",
+            "u:": "ü"
+          }
+        },
+        "accept_until": "a1-u20",
+        "show_until": "a1-u07"
+      }
+    }
+  },
+  "sjn": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "letters": {
+        "â": "á",
+        "ê": "é",
+        "î": "í",
+        "ô": "ó",
+        "û": "ú",
+        "ŷ": "ý",
+        "ë": "e"
+      }
+    },
+    "marks": {
+      "mark": ["U+0301", "U+0302", "U+0308"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "f1-u20"
+    }
+  },
+  "de": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "letters": {
+        "ß": "ss"
+      }
+    },
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0300", "U+0301", "U+0302", "U+0303", "U+0308", "U+0327"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "b1-9"
+    },
+    "endings": ["e", "en", "er", "es", "em", "t", "st", "n", "s"]
+  },
+  "es": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0300", "U+0301", "U+0302", "U+0303", "U+0308", "U+0327"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "b1-9"
+    },
+    "endings": ["o", "a", "os", "as", "s", "es"]
+  },
+  "fr": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "same": {
+      "letters": {
+        "œ": "oe"
+      }
+    },
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0300", "U+0301", "U+0302", "U+0303", "U+0308", "U+0327"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "b1-9"
+    },
+    "endings": ["e", "s", "es", "ent", "er", "ez", "é", "x"]
+  },
+  "it": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0300", "U+0301", "U+0302", "U+0303", "U+0308", "U+0327"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "b1-9"
+    },
+    "endings": ["o", "a", "i", "e"]
+  },
+  "pt": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 5,
+    "joined_by": "'",
+    "marks": {
+      "mark": ["U+0300", "U+0301", "U+0302", "U+0303", "U+0308", "U+0327"]
+    },
+    "marks_missing": {
+      "verdict": "almost",
+      "until": "b1-9"
+    },
+    "endings": ["o", "a", "os", "as", "s", "es"]
+  },
+  "ko": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 0
+  },
+  "hi": {
+    "spaces": "words",
+    "fold": "NFC",
+    "case": "ignore",
+    "typo_from": 0,
+    "same": {
+      "letters": {
+        "।": ""
+      }
+    }
+  }
+}
