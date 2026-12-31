@@ -277,6 +277,7 @@ export class Maker {
     else if (item.heard && !said) rest.prompt = [{ target: item.heard }];
 
     if (item.heard && !said && !blank) rest.help = [{ target: item.heard }];
+    if (item.heard && !said) rest.mute = true;
 
     // `bank`: the answer is one of the words of the bank.
     if (block.bank.length > 2) {

@@ -419,10 +419,11 @@ function Answers({ children }: { children: ComponentChildren }) {
 }
 
 function Exercise({ block }: { block: BlockOf<"exercise"> | BlockOf<"try"> }) {
+  const { sounds } = useStage();
   const line = (x: ExerciseItem, i: number) => (
     <li key={i}>
       <Rich>{x.text}</Rich>
-      {x.heard && <Hear text={x.heard} />}
+      {x.heard && (sounds.of(plain(x.heard)) ? <Hear text={x.heard} /> : <Target>{x.heard}</Target>)}
     </li>
   );
   const some = block.items.some((x) => x.answer);

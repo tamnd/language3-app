@@ -134,6 +134,31 @@ export function pieces(text: Text, glosses: readonly Gloss[]): Piece[] {
   return out;
 }
 
+const OPENING = /[“‘«「『（(¿¡]+$/u;
+const CLOSING = /^[^\s\p{L}\p{M}\p{N}“‘«「『（(¿¡]+/u;
+
+/** A piece with the marks that must stay on its line. */
+export interface Bound extends Piece {
+  lead: string;
+  tail: string;
+}
+
+/** Give each word the marks that touch it, so that a line never ends with '“' and never starts with '!'. */
+export function bound(parts: readonly Piece[]): Bound[] {
+  const out = parts.map((part): Bound => ({ ...part, lead: "", tail: "" }));
+  for (const [i, part] of out.entries()) {
+    if (part.gloss) continue;
+    const [before, after] = [out[i - 1], out[i + 1]];
+    const tail = before?.gloss ? (plain(part.text).match(CLOSING)?.[0] ?? "") : "";
+    if (before?.gloss) before.tail = tail;
+    const rest = slice(part.text, tail.length, plain(part.text).length);
+    const lead = after?.gloss ? (plain(rest).match(OPENING)?.[0] ?? "") : "";
+    if (after?.gloss) after.lead = lead;
+    part.text = slice(rest, 0, plain(rest).length - lead.length);
+  }
+  return out;
+}
+
 const TERMINAL = /[\s.!?…。！？,，、:：;"“”„「」]+$/u;
 
 export interface Tokens {

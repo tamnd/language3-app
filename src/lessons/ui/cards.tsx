@@ -29,7 +29,7 @@ import { plain, simple } from "../text.ts";
 import { Blocks, Curve } from "./blocks.tsx";
 import { Icon } from "./icons.tsx";
 import { useStage } from "./stage.ts";
-import { Drawing, Face, Foot, Hear, Main, Rich, Tappable, Target, usePlay } from "./text.tsx";
+import { Drawing, Face, Foot, Hear, Main, Mute, Rich, Tappable, Target, usePlay } from "./text.tsx";
 import { fill } from "./texts.ts";
 
 export interface CardProps<C extends Card> {
@@ -108,6 +108,7 @@ function Task({ card, back }: { card: Exclude<Quiz, Match>; back: boolean }) {
           ))}
         </>
       )}
+      {card.mute && <Mute />}
     </div>
   );
 }
@@ -655,8 +656,9 @@ function useLast(count: number) {
 const peopleOf = (rows: Chat["rows"]) => [...new Set(rows.map((r) => r.who))];
 
 function ChatCard({ card, onNext }: CardProps<Chat>) {
-  const { t, skill } = useStage();
+  const { t, skill, sounds } = useStage();
   const { rows } = card;
+  const mute = !rows.some((r) => sounds.of(plain(r.text), r.who));
   const play = useSound(plain(rows[0]?.text ?? []), rows[0]?.who);
   const [count, setCount] = useState(1);
   // In the first step the meaning comes with the line. Later the learner tries without it.
@@ -679,6 +681,7 @@ function ChatCard({ card, onNext }: CardProps<Chat>) {
           <Rich>{x}</Rich>
         </p>
       ))}
+      {mute && <Mute />}
       <p class="quiet">
         {t.wordHelp}{" "}
         <button type="button" class="link" onClick={() => setHelps(!helps)}>

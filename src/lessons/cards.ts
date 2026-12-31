@@ -37,6 +37,8 @@ interface Graded {
   clue?: Text;
   /** What the learner hears. Then the text is on the screen only after the answer. */
   heard?: string;
+  /** The book wants the learner to listen, but there is no sound. The text is on the screen instead. */
+  mute?: true;
   /** One short reason after the answer. */
   reason?: Text;
 }

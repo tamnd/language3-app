@@ -290,6 +290,12 @@ function glossCards(glosses: readonly Gloss[], make: Maker): Card[] {
     .filter(isCard);
 }
 
+/** What the unit promised. 'Hear two tones' needs a sound. */
+const canOf = (blocks: readonly Block[], make: Maker) =>
+  of(blocks, "can")
+    .flatMap((b) => b.rows)
+    .filter((r) => !/^(hear|nghe|听)/iu.test(plain(r.goal)) || plain(r.text).split(/[,，、]/u).some((x) => make.sounds.of(x)));
+
 function write(source: Source, make: Maker): Card[] {
   const { step, after } = stepsOf(source.unit);
   const { blocks } = step.write;
@@ -315,7 +321,7 @@ function write(source: Source, make: Maker): Card[] {
     if (block.kind === "real") cards.push({ kind: "show", blocks: [block], ...(title && { title }) });
     if (block.kind === "write") cards.push({ kind: "free", block });
   }
-  const can = of(after, "can").flatMap((b) => b.rows.map((r) => make.think("can", r.goal, r.text)));
+  const can = canOf(after, make).map((r) => make.think("can", r.goal, r.text));
   cards.push(...can);
   const end = after.filter((b) => b.kind === "culture" || b.kind === "task" || b.kind === "next");
   return [...cards, ...end.map((b): Card => ({ kind: "after", blocks: [b] }))];
@@ -343,7 +349,7 @@ function nowOf(source: Source, make: Maker, skill: Skill): Gloss[] {
     const best = [...own].sort((a, b) => plain(b.meaning).length - plain(a.meaning).length).slice(0, 3);
     return own.filter((e) => best.includes(e)).map((e) => ({ text: e.text, meaning: e.short }));
   }
-  const can = of(after, "can").flatMap((b) => b.rows.map((r) => ({ text: r.text, meaning: r.goal })));
+  const can = canOf(after, make).map((r) => ({ text: r.text, meaning: r.goal }));
   return skill === "write" ? can.slice(-3) : can.slice(0, 3);
 }
 

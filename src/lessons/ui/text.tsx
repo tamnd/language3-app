@@ -3,7 +3,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Gloss, Text } from "../data.ts";
-import { pieces, plain } from "../text.ts";
+import { bound, pieces, plain } from "../text.ts";
 import { Icon } from "./icons.tsx";
 import { play } from "./sound.ts";
 import { useStage } from "./stage.ts";
@@ -68,7 +68,7 @@ export function Tappable({ children, glosses }: { children: Text; glosses?: read
   const { tag, glosses: all } = useStage();
   const [open, setOpen] = useState<number>();
   const box = useRef<HTMLSpanElement>(null);
-  const parts = pieces(children, glosses?.length ? [...glosses, ...all] : all);
+  const parts = bound(pieces(children, glosses?.length ? [...glosses, ...all] : all));
   useEffect(() => {
     if (open === undefined) return;
     const away = (event: Event) => {
@@ -89,15 +89,18 @@ export function Tappable({ children, glosses }: { children: Text; glosses?: read
       <span lang={tag} class="target">
         {parts.map((part, i) =>
           part.gloss ? (
-            <button
-              key={i}
-              type="button"
-              class="word"
-              aria-expanded={open === i}
-              onClick={() => setOpen(open === i ? undefined : i)}
-            >
-              <Rich>{part.text}</Rich>
-            </button>
+            <span key={i} class="bound">
+              {part.lead}
+              <button
+                type="button"
+                class="word"
+                aria-expanded={open === i}
+                onClick={() => setOpen(open === i ? undefined : i)}
+              >
+                <Rich>{part.text}</Rich>
+              </button>
+              {part.tail}
+            </span>
           ) : (
             <Rich key={i}>{part.text}</Rich>
           ),
@@ -121,6 +124,12 @@ export function usePlay() {
     const cue = sounds.of(text, who);
     return cue ? play(cue, media, slow) : Promise.resolve();
   };
+}
+
+/** The line that tells why the learner reads and does not listen. */
+export function Mute() {
+  const { t } = useStage();
+  return <p class="quiet mute">{t.noSound}</p>;
 }
 
 /** The buttons to hear a line. Without a sound, there is nothing. */

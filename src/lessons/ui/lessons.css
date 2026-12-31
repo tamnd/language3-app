@@ -283,7 +283,12 @@ rt {
 
 /* A word with a meaning, and the sound of a line */
 
+/* A mark such as “ stays on the line of its word. */
+.bound {
+  white-space: nowrap;
+}
 .word {
+  white-space: normal;
   display: inline;
   text-decoration: underline dotted;
   text-decoration-color: var(--quiet);
@@ -529,6 +534,9 @@ footer p {
   .home {
     grid-template-columns: minmax(0, 1fr) 22rem;
     align-items: start;
+  }
+  .home .main {
+    width: 16rem;
   }
 }
 
