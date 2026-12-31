@@ -43,6 +43,13 @@
   --eo: #23802a;
   --la: #7a2250;
   --sjn: #4c6272;
+  --de: #5a4a42;
+  --es: #8a6a00;
+  --fr: #0f5e8c;
+  --hi: #b3400e;
+  --it: #4f6b00;
+  --ko: #9a4a1c;
+  --pt: #8230a4;
 
   /* The steps of a unit, for a number, a small sign or a word. Each one has 4.5 to 1 on the page. */
   --listen: #1769d2;
@@ -82,6 +89,13 @@
   --eo: #7bcb82;
   --la: #e39bc4;
   --sjn: #a9bfcc;
+  --de: #cdb9ae;
+  --es: #dcbf55;
+  --fr: #7fc0e6;
+  --hi: #f4a27e;
+  --it: #b3cf63;
+  --ko: #e8a27a;
+  --pt: #d9a2ee;
   --listen: #7db4ff;
   --words: #ffc94d;
   --build: #c0a5f2;

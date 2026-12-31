@@ -63,6 +63,27 @@ h1 :lang(zh) {
 .of-lang-sjn {
   --own: var(--sjn);
 }
+.of-lang-de {
+  --own: var(--de);
+}
+.of-lang-es {
+  --own: var(--es);
+}
+.of-lang-fr {
+  --own: var(--fr);
+}
+.of-lang-hi {
+  --own: var(--hi);
+}
+.of-lang-it {
+  --own: var(--it);
+}
+.of-lang-ko {
+  --own: var(--ko);
+}
+.of-lang-pt {
+  --own: var(--pt);
+}
 
 *,
 ::before,
