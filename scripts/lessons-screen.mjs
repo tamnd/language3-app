@@ -260,6 +260,17 @@ for (const unit of values.units.split(",")) {
     // With no network, the page and a round open again.
     await page.locator('a[href="#unit"]').first().click();
     await page.locator("[data-kept]").waitFor({ timeout: 20_000 });
+    // The questions change with the day, so look at all pictures and sounds that the units of the page name.
+    const missing = await page.evaluate(async () => {
+      const cache = await caches.open("lessons");
+      const have = (await cache.keys()).map((r) => new URL(r.url).pathname);
+      const { learners } = JSON.parse(document.getElementById("app").dataset.page);
+      const { units } = learners[document.documentElement.lang];
+      const texts = await Promise.all(units.map(async (f) => (await fetch(`/lessons/${f}`)).text()));
+      const named = texts.flatMap((text) => text.match(/(?<=")media\/[^"]+/g) ?? []);
+      return [...new Set(named)].filter((f) => !have.includes(`/lessons/${f}`));
+    });
+    if (missing.length) faults.push(`${unit}: not on the device: ${missing.join(" ")}`);
     await context.setOffline(true);
     await page.reload();
     await page.locator('a[href="#listen"]').first().click();

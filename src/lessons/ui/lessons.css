@@ -925,6 +925,10 @@ summary {
   justify-content: center;
   gap: 0.4rem 1.6rem;
 }
+/* The field to write a sign needs the place. The foot comes back to its place when the buttons of the field are gone. */
+:has(> .sign-card .writing button) > .foot {
+  position: static;
+}
 .foot .link {
   padding: 0.6rem;
   margin: 0;

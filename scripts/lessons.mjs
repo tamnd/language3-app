@@ -168,10 +168,15 @@ for (const book of (await readdir(values.units)).sort()) {
     units.push(unit);
   }
 }
-for (const [i, lesson] of lessons.entries()) {
+const older = lessons.map((lesson, i) => {
   const inBook = (x) => ["target", "learner", "level"].every((key) => x[key] === lesson[key]);
   const old = lessons.slice(0, i).filter(inBook);
-  lesson.files.units.push(...beforeOf(old, old.length).map((x) => x.files.units[0]));
+  return beforeOf(old, old.length).map((x) => ({ unit: x.files.units[0], media: x.files.media }));
+});
+for (const [i, { files }] of lessons.entries()) {
+  files.units.push(...older[i].map((x) => x.unit));
+  // The older questions of a round show the faces and play the sounds of their own unit.
+  files.media = [...new Set([files.media, ...older[i].map((x) => x.media)].flat())];
 }
 
 // One page for each unit. It has an entry for each language of the learners.
