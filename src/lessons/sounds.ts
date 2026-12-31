@@ -9,7 +9,7 @@ export interface Cue {
   slow?: { file: string; time: [start: number, end: number] };
 }
 
-/** The small letters count: 'con' and 'còn' are two words, and so are 'Anh' and 'anh' for a reader, but not for an ear. */
+/** The small letters count: two words can differ only in a tone mark. 'May' and 'may' are two words for a reader, but not for an ear. */
 export class Sounds {
   readonly #cues = new Map<string, Cue>();
 

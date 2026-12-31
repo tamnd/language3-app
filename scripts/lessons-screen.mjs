@@ -223,7 +223,7 @@ for (const unit of values.units.split(",")) {
     (x) =>
       ["error", "warning"].includes(x.type()) &&
       !x.text().includes("ERR_INTERNET_DISCONNECTED") &&
-      faults.push(`${unit}: console: ${x.text()}`),
+      faults.push(`${unit}: console: ${x.text()} ${x.location().url}`),
   );
   page.on("pageerror", (x) => faults.push(`${unit}: ${x.stack}`));
   page.on("request", (x) => !x.url().startsWith(origin) && faults.push(`${unit}: a request to ${x.url()}`));

@@ -6,24 +6,18 @@ import type { Block, BlockOf, ExerciseItem, Gloss, Text } from "./data.ts";
 import { type Entry, linesOf, mixed, sensesOf, twins, wordsOf } from "./pool.ts";
 import { Sounds } from "./sounds.ts";
 import { find, fold, hasTarget, pieces, plain, sentence, simple, targets, tokens } from "./text.ts";
+import { rulesOf, wordList, wordSet } from "./words.ts";
 
-/** In these languages the order of the words is fixed, so an exercise can ask for it. */
-const FIXED = new Set(["en", "vi", "zh"]);
-/** Words that can stand at more than one place. A sentence with one of them is no exercise for the order. */
-const MOVES = new Set(
-  "too here now today again please also there then tomorrow tonight sorry 今天 现在 明天 吧 hôm nay bây giờ".split(" "),
-);
-const PERSONS = new Set("em anh chị con cô chú bác ông bà bạn ba mẹ 我 你 他 她 爸爸 妈妈 my your his her".split(" "));
-const CHOICES = new Set(["hay", "hoặc", "và", "or", "and", "还是", "和"]);
-/** Small words that always stand alone. */
-const SYLLABLES = "là không phải có một hai ba và hay ở của gì này đó đây".split(" ");
-const DEMONSTRATIVES = new Set(["đây", "đó", "kia", "this", "that", "it", "he", "she", "there", "这", "那"]);
-const LINKS = new Set(["là", "is", "是"]);
-const TAILS = new Set(["hả", "ạ", "吗", "呢", "chưa", "nhé"]);
+const MOVES = wordSet("moves");
+const PERSONS = wordSet("persons");
+const CHOICES = wordSet("choices");
+const DEMONSTRATIVES = wordSet("these");
+const LINKS = wordSet("links");
+const TAILS = wordSet("tails");
+const NAMES = wordSet("name");
+const GREETINGS = wordSet("greet");
 /** A text with the letters of a usual keyboard. */
-const LATIN = /^[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]+$/u;
-/** The answer check knows how these signs sound, so the learner can write the sound. */
-const SOUNDS = new Set(["zh", "ja"]);
+const KEYBOARD = /^[\p{sc=Latn}\p{sc=Zyyy}\p{sc=Zinh}]+$/u;
 const OPTIONS = 4;
 
 type Exercise = BlockOf<"exercise"> | BlockOf<"try">;
@@ -39,9 +33,8 @@ export class Maker {
   readonly #compounds: string[];
   readonly #names: Set<string>;
   readonly #known: Set<string>;
-  readonly #target: string;
-  readonly #strict: boolean;
-  /** The learner can write each word of the unit with Latin letters. The other scripts need another keyboard. */
+  readonly #rules: ReturnType<typeof rulesOf>;
+  /** The learner can write each word of the unit with the letters of a usual keyboard. The other scripts need another keyboard. */
   readonly canType: boolean;
 
   constructor({ unit, before }: Source, seed: string) {
@@ -51,9 +44,8 @@ export class Maker {
     this.lines = linesOf(unit);
     this.all = [...this.words, ...before.flatMap(wordsOf)];
     this.#twins = twins(this.all);
-    this.#target = unit.book.target;
-    this.#strict = FIXED.has(this.#target);
-    this.canType = this.words.every((e) => LATIN.test(plain(e.text)));
+    this.#rules = rulesOf(unit.book.target);
+    this.canType = this.words.every((e) => KEYBOARD.test(plain(e.text)));
     this.#names = new Set(Object.values(unit.people).flatMap((p) => fold(plain(p.name)).split(" ")));
     const known = [
       ...this.all.map((e) => plain(e.text)),
@@ -61,7 +53,7 @@ export class Maker {
       ...Object.values(unit.people).map((p) => plain(p.name)),
     ];
     this.#compounds = known.filter((x) => x.includes(" "));
-    this.#known = new Set([...this.#names, ...SYLLABLES, ...known.filter((x) => !x.includes(" ")).map(fold)]);
+    this.#known = new Set([...this.#names, ...wordList("alone"), ...known.filter((x) => !x.includes(" ")).map(fold)]);
   }
 
   #heard(text: Text, who?: string): string | undefined {
@@ -143,8 +135,8 @@ export class Maker {
         !part ||
         !entry ||
         !parts.some((p, i) => i !== at && simple(plain(p.text))) ||
-        // 'Where’s' is one word for the eye.
-        /^[’']/u.test(plain(parts[at + 1]?.text ?? [])) ||
+        // 'Where's' is one word for the eye.
+        /^[\u2019']/u.test(plain(parts[at + 1]?.text ?? [])) ||
         this.#twins.has(fold(plain(entry.text)))
       )
         continue;
@@ -179,16 +171,21 @@ export class Maker {
 
   /** Put the words of a sentence in order. */
   order(text: Text, rest: Omit<Order, "kind" | "tiles" | "right" | "also" | "end" | "full">): Order | undefined {
-    const cut = this.#strict
-      ? tokens(text, this.#compounds, this.#target === "vi" ? this.#known : undefined)
+    const cut = this.#rules.fixedOrder
+      ? tokens(text, this.#compounds, this.#rules.syllables ? this.#known : undefined)
       : undefined;
     if (!cut || cut.tokens.length < 3 || cut.tokens.length > 7) return undefined;
     const flat = cut.tokens.map((x) => fold(plain(x)));
     if (flat.some((x) => MOVES.has(x)) || new Set(flat).size !== flat.length) return undefined;
-    // 'Trà hay cà phê' and 'cà phê hay trà' are both right.
+    // 'Tea or coffee' and 'coffee or tea' are both right.
     if (rest.ask !== "order" || rest.item) if (flat.some((x) => CHOICES.has(x))) return undefined;
-    // 'Em chào chị' and 'Chị chào em' are both 'Hello!'. Only a pattern or a scene says who speaks.
-    if (rest.ask === "order" && rest.item && flat.includes("chào") && flat.filter((x) => PERSONS.has(x)).length > 1)
+    // A greeting with two persons can go from each of them to the other. Only a pattern or a scene says who speaks.
+    if (
+      rest.ask === "order" &&
+      rest.item &&
+      flat.some((x) => GREETINGS.has(x)) &&
+      flat.filter((x) => PERSONS.has(x)).length > 1
+    )
       return undefined;
     const first = plain(cut.tokens[0] as Text);
     // A capital at the start would show the first word. A name keeps its capital.
@@ -212,10 +209,8 @@ export class Maker {
   }
 
   pattern(block: BlockOf<"pattern">): Order | undefined {
-    const text = block.parts.flatMap(
-      (x, i): Text => (i ? [this.#target === "zh" || this.#target === "ja" ? "" : " ", ...x] : x),
-    );
-    const prompt = block.meanings.flatMap((x, i): Text => (i ? [" · ", ...x] : x));
+    const text = block.parts.flatMap((x, i): Text => (i ? [this.#rules.noSpaces ? "" : " ", ...x] : x));
+    const prompt = block.meanings.flatMap((x, i): Text => (i ? [" \u00b7 ", ...x] : x));
     return this.order(
       text.filter((x) => x !== ""),
       { ask: "order", prompt },
@@ -232,11 +227,11 @@ export class Maker {
   /** The learner types a word. Each word of the book with the same meaning is right too. */
   type(entry: Entry): TypeIn | undefined {
     const flat = plain(entry.text);
-    if (hasTarget(entry.short) || flat.split(" ").length > 4 || /[()/~…]|\.\.\./u.test(flat + plain(entry.short)))
+    if (hasTarget(entry.short) || flat.split(" ").length > 4 || /[()/~\u2026]|\.\.\./u.test(flat + plain(entry.short)))
       return undefined;
     const [sense] = sensesOf(entry.short);
     const same = this.all.filter((e) => e.id !== entry.id && sensesOf(e.short)[0] === sense).map((e) => plain(e.text));
-    // 'līber, lībera' has two forms, and each one is right.
+    // 'free, freed' has two forms, and each one is right.
     const forms = flat.includes(",") ? flat.split(/\s*,\s*/) : [];
     const rest = { ask: "type", item: entry.id, prompt: entry.short } as const;
     return { kind: "type", ...rest, answers: [flat, ...forms, ...same], full: entry.text };
@@ -324,7 +319,7 @@ export class Maker {
     }
     if (same) {
       if (!said) return undefined;
-      if (!this.canType && !SOUNDS.has(this.#target))
+      if (!this.canType && !this.#rules.readings)
         return { kind: "think", ...omit(rest), ask: "dictation", answer: answer.text };
       return {
         kind: "type",
@@ -395,15 +390,13 @@ export class Maker {
   }
 }
 
-const SMALL_START = new Set(
-  "Em Anh Chị Con Cô Chú Bạn Tên Đây Cho What How Where Who My Can Is Are Do It He She You".split(" "),
-);
-const lower = (text: string) => (/^I(’|'|$)/.test(text) ? text : text.slice(0, 1).toLowerCase() + text.slice(1));
+const SMALL_START = wordSet("starts");
+const lower = (text: string) => (/^I(\u2019|'|$)/.test(text) ? text : text.slice(0, 1).toLowerCase() + text.slice(1));
 
-/** 'What’s' as a word for a gap in the middle of a sentence. */
+/** 'What's' as a word for a gap in the middle of a sentence. */
 function lowerText(text: Text): Text {
   const [first] = text;
-  return typeof first === "string" && SMALL_START.has(first.split(/[’' ]/)[0] as string)
+  return typeof first === "string" && SMALL_START.has(first.split(/[\u2019' ]/)[0] as string)
     ? [lower(first), ...text.slice(1)]
     : text;
 }
@@ -420,24 +413,31 @@ const unique = (texts: readonly Text[]): Text[] => {
 const distinct = (texts: readonly Text[]): Text[] =>
   texts.filter((x, i) => texts.findIndex((y) => plain(y) === plain(x)) === i);
 
-const JOINS = /^\s*(?:and|và|和|与|then|rồi|再|然后|[,;/，、；])\s*$/u;
+const JOINS = new Set([...wordList("joins"), ...",;/\uff0c\u3001\uff1b"]);
 /** An answer with two texts that belong together. */
 const isPair = ([, join, next]: Text): boolean =>
-  typeof join === "string" && JOINS.test(join) && typeof next === "object" && "target" in next;
+  typeof join === "string" && JOINS.has(join.trim()) && typeof next === "object" && "target" in next;
+
+/** The words between the options of a list. A language with no spaces has no space there. */
+const BETWEEN = new RegExp(
+  [...wordSet("choices"), ...wordSet("either")]
+    .map((x) => (/^\p{sc=Latn}/u.test(x) ? `(?<!\\p{L})${x}(?!\\p{L})` : x))
+    .join("|"),
+  "giu",
+);
 
 /** The item says more than the words of its list: 'Which word does Mai get, *Sie* or *du*?' */
-const asks = (text: Text): boolean =>
-  text.some((x) => typeof x === "string" && /\p{L}/u.test(x.replace(/\b(?:or|and)\b|hoặc|hay|và|还是|或|和/gu, "")));
+const asks = (text: Text): boolean => text.some((x) => typeof x === "string" && /\p{L}/u.test(x.replace(BETWEEN, "")));
 
-/** The other orders that are right: 'Tên em là Lan' for 'Em tên là Lan', and 'Ba em là anh Minh' for 'Anh Minh là ba em'. */
+/** The other orders that are right: the word for a name before the person or after it, and 'My father is Minh' for 'Minh is my father'. */
 function others(words: readonly string[], people: ReadonlySet<string>): string[] {
   const out: string[] = [];
   const add = (x: readonly string[]) => out.push(simple(x.join(" ")));
   const flat = words.map(fold);
-  const name = flat.indexOf("tên");
+  const name = flat.findIndex((x) => NAMES.has(x));
   if (name > 0)
     add([...words.slice(0, name - 1), words[name] as string, words[name - 1] as string, ...words.slice(name + 1)]);
-  if (name === 0 && words[1] && flat[1] !== "là") add([words[1], words[0] as string, ...words.slice(2)]);
+  if (name === 0 && words[1] && !LINKS.has(flat[1] ?? "")) add([words[1], words[0] as string, ...words.slice(2)]);
   const link = flat.findIndex((x) => LINKS.has(x));
   const tail = flat.findIndex((x) => TAILS.has(x));
   const end = tail < 0 ? words.length : tail;
@@ -451,7 +451,7 @@ function others(words: readonly string[], people: ReadonlySet<string>): string[]
 }
 
 /** A sentence that stops in the middle, or that has a note in the place of its meaning. */
-export const broken = (line: Entry): boolean => /\.\.\.|…|^\(/u.test(plain(line.meaning) + plain(line.text));
+export const broken = (line: Entry): boolean => /\.\.\.|\u2026|^\(/u.test(plain(line.meaning) + plain(line.text));
 
 const far = (a: Entry, b: Entry) => (a.group === b.group ? 0 : a.unit === b.unit ? 1 : 2);
 
@@ -460,7 +460,7 @@ function restOf(text: Text, right: Text | undefined): Text | undefined {
   if (!right) return undefined;
   const rest = text.slice(1);
   const [first] = rest;
-  if (typeof first === "string") rest[0] = first.replace(/^[\s.,;:：，。]+/u, "");
+  if (typeof first === "string") rest[0] = first.replace(/^[\s.,;:\uff1a\uff0c\u3002]+/u, "");
   return plain(rest).trim().length > 1 ? rest : undefined;
 }
 
@@ -473,7 +473,7 @@ function labelOf(text: Text): Text {
 /** The first part of an answer: until a point, a colon or a comma. */
 function until1(text: Text): Text {
   const flat = plain(text);
-  const at = flat.search(/[:：.。;,，](?=\s|$)|[。：，]/u);
+  const at = flat.search(/[:\uff1a.\u3002;,\uff0c](?=\s|$)|[\u3002\uff1a\uff0c]/u);
   return [at < 0 ? flat : flat.slice(0, at)];
 }
 
@@ -484,7 +484,13 @@ function reasonAfter(text: Text, label: Text, heard: Text = []): { reason?: Text
   return !all.startsWith(first) || (rest && rest !== simple(plain(heard))) ? { reason: text } : {};
 }
 
-/** The words of '*he* or *he’s*?', of '*Anh, Mỹ, kỹ sư*' and of 'Cat: ねこ / れこ'. */
+const COMMA = /\s*[,/\uff0c\u3001]\s*/u;
+const COMMA_OR = new RegExp(
+  `${COMMA.source}|\\s+(?:${[...wordList("either"), ...wordList("eitherInList")].join("|")})\\s+`,
+  "u",
+);
+
+/** The words of '*he* or *she*?', of '*tea, milk, rice*' and of 'Cat: *cat* / *cot*'. */
 function listOf(text: Text): Text[] {
   const parts = targets(text);
   if (parts.length > 1) return parts;
@@ -494,20 +500,20 @@ function listOf(text: Text): Text[] {
         leadOf(text)
           ? [
               plain(text)
-                .split(/[:：] /u)
+                .split(/[:\uff1a] /u)
                 .slice(1)
                 .join(": "),
             ]
           : text,
       );
-  if (/[?？!！。]/u.test(flat)) return [];
-  const list = flat.split(parts[0] ? /\s*[,/，、]\s*/u : /\s*[,/，、]\s*|\s+or\s+|\s+hay\s+|\s+hoặc\s+/u);
+  if (/[?\uff1f!\uff01\u3002]/u.test(flat)) return [];
+  const list = flat.split(parts[0] ? COMMA : COMMA_OR);
   return list.length > 1 && list.every((x) => x && x.split(" ").length < 4) ? list.map((x) => [x]) : [];
 }
 
 function leadOf(text: Text): Text | undefined {
   const [first] = text;
-  const at = typeof first === "string" ? first.search(/[:：] ?/u) : -1;
+  const at = typeof first === "string" ? first.search(/[:\uff1a] ?/u) : -1;
   return at > 0 ? [(first as string).slice(0, at)] : undefined;
 }
 
@@ -516,9 +522,9 @@ const inGap = (text: Text): boolean => {
   const flat = plain(text);
   return (
     hasTarget(text) &&
-    /(^|[\s“"])_(?=[\s.,!?”"？。]|$)/u.test(flat) &&
+    /(^|[\s\u201c"])_(?=[\s.,!?\u201d"\uff1f\u3002]|$)/u.test(flat) &&
     flat.split("_").length === 2 &&
-    !/[:：]\s*_\s*$/u.test(flat)
+    !/[:\uff1a]\s*_\s*$/u.test(flat)
   );
 };
 

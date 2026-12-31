@@ -4,6 +4,7 @@ import { useEffect, useMemo, useReducer, useRef } from "preact/hooks";
 import type { Round } from "../cards.ts";
 import { SKILLS } from "../data.ts";
 import { Session } from "../session.ts";
+import { rulesOf } from "../words.ts";
 import { CardView } from "./cards.tsx";
 import { Icon } from "./icons.tsx";
 import { silence } from "./sound.ts";
@@ -96,11 +97,11 @@ export function RoundView({ round, seed }: { round: Round; seed: string }) {
   );
 }
 
-/** Show or hide the readings above the signs of Chinese and Japanese. */
+/** Show or hide the readings above the signs. */
 export function Readings() {
   const { t, source } = useStage();
   const [, draw] = useReducer((n: number) => n + 1, 0);
-  if (!["zh", "ja"].includes(source.unit.book.target)) return null;
+  if (!rulesOf(source.unit.book.target).readings) return null;
   const { dataset } = document.documentElement;
   const on = dataset.readings !== "off";
   return (

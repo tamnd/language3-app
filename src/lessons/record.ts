@@ -20,7 +20,7 @@ export const today = (now = new Date()): number =>
 
 export class RecordBook {
   readonly #store: Store | undefined;
-  /** The name of the pair, such as `vi-en`. The items of two learner languages are not the same. */
+  /** The name of the pair: the language of the book and the language of the learner. The items of two learner languages are not the same. */
   readonly #pair: string;
   readonly #unit: string;
 

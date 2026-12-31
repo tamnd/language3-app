@@ -1,10 +1,11 @@
 // The six rounds of a unit. Each one takes two to four minutes. docs/lessons.md describes the order of the cards.
 
-import { type Card, type ItemId, isQuiz, type Quiz, type Round, type Source } from "./cards.ts";
+import { type Card, type ItemId, isQuiz, type Quiz, type Round, type Sign, type Source } from "./cards.ts";
 import { type Block, type BlockOf, type Gloss, of, SKILLS, type Skill, stepsOf, type Text, type Unit } from "./data.ts";
 import { isCard, Maker } from "./makers.ts";
 import { type Entry, linesOf, wordsOf } from "./pool.ts";
 import { find, hasTarget, plain, simple } from "./text.ts";
+import { wordList } from "./words.ts";
 
 /** The seconds that a card takes. The numbers are our estimate, and no learner has tested them. */
 export function secondsOf(card: Card): number {
@@ -301,15 +302,17 @@ function glossCards(glosses: readonly Gloss[], make: Maker): Card[] {
     .filter(isCard);
 }
 
+const HEAR = new RegExp(`^(?:${wordList("hear").join("|")})`, "ui");
+
 /** What the unit promised. 'Hear two tones' needs a sound. */
 const canOf = (blocks: readonly Block[], make: Maker) =>
   of(blocks, "can")
     .flatMap((b) => b.rows)
     .filter(
       (r) =>
-        !/^(hear|nghe|听)/iu.test(plain(r.goal)) ||
+        !HEAR.test(plain(r.goal)) ||
         plain(r.text)
-          .split(/[,，、]/u)
+          .split(/[,\uff0c\u3001]/u)
           .some((x) => make.sounds.of(x)),
     );
 
@@ -319,7 +322,7 @@ function write(source: Source, make: Maker): Card[] {
   const { step, after } = stepsOf(source.unit);
   const { blocks } = step.write;
   const cards: Card[] = [];
-  const signs = of(blocks, "signs").flatMap((b) => b.rows);
+  const signs = [...of(blocks, "strokes"), ...of(blocks, "signs")].flatMap((b): Sign["row"][] => b.rows);
   cards.push(
     ...signs
       .filter((r) => source.strokes.has(plain(r.text)))

@@ -50,6 +50,10 @@ interface Kinds {
   ladder: { rows: (Gloss & { note: Text })[] };
   examples: { rows: Gloss[] };
   signs: { rows: (Gloss & { reading: Text; about: Text; words: Text })[] };
+  strokes: {
+    rows: (Gloss & { reading: Text; about: Text })[];
+    words: (Gloss & { form: "word" | "hand"; reading: Text; letters: Text })[];
+  };
   recall: { rows: { text: Text; answer: Text }[] };
   can: { rows: { goal: Text; text: Text }[] };
   tones: { rows: (Gloss & { name: Text; heights: number[] })[] };

@@ -47,7 +47,7 @@ export function Rich({ children }: { children: Text }) {
         }
         if ("link" in x) return <a href={x.link[1]}>{x.link[0]}</a>;
         if ("key" in x) return <code>{x.key}</code>;
-        return <span class="gap" role="img" aria-label="…" />;
+        return <span class="gap" role="img" aria-label={"\u2026"} />;
       })}
     </>
   );

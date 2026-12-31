@@ -315,8 +315,11 @@ rt {
 .bound {
   white-space: nowrap;
 }
+/* A word of one letter is narrow. The room at its sides makes it easier to touch, and moves nothing. */
 .word {
   white-space: normal;
+  padding-inline: 0.3em;
+  margin-inline: -0.3em;
   display: inline;
   text-decoration: underline dotted;
   text-decoration-color: var(--quiet);
@@ -761,7 +764,7 @@ footer p {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.9rem;
+  gap: 0.2rem 0.6rem;
   align-items: flex-end;
   min-height: 3.8rem;
   margin-block: 0.6rem 1.6rem;
@@ -779,6 +782,10 @@ footer p {
 .tiles button {
   min-height: 2.9rem;
   padding: 0.3rem 0.2rem;
+}
+.built button {
+  min-width: 2.6rem;
+  text-align: center;
 }
 .built button:not([aria-disabled="true"]):hover {
   color: var(--link);
@@ -1123,7 +1130,7 @@ td {
 .pattern .change {
   color: var(--own);
 }
-.mistake .no {
+.mistake .wrong {
   color: var(--quiet);
   text-decoration: line-through;
   text-decoration-color: var(--bad);
@@ -1318,9 +1325,11 @@ td {
 .writing button.main {
   display: inline-block;
   width: auto;
-  min-height: 2.7rem;
-  margin-right: 1.2rem;
+  min-width: 2.9rem;
+  min-height: 2.9rem;
+  margin-right: 1rem;
   padding: 0.3rem 0;
+  text-align: left;
   background: none;
   color: var(--link);
   font: inherit;

@@ -7,10 +7,9 @@ import { plain } from "../text.ts";
 import { Icon } from "./icons.tsx";
 import { useStage } from "./stage.ts";
 import { Face, Rich, Target } from "./text.tsx";
-import { fill } from "./texts.ts";
+import { fill, nameOf } from "./texts.ts";
 
 /** The names of the languages of the learners, each one in its own language. */
-const NAMES: Record<string, string> = { en: "English", vi: "Tiếng Việt", zh: "中文" };
 /** The site has one part for each language of the learners. */
 const PREFIX: Record<string, string> = { vi: "/vi", zh: "/zh" };
 
@@ -128,7 +127,7 @@ export function Home({ kept }: { kept: boolean }) {
                 <li key={skill} class={`of-${skill}${done ? " done" : skill === next ? " next" : ""}`}>
                   <a href={`#${skill}`}>
                     <span class="number" aria-hidden="true">
-                      {done ? <Icon name="yes" /> : i + 1}
+                      {done ? <Icon name="tick" /> : i + 1}
                     </span>
                     <span>
                       <b>{t.skills[skill]}</b>
@@ -147,10 +146,10 @@ export function Home({ kept }: { kept: boolean }) {
             {t.explained}{" "}
             {learners.map((code) =>
               code === learner ? (
-                <b key={code}>{NAMES[code]} </b>
+                <b key={code}>{nameOf(code)} </b>
               ) : (
                 <a key={code} href={`?from=${code}`} lang={code}>
-                  {NAMES[code]}{" "}
+                  {nameOf(code)}{" "}
                 </a>
               ),
             )}

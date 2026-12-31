@@ -4,6 +4,7 @@
 import type { ItemId } from "./cards.ts";
 import { type Gloss, of, type Text, type Unit } from "./data.ts";
 import { fold, plain, reading, simple, slice, targets } from "./text.ts";
+import { wordList, wordSet } from "./words.ts";
 
 export interface Entry {
   id: ItemId;
@@ -33,7 +34,7 @@ export function meaningOf(text: Text): Text {
 export function shortOf(text: Text): Text {
   const meaning = meaningOf(text);
   const flat = plain(meaning);
-  const at = flat.slice(1).search(/[;；]| ?[(（]/u);
+  const at = flat.slice(1).search(/[;\uff1b]| ?[(\uff08]/u);
   return at < 0 ? meaning : slice(meaning, 0, at + 1);
 }
 
@@ -67,11 +68,7 @@ export function linesOf(unit: Unit): Entry[] {
   }));
 }
 
-const SMALL = new Set(
-  `a an the of to in on at is are am be you i me my your it and or for with that this not no do does one somebody
-   dạ ạ ơi vâng nhé của là có một cái con các và hay ở cho với không này đó thì được bạn tôi anh chị em
-   的 是 在 一 个 你 我 啊 吧 呢`.split(/\s+/),
-);
+const SMALL = wordSet("small");
 
 /** A round compares the same texts many times, so the answer for each text stays here. */
 function cached<T>(make: (text: string) => T): (text: string) => T {
@@ -112,13 +109,15 @@ export function near(a: string, b: string): boolean {
   return both / (x.size + y.size - both) > 0.5;
 }
 
+const BETWEEN_SENSES = new RegExp(`[;,/\uff1b\uff0c\u3001]|\\s+(?:${wordList("either").join("|")})\\s+`, "u");
+
 /** Each sense of a meaning: 'good; OK' has two. */
 export const sensesOf = (meaning: Text): readonly string[] => senses(plain(meaning));
 
 const senses = cached((meaning: string): readonly string[] =>
   meaning
-    .replace(/[(（][^)）]*[)）]/gu, "")
-    .split(/[;,/；，、]|\s+or\s+|\s+hoặc\s+/u)
+    .replace(/[(\uff08][^)\uff09]*[)\uff09]/gu, "")
+    .split(BETWEEN_SENSES)
     .map(simple)
     .filter(Boolean),
 );
@@ -131,7 +130,7 @@ export function sameWord(a: Entry, b: Entry): boolean {
   return sensesOf(b.meaning).some((s) => mine.has(s));
 }
 
-/** The meaning of a word speaks about the other word: 'dạ' is 'also yes'. Then the other is no fair wrong answer. */
+/** The meaning of a word speaks about the other word, as in 'the polite form of *yes*'. Then the other is no fair wrong answer. */
 const names = (a: Entry, b: Entry) => targets(a.meaning).some((x) => fold(plain(x)) === fold(plain(b.text)));
 
 /** The two entries can both be right for one question. */

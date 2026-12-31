@@ -166,7 +166,7 @@ function Verdict({
       {mood && <Face who={mood} mood={right ? "happy" : "surprised"} />}
       <div>
         <p class="mark">
-          <Icon name={right ? "yes" : "no"} /> {almost ? t.almost : right ? t.right : t.wrong}
+          <Icon name={right ? "tick" : "cross"} /> {almost ? t.almost : right ? t.right : t.wrong}
         </p>
         {full && <p class="full">{target ? <Target>{full}</Target> : <Rich>{full}</Rich>}</p>}
         {reason && (
@@ -225,7 +225,7 @@ function ChooseCard({ card, back, onAnswer, onNext }: CardProps<Choose>) {
                 onClick={answer(i)}
               >
                 <span class="key" aria-hidden="true">
-                  {done && i === right ? <Icon name="yes" /> : done && i === chosen ? <Icon name="no" /> : i + 1}
+                  {done && i === right ? <Icon name="tick" /> : done && i === chosen ? <Icon name="cross" /> : i + 1}
                 </span>
                 {target ? <Target>{x}</Target> : <Rich>{x}</Rich>}
               </button>
@@ -282,10 +282,10 @@ function OrderCard({ card, back, onAnswer, onNext }: CardProps<Order>) {
           <button
             key={i}
             type="button"
-            aria-label={fill(t.undo, { text: plain(tiles[i] as Text) })}
             aria-disabled={done}
             onClick={() => !done && setOrder(order.filter((x) => x !== i))}
           >
+            <span class="unseen">{fill(t.undo, { text: "" })}</span>
             <Target>{tiles[i] as Text}</Target>
           </button>
         ))}
@@ -891,7 +891,7 @@ function SceneCard({ card, onNext }: CardProps<Scene>) {
           <Rich>{card.title}</Rich>
         </h2>
       )}
-      {card.kind === "after" && !card.title && <h2 class="unseen">{t.after}</h2>}
+      {!card.title && <h2 class="unseen">{t.after}</h2>}
       <div class={card.kind === "first" ? "scene first" : "scene"}>
         {card.kind === "read" ? (
           <>

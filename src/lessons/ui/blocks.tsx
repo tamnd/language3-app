@@ -2,7 +2,7 @@
 
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
-import type { Block, BlockOf, ExerciseItem, Text } from "../data.ts";
+import type { Block, BlockOf, ExerciseItem, Gloss, Text } from "../data.ts";
 import { plain } from "../text.ts";
 import { useStage } from "./stage.ts";
 import { Drawing, Face, Hear, Rich, Tappable, Target } from "./text.tsx";
@@ -47,6 +47,25 @@ const Rows = ({ rows }: { rows: readonly { text: Text; meaning: Text; note?: Tex
               <Rich>{r.note}</Rich>
             </small>
           )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
+/** Signs with their sound, their meaning and a line of help. */
+const Signs = ({ rows }: { rows: readonly (Gloss & { reading: Text; about: Text; words?: Text })[] }) => (
+  <dl class="rows">
+    {rows.map((r, i) => (
+      <div key={i}>
+        <dt class="sign">
+          <Target>{r.text}</Target>
+        </dt>
+        <dd>
+          <Target>{r.reading}</Target> <Rich>{r.meaning}</Rich>
+          <small>
+            <Rich>{r.about}</Rich> {r.words && <Target>{r.words}</Target>}
+          </small>
         </dd>
       </div>
     ))}
@@ -156,7 +175,7 @@ function Part({ block }: { block: Block }): ComponentChildren {
     case "mistake":
       return (
         <div class="mistake">
-          <p class="no">
+          <p class="wrong">
             <Target>{block.no}</Target>
           </p>
           <p class="yes">
@@ -168,22 +187,20 @@ function Part({ block }: { block: Block }): ComponentChildren {
         </div>
       );
     case "signs":
+      return <Signs rows={block.rows} />;
+    case "strokes":
       return (
-        <dl class="rows">
-          {block.rows.map((r, i) => (
-            <div key={i}>
-              <dt class="sign">
-                <Target>{r.text}</Target>
-              </dt>
-              <dd>
-                <Target>{r.reading}</Target> <Rich>{r.meaning}</Rich>
-                <small>
-                  <Rich>{r.about}</Rich> <Target>{r.words}</Target>
-                </small>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <Title of={block} />
+          <Signs rows={block.rows} />
+          <Rows
+            rows={block.words.map((r) => ({
+              text: r.text,
+              meaning: r.meaning,
+              note: r.letters.length ? r.letters : [{ target: r.reading }],
+            }))}
+          />
+        </>
       );
     case "recall":
       return <Hidden rows={block.rows.map((r) => ({ text: r.text, answer: [{ target: r.answer }] }))} />;

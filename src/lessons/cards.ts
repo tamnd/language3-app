@@ -2,7 +2,7 @@
 
 import type { Block, BlockOf, Gloss, Skill, TalkRow, Text, Unit } from "./data.ts";
 
-/** An item that comes back on a later day: a word (`w:anh`) or a sentence (`s:Em tên gì?`) of a unit. */
+/** An item that comes back on a later day: a word (`w:tea`) or a sentence (`s:Who are you?`) of a unit. */
 export type ItemId = `${"w" | "s"}:${string}`;
 
 /** The task above a card. ui/texts.ts has the words for each one. */
@@ -134,7 +134,7 @@ export interface Story {
 
 export interface Sign {
   kind: "sign";
-  row: BlockOf<"signs">["rows"][number];
+  row: BlockOf<"strokes">["rows"][number];
 }
 
 export interface Free {
