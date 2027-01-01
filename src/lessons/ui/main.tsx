@@ -22,6 +22,8 @@ export interface PageFiles {
   signs?: string;
   /** Pictures, sounds and fonts, for a lesson with no network. */
   media: string[];
+  /** The unit after this one, as vi/a1/2. The last unit of the last book has none. */
+  after?: string;
 }
 
 /** The code of the page, and one entry for each learner language. */
@@ -86,6 +88,7 @@ async function start(root: HTMLElement, data: PageData): Promise<void> {
     tag,
     learner,
     learners: Object.keys(data.learners),
+    after: files.after && `/learn/${files.after}/?from=${learner}`,
     glosses: units.flatMap((u) => wordsOf(u).map((e) => ({ text: e.text, meaning: e.short }))),
     media: (file) => BASE + file,
     picture: (name) => pictures[name] ?? undefined,

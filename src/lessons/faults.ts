@@ -7,6 +7,12 @@ import { plain, simple } from "./text.ts";
 /** The round of the words has all words of the unit, so it can be a little longer. */
 const LIMIT = LONGEST + 90;
 
+/** The seconds of a round that is longer than we want. A high level has long stories and many words, so this is no fault. */
+export function longOf(round: Round): number | undefined {
+  const time = round.cards.reduce((sum, card) => sum + secondsOf(card), 0);
+  return time > LIMIT ? time : undefined;
+}
+
 const flat = (texts: readonly { toString(): string }[]) => new Set(texts).size === texts.length;
 
 function faultOf(card: Card): string | undefined {
@@ -50,8 +56,8 @@ export function faultsOf(round: Round): string[] {
     const fault = faultOf(card);
     return fault ? [`${round.skill} card ${i + 1} (${card.kind}): ${fault}`] : [];
   });
-  const time = round.cards.reduce((sum, card) => sum + secondsOf(card), 0);
-  if (time > LIMIT) out.push(`${round.skill}: ${time} seconds are too long`);
-  if (!round.cards.some(isQuiz)) out.push(`${round.skill}: no question`);
+  // To say a text and to play a person is work too. A book in the target language only can have no more in this round.
+  if (!round.cards.some((card) => isQuiz(card) || card.kind === "play" || card.kind === "say"))
+    out.push(`${round.skill}: nothing to do`);
   return out;
 }

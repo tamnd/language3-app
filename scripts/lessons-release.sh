@@ -14,7 +14,9 @@ mkdir -p "$audio" dist
 
 rm -rf "$work"/{units,fonts,lessons}
 (cd "$handbook" && uv run -q --locked python scripts/audio.py --out "$audio")
-(cd "$handbook" && uv run -q --locked python -m press.web books --out "$work/units" --pictures pictures --audio "$audio")
+# A book needs only its own folder, so the books come at the same time.
+find "$handbook/books" -name book.yaml -printf '%h\0' | sort -z | (cd "$handbook" && uv run -q --locked \
+  xargs -0 -n 4 -P "$(nproc)" python -m press.web --out "$work/units" --pictures pictures --audio "$audio" --)
 uv run -q scripts/lesson-fonts.py --units "$work/units" --out "$work/fonts" --cache "$work/ttf"
 npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
 node scripts/lessons.mjs --units "$work/units" --pictures "$handbook/pictures" --audio "$audio" --fonts "$work/fonts" --out "$work/lessons"

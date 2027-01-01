@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { isQuiz, type Order, type Quiz } from "../src/lessons/cards.ts";
 import { type Answer, beforeOf, type Text, type Unit } from "../src/lessons/data.ts";
-import { faultsOf } from "../src/lessons/faults.ts";
+import { faultsOf, longOf } from "../src/lessons/faults.ts";
 import { Maker } from "../src/lessons/makers.ts";
 import { type Entry, linesOf, mixed, near, wordsOf } from "../src/lessons/pool.ts";
 import { roundOf, roundsOf } from "../src/lessons/rounds.ts";
@@ -33,8 +33,10 @@ test("each unit of each book gives six good rounds", () => {
   for (const source of sources) {
     for (const seed of ["", "2", "3"]) {
       for (const skill of ["listen", "words", "build", "speak", "read", "write"] as const) {
-        const faults = faultsOf(roundOf(source, skill, seed));
-        strictEqual(faults.join("\n"), "", `${source.unit.book.name} ${source.unit.unit}`);
+        const round = roundOf(source, skill, seed);
+        const name = `${source.unit.book.name} ${source.unit.unit}`;
+        strictEqual(faultsOf(round).join("\n"), "", name);
+        if (/^[af]1/.test(source.unit.book.level)) strictEqual(longOf(round), undefined, `${name}, ${skill}: too long`);
       }
     }
   }

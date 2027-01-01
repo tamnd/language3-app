@@ -28,6 +28,8 @@ export interface Stage {
   picture: (name: string) => Picture | undefined;
   /** The other languages in which the same unit has explanations. */
   learners: readonly string[];
+  /** The address of the next unit. */
+  after: string | undefined;
   strokes: (() => Promise<StrokeFile>) | undefined;
 }
 

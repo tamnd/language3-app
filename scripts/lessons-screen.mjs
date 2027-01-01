@@ -271,6 +271,9 @@ for (const unit of values.units.split(",")) {
       await page.locator("main.home").waitFor();
     }
     await look(page, `${target}-home-done`);
+    const way = files.after ? `/learn/${files.after}/` : "#listen";
+    if (!(await page.locator(".start .main").getAttribute("href")).startsWith(way))
+      faults.push(`${unit}: the button of a unit that is done does not go to ${way}`);
     if ((await page.evaluate(() => JSON.parse(localStorage.lessons)))[unit] !== 1)
       faults.push(`${unit}: it is not done`);
     // On another day the words come back.
