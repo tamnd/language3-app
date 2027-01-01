@@ -1,0 +1,2 @@
+- Fixed: In the online lessons, a sentence with a gap and its words in brackets is a question with only these words as options.
+- Changed: The build of the online lessons lists the faults of all units in one run.

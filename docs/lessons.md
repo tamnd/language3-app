@@ -44,7 +44,7 @@ A program makes most of the questions, so a question can have two right answers 
 - A typed answer goes through the [answer check](answer-check.md) of the app.
 - For a pair of sounds, the learner speaks and compares. The page does not judge a voice, and it never uses the microphone.
 
-`src/lessons/faults.ts` looks for these faults in finished rounds. The build stops when it finds one, and the tests run it over all units in `test/lessons`. `LESSONS=FOLDER node --test test/lessons.test.ts` runs them over the units of all books. To read all cards of a unit as text, use `node scripts/exercises.mjs FOLDER [NAME]`.
+`src/lessons/faults.ts` looks for these faults in finished rounds. The build lists the faults of all units and then stops with an error, and the tests run it over all units in `test/lessons`. `LESSONS=FOLDER node --test test/lessons.test.ts` runs them over the units of all books. To read all cards of a unit as text, use `node scripts/exercises.mjs FOLDER [NAME]`.
 
 ## The files
 

@@ -307,7 +307,8 @@ export class Maker {
     if (hit && list.length > 1) {
       if (item.heard && !said) return undefined;
       const { prompt: _, ...bare } = rest;
-      const lead = leadOf(item.text) ?? (asks(item.text) ? item.text : undefined);
+      const gap = targets(item.text).some(hasGap);
+      const lead = gap ? item.text : (leadOf(item.text) ?? (asks(item.text) ? item.text : undefined));
       return this.#choose(list, hit, { ...bare, ...(lead && { prompt: lead }), target: true });
     }
     // Each item asks for one of a few answers, such as "A question" or "A name".
@@ -490,10 +491,15 @@ const COMMA_OR = new RegExp(
   "u",
 );
 
-/** The words of '*he* or *she*?', of '*tea, milk, rice*' and of 'Cat: *cat* / *cot*'. */
+const hasGap = (text: Text): boolean => plain(text).includes("_");
+
+/** The words of '*he* or *she*?', of '*tea, milk, rice*', of 'Cat: *cat* / *cot*' and of '*_ he is old, he works.* (*though*, *despite*)'. */
 function listOf(text: Text): Text[] {
-  const parts = targets(text);
+  const all = targets(text);
+  // A sentence with a gap is the question, and not one of the words.
+  const parts = all.length > 1 ? all.filter((x) => !hasGap(x)) : all;
   if (parts.length > 1) return parts;
+  if (all.length > 1 && !parts.length) return [];
   const flat = parts[0]
     ? plain(parts[0])
     : plain(
