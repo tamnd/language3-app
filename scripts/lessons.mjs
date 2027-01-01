@@ -110,6 +110,8 @@ async function strokesOf(target, signs) {
 }
 
 const lessons = [];
+/** The faults in the questions of all units. */
+const wrong = [];
 for (const book of (await readdir(values.units)).sort()) {
   const units = [];
   for (const file of (await readdir(resolve(values.units, book))).filter((f) => f.endsWith(".json")).sort()) {
@@ -146,7 +148,7 @@ for (const book of (await readdir(values.units)).sort()) {
     const known = new Set(strokes?.characters.map((c) => c.char));
     const rounds = roundsOf({ unit, before: beforeOf(units, units.length), strokes: known });
     const faults = rounds.flatMap(faultsOf);
-    if (faults.length) throw new Error(`${book} ${unit.unit}: ${faults.join("; ")}`);
+    wrong.push(...faults.map((fault) => `${book} ${unit.unit}: ${fault}`));
     const name = `${target}-from-${learner}-${level}-${String(unit.unit).padStart(2, "0")}`;
     lessons.push({
       target,
@@ -167,6 +169,10 @@ for (const book of (await readdir(values.units)).sort()) {
     });
     units.push(unit);
   }
+}
+if (wrong.length) {
+  console.error(`lessons: ${wrong.length} faults in the questions\n${wrong.join("\n")}`);
+  process.exit(1);
 }
 const older = lessons.map((lesson, i) => {
   const inBook = (x) => ["target", "learner", "level"].every((key) => x[key] === lesson[key]);

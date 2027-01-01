@@ -148,6 +148,15 @@ test("a question with its answers inside stays on the card", () => {
   ok(bare?.kind === "choose" && !bare.prompt);
 });
 
+test("a sentence with a gap is the question and not an option", () => {
+  const words = [target("despite"), ", ", target("even though"), ")"];
+  const text = [target("_ it\u2019s cheap, I don\u2019t want it."), " (", ...words];
+  const card = bookCard(text, { text: [target("Even though")], right: [[["Even though"]]] });
+  ok(card?.kind === "choose");
+  deepStrictEqual(card.options.map(plain).sort(), ["despite", "even though"]);
+  deepStrictEqual([plain(card.options[card.right] ?? []), card.prompt], ["even though", text]);
+});
+
 test("the learner compares an answer with two parts", () => {
   const text = [target("accendit"), " and ", target("everrit")];
   const card = bookCard([target("Accendit, everrit, quaerit"), ": which two?"], { text, right: [[["accendit"]]] });
