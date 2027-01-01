@@ -83,6 +83,6 @@ On the first visit, the page puts its own files and the files of its unit on the
 ## The tests
 
 - `test/lessons.test.ts` and `test/lessons-session.test.ts` check the rounds of all units in `test/lessons`.
-- `npm run lessons-screen` plays whole units in Chrome, on 390 and 1280 px, in the light and the dark theme. It gives wrong answers too, checks each screen with axe, and loads the page again with no network.
+- `npm run lessons-screen` plays whole units in Chrome, on 390 and 1280 px, in the light and the dark theme. It gives wrong answers too, checks each screen with axe, and loads the page again with no network. It plays one unit with only the keyboard (`--keys`). With `-- --site https://example.org` it plays the units of a real site.
 
 To refresh `test/lessons`, run `python -m press.web books --out FOLDER` in the handbook and copy the files.
