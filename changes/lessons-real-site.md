@@ -1,2 +1,0 @@
-- Added: `npm run lessons-screen -- --site https://example.org` plays whole units on a real site.
-- Added: A test plays a whole unit of the online lessons with only the keyboard.
