@@ -125,7 +125,7 @@ export function Readings() {
 }
 
 function End({ round }: { round: Round }) {
-  const { t, record, source, picture } = useStage();
+  const { t, record, source, picture, after } = useStage();
   const mood = Object.keys(source.unit.people).find((who) => picture(`face-${who}-happy`));
   const next = SKILLS.find((skill) => !record.steps.includes(skill));
   return (
@@ -152,13 +152,13 @@ function End({ round }: { round: Round }) {
       )}
       {!next && <p>{t.allDone}</p>}
       <Foot>
-        {next && (
+        {(next || after) && (
           <a class="link" href="#unit">
             {t.home}
           </a>
         )}
-        <a class="main" href={next ? `#${next}` : "#unit"}>
-          {next ? fill(t.nextStep, { step: t.skills[next] }) : t.home}
+        <a class="main" href={next ? `#${next}` : (after ?? "#unit")}>
+          {next ? fill(t.nextStep, { step: t.skills[next] }) : after ? t.nextUnit : t.home}
         </a>
       </Foot>
     </>

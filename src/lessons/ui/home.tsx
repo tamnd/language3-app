@@ -9,7 +9,6 @@ import { useStage } from "./stage.ts";
 import { Face, Rich, Target } from "./text.tsx";
 import { fill, nameOf } from "./texts.ts";
 
-/** The names of the languages of the learners, each one in its own language. */
 /** The site has one part for each language of the learners. */
 const PREFIX: Record<string, string> = { vi: "/vi", zh: "/zh" };
 
@@ -40,13 +39,13 @@ export function Theme() {
 /** The line at the top of a page that is no round. */
 export function Top({ back }: { back?: string }) {
   const { t, learner, source } = useStage();
-  const { target } = source.unit.book;
+  const { target, level } = source.unit.book;
   return (
     <header class="top">
       <a class="brand" href={`${PREFIX[learner] ?? ""}/`}>
         Language 3.0
       </a>
-      <a href={back ?? `${PREFIX[learner] ?? ""}/learn/${target}/`}>{back ? t.home : t.course}</a>
+      <a href={back ?? `${PREFIX[learner] ?? ""}/learn/${target}/${level}/`}>{back ? t.home : t.course}</a>
       <Theme />
     </header>
   );
@@ -59,7 +58,7 @@ export function dueOf(stage: ReturnType<typeof useStage>) {
 
 export function Home({ kept }: { kept: boolean }) {
   const stage = useStage();
-  const { t, source, record, learner, learners, tag, media } = stage;
+  const { t, source, record, learner, learners, tag, media, after } = stage;
   const { unit } = source;
   const { book } = unit;
   const { steps } = record;
@@ -96,10 +95,21 @@ export function Home({ kept }: { kept: boolean }) {
             </ul>
           )}
           <div class="start">
-            <a class="main" href={`#${next ?? "listen"}`}>
-              {next ? (steps.length ? t.goOn : t.start) : t.again}
-            </a>
+            {next || !after ? (
+              <a class="main" href={`#${next ?? "listen"}`}>
+                {next ? (steps.length ? t.goOn : t.start) : t.again}
+              </a>
+            ) : (
+              <a class="main" href={after}>
+                {t.nextUnit}
+              </a>
+            )}
             {!next && <p>{t.allDone}</p>}
+            {!next && after && (
+              <p>
+                <a href="#listen">{t.again}</a>
+              </p>
+            )}
             {due.length > 0 && (
               <p>
                 <a href="#review">{fill(t.review, { n: due.length })}</a>

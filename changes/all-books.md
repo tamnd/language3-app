@@ -1,0 +1,5 @@
+- Added: After the last step of a unit, a button opens the next unit, and after the last unit the next book.
+- Changed: The link "All units" of a lesson opens the page of its book.
+- Changed: A sound that several books have is one file in the online lessons, and the release makes the books at the same time.
+- Changed: The online lessons of a release have the books of the newest release of the handbook.
+- Fixed: A book with many words or with a story in the target language only does not stop the build of the online lessons.

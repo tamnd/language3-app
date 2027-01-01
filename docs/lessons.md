@@ -15,7 +15,7 @@ No learner has used the lessons yet, and no person tested them with a real scree
 | Read | Reads a menu, a sign or a chat, and then the story |
 | Write | Writes signs with their strokes, types answers, writes a short text, and says what the unit promised |
 
-A round takes 2 to 4 minutes. `src/lessons/rounds.ts` counts the seconds of each card and leaves out the last questions when a round is too long. The round with the words can be longer, because all words of the unit come.
+A round takes 2 to 4 minutes. `src/lessons/rounds.ts` counts the seconds of each card and leaves out the last questions when a round is too long. The round with the words can be longer, because all words of the unit come. At a high level, a round with a long story or with many words can take 7 minutes. The build lists these rounds.
 
 The page can also show the whole unit as one text, with a tap for the reading and the meaning of a word. The address has `#view` then.
 
@@ -60,7 +60,7 @@ A program makes most of the questions, so a question can have two right answers 
 
 The pages work with this policy: `default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`. A page sends no request to another host.
 
-`scripts/lessons-release.sh HANDBOOK` makes `dist/lessons.tar.gz` with the fonts, the pictures and the sound. The file `audio.toml` of the handbook says which books have a sound, and a script of the handbook gets and checks it. The release of the app has this file, and the site takes it from there. The colours and the fonts are in `src/lessons/ui/tokens.css`, which is a copy of the file of the site. `src/lessons/ui/lessons.css` has the rest of the style.
+`scripts/lessons-release.sh HANDBOOK` makes `dist/lessons.tar.gz` with the fonts, the pictures and the sound. The file `audio.toml` of the handbook says which books have a sound, and a script of the handbook gets and checks it. The script makes the books at the same time, and it makes all of them each time: this takes one to two minutes, so there is no cache of older builds. A sound or a picture that several books have is one file. The release of the app has this file, with the books of the newest release of the handbook, and the site takes it from there. The colours and the fonts are in `src/lessons/ui/tokens.css`, which is a copy of the file of the site. `src/lessons/ui/lessons.css` has the rest of the style.
 
 ## The storage
 

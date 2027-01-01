@@ -10,7 +10,7 @@ import { basename, dirname, extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
 import { beforeOf } from "../src/lessons/data.ts";
-import { faultsOf } from "../src/lessons/faults.ts";
+import { faultsOf, longOf } from "../src/lessons/faults.ts";
 import { roundsOf, secondsOf } from "../src/lessons/rounds.ts";
 import { plain } from "../src/lessons/text.ts";
 
@@ -91,9 +91,14 @@ const shell = [...first, theme, sheet, icon, ...fonts.all];
 // The units of each book, with the names of their files.
 const licences = { pictures: new Map(), sounds: new Set(), strokes: new Map() };
 
+/** The books for three languages of the learners have the same sounds. Each sound and each picture is one file. */
+const same = new Map();
 async function media(folder, file) {
   const data = await readFile(resolve(folder, file));
-  return put(`media/${file.replaceAll("/", "-").replace(/^(\w+)-(?=\1-)/, "")}`, data);
+  const key = `${hash(data)}${extname(file)}`;
+  if (!same.has(key))
+    same.set(key, await put(`media/${file.replaceAll("/", "-").replace(/^(\w+)-(?=\1-)/, "")}`, data));
+  return same.get(key);
 }
 
 async function strokesOf(target, signs) {
@@ -110,8 +115,9 @@ async function strokesOf(target, signs) {
 }
 
 const lessons = [];
-/** The faults in the questions of all units. */
+/** The faults in the questions of all units, and the rounds that are longer than we want. */
 const wrong = [];
+const long = [];
 for (const book of (await readdir(values.units)).sort()) {
   const units = [];
   for (const file of (await readdir(resolve(values.units, book))).filter((f) => f.endsWith(".json")).sort()) {
@@ -149,6 +155,10 @@ for (const book of (await readdir(values.units)).sort()) {
     const rounds = roundsOf({ unit, before: beforeOf(units, units.length), strokes: known });
     const faults = rounds.flatMap(faultsOf);
     wrong.push(...faults.map((fault) => `${book} ${unit.unit}: ${fault}`));
+    for (const round of rounds) {
+      const seconds = longOf(round);
+      if (seconds) long.push(`${book} ${unit.unit}: ${round.skill}: ${seconds} seconds`);
+    }
     const name = `${target}-from-${learner}-${level}-${String(unit.unit).padStart(2, "0")}`;
     lessons.push({
       target,
@@ -170,6 +180,7 @@ for (const book of (await readdir(values.units)).sort()) {
     units.push(unit);
   }
 }
+if (long.length) console.log(`lessons: ${long.length} long rounds, which is no fault\n${long.join("\n")}`);
 if (wrong.length) {
   console.error(`lessons: ${wrong.length} faults in the questions\n${wrong.join("\n")}`);
   process.exit(1);
@@ -183,6 +194,14 @@ for (const [i, { files }] of lessons.entries()) {
   files.units.push(...older[i].map((x) => x.unit));
   // The older questions of a round show the faces and play the sounds of their own unit.
   files.media = [...new Set([files.media, ...older[i].map((x) => x.media)].flat())];
+}
+
+// The way goes on with the next unit, and after the last unit of a book with the next book.
+const LEVELS = ["f1", "f2", "f3", "f4", "a1", "a2", "b1", "b2", "c1", "c2"];
+const place = (x) => LEVELS.indexOf(x.level.slice(0, 2));
+for (const way of Map.groupBy(lessons, (x) => `${x.target} ${x.learner}`).values()) {
+  way.sort((a, b) => place(a) - place(b) || a.level.localeCompare(b.level) || a.unit - b.unit);
+  for (const [i, x] of way.slice(1).entries()) way[i].files.after = `${x.target}/${x.level}/${x.unit}`;
 }
 
 // One page for each unit. It has an entry for each language of the learners.
